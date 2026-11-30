@@ -434,12 +434,12 @@ test('masteryAcademy (v6.8): learner growth progression, 8 medical disciplines, 
   assert.match(topTargets('醫學學科'), /learn\/academy/);
 });
 
-// ── v8.0: every home-page destination resolves, each shortcut finds something ──
+// ── v8.0 & v8.2: every home-page destination resolves, each shortcut finds something ──
 import {
-  HOME_FEATURED_LESSON_ID, HOME_INTENTS, HOME_PILLARS, HOME_QUICK_QUESTIONS, HOME_STARTERS,
+  HOME_FEATURED_LESSON_ID, HOME_INTENTS, HOME_MYTH_CARDS, HOME_PILLARS, HOME_QUICK_QUESTIONS, HOME_STARTERS,
 } from '../../data/learning/homeGuide';
 
-test('home guide: every pillar, goal step, starter and extra link resolves to a real page', () => {
+test('home guide: every pillar, goal step, starter, myth card and extra link resolves to a real page', () => {
   const dead: string[] = [];
   const check = (from: string, hash: string) => {
     const why = deadLinkReason(hash);
@@ -454,15 +454,19 @@ test('home guide: every pillar, goal step, starter and extra link resolves to a 
     intent.more.forEach((l) => check(`goal ${intent.id} · ${l.label}`, l.hash));
   }
   HOME_STARTERS.forEach((s) => check(`starter ${s.label}`, s.hash));
+  HOME_MYTH_CARDS.forEach((m) => check(`myth ${m.id}`, m.hash));
   assert.deepEqual(dead, []);
 });
 
-test('home guide: healthy diet leads, ids are unique and each goal has three steps', () => {
+test('home guide: healthy diet leads, ids are unique, myth deck is balanced and each goal has three steps', () => {
   assert.equal(HOME_PILLARS[0].id, 'diet', 'healthy diet is the first pillar');
   assert.equal(HOME_INTENTS[0].id, 'diet', 'healthy diet is the first goal');
   assert.ok(ALL_LESSONS.some((l) => l.id === HOME_FEATURED_LESSON_ID), 'featured lesson exists');
   assert.equal(new Set(HOME_PILLARS.map((p) => p.id)).size, HOME_PILLARS.length);
   assert.equal(new Set(HOME_INTENTS.map((i) => i.id)).size, HOME_INTENTS.length);
+  assert.equal(HOME_MYTH_CARDS.length, 8);
+  assert.equal(new Set(HOME_MYTH_CARDS.map((m) => m.id)).size, HOME_MYTH_CARDS.length);
+  assert.ok(HOME_MYTH_CARDS.some((m) => m.isTrue) && HOME_MYTH_CARDS.some((m) => !m.isTrue), 'myth deck mixes true & false');
   for (const intent of HOME_INTENTS) {
     assert.equal(intent.steps.length, 3, intent.id);
     assert.ok(intent.tip.length >= 20 && intent.summary.length >= 20, `${intent.id} needs a real summary and tip`);
@@ -476,5 +480,47 @@ test('home guide: every quick question returns search results', () => {
   const docs = buildSearchIndex();
   for (const q of HOME_QUICK_QUESTIONS) {
     assert.ok(searchDocs(docs, q.query, 6).length > 0, `quick question "${q.label}" (${q.query}) finds nothing`);
+  }
+});
+
+test('v8.2 content prune & replenish: upgraded bottom-10% lessons, tips, glossary terms and landmark evidence updates', () => {
+  const upgradedLessonIds = ['L-MOVE-04', 'L-MOVE-05', 'L-MOVE-06', 'L-REST-03', 'L-REST-05', 'L-EAT-07', 'L-BODY-06'];
+  for (const id of upgradedLessonIds) {
+    const lesson = ALL_LESSONS.find((l) => l.id === id);
+    assert.ok(lesson, `missing upgraded lesson ${id}`);
+    assert.ok(lesson.analogy_zh && lesson.analogy_zh.length >= 25, `${id} needs life analogy`);
+    assert.ok(lesson.myth_zh && lesson.myth_zh.truth.length >= 30, `${id} needs myth buster`);
+    assert.ok(lesson.see_doctor_zh && lesson.see_doctor_zh.length >= 2, `${id} needs clinical red flags`);
+    assert.ok(lesson.sources && lesson.sources.length >= 2, `${id} needs >=2 verified sources`);
+  }
+
+  const upgradedTipIds = [
+    'TIP-NER-3', 'TIP-REN-1', 'TIP-IMM-1', 'TIP-IMM-2', 'TIP-DIET-4', 'TIP-A-1',
+    'TIP-EX-1', 'TIP-EX-4', 'TIP-RUN-2', 'TIP-RUN-3', 'TIP-CYC-3', 'TIP-CYC-4',
+    'TIP-STR-3', 'TIP-MOB-1', 'TIP-MOB-3', 'TIP-MOB-4', 'TIP-TT-1', 'TIP-TT-3',
+    'TIP-TT-4', 'TIP-PB-1', 'TIP-PB-2', 'TIP-PB-4', 'TIP-UH-1', 'TIP-UH-4',
+  ];
+  for (const id of upgradedTipIds) {
+    const tip = ALL_QUICK_TIPS.find((x) => x.id === id);
+    assert.ok(tip, `missing tip ${id}`);
+    assert.ok(tip.how_zh.length + tip.why_zh.length >= 80, `${id} should be deeply enriched (${tip.how_zh.length + tip.why_zh.length} chars)`);
+  }
+
+  for (const updId of ['UPD-2024-COSMOS-COG', 'UPD-2024-RS-GUT', 'UPD-2024-CREATINE-COG']) {
+    const upd = EVIDENCE_UPDATES.find((u) => u.id === updId);
+    assert.ok(upd, `missing landmark update ${updId}`);
+    assert.match(upd.url, /^https:\/\//);
+    assert.ok((upd.numbers?.length ?? 0) >= 2, `${updId} needs concrete study metrics`);
+  }
+
+  const newGlossaryTerms = [
+    '鐵蛋白 (Ferritin)', '胱抑素 C', '一水肌酸', '必需胺基酸 (EAA)',
+    '短鏈脂肪酸 (SCFA)', '升糖負荷 (GL)', '低 FODMAP', '肌肽 (Carnosine)',
+  ];
+  for (const term of newGlossaryTerms) {
+    const entry = GLOSSARY.find((g) => g.term === term);
+    assert.ok(entry, `missing glossary term ${term}`);
+    assert.ok(entry.related_hash, `${term} needs related_hash`);
+    assert.equal(deadLinkReason(entry.related_hash), null, `${term} related_hash ${entry.related_hash} is dead`);
   }
 });

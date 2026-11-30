@@ -58,6 +58,11 @@ test('supplements (v7.1): database covers all 4 flagship pillars with unique IDs
 
   // Pillar guides match real categories and goals are non-empty
   assert.equal(SUPPLEMENT_PILLAR_GUIDES.length, 4);
+  // v8.2: 100% of supplements carry peer-reviewed citations and mechanisms
+  for (const s of DEEP_SUPPLEMENTS) {
+    assert.ok(s.citations && s.citations.length >= 1, `${s.id} must have >=1 peer-reviewed citation`);
+    assert.ok(s.mechanism_zh && s.mechanism_zh.length >= 15, `${s.id} must explain physiological mechanism`);
+  }
   for (const g of SUPPLEMENT_PILLAR_GUIDES) {
     assert.ok(
       DEEP_SUPPLEMENTS.some((s) => s.category === g.category),

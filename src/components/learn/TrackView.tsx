@@ -105,7 +105,7 @@ const Catalogue: React.FC = () => {
   const [query, setQuery] = useState('');
   const [trackFilter, setTrackFilter] = useState('');
   const [expandedTracks, setExpandedTracks] = useState<Record<string, boolean>>(() => {
-    return progress.last ? { [progress.last.trackId]: true } : {};
+    return progress.last ? { [progress.last.trackId]: true } : { eat: true };
   });
 
   const lastLesson = progress.last ? findLesson(progress.last.lessonId) : undefined;
@@ -136,31 +136,39 @@ const Catalogue: React.FC = () => {
         title="學習路徑"
         lead={`${LEARNING_TRACKS.length} 條主題路徑、${ALL_LESSONS.length} 堂白話小課。選一個想了解的主題，照自己的步調讀。`}
       >
-        <details className="text-sm"><summary className="cursor-pointer font-semibold text-emerald-800 dark:text-emerald-300 py-2">我的學習紀錄 · 已完成 {done} 堂</summary>
-        <div className="flex flex-wrap items-center gap-3 text-sm text-slate-600 dark:text-slate-400">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100/80 dark:bg-emerald-950/60 px-3 py-1 text-xs font-bold text-emerald-900 dark:text-emerald-300">
-            <span>{growth.currentRank.badge_emoji}</span>
-            <span>Lv.{growth.currentRank.level} {growth.currentRank.title_zh}（{growth.xp} XP）</span>
-          </span>
-          <span>
-            已完成 <strong className="text-slate-900 dark:text-white tabular-nums">{done}</strong> / {ALL_LESSONS.length} 課
-          </span>
-          <span>
-            已掌握 <strong className="text-emerald-700 dark:text-emerald-400 tabular-nums">{growth.pointsMasteredCount}</strong> / {growth.totalPointsCount} 個知識點
-          </span>
-          {(done > 0 || growth.xp > 0) && (
-            <button
-              type="button"
-              onClick={() => {
-                if (window.confirm('確定要清除這個瀏覽器中的學習進度嗎？')) reset();
-              }}
-              className="inline-flex items-center gap-1 text-xs text-slate-500 hover:text-rose-600"
-            >
-              <RotateCcw className="w-3 h-3" aria-hidden="true" />
-              清除進度
-            </button>
-          )}
-        </div></details>
+        <div className="rounded-2xl border border-emerald-200/80 dark:border-emerald-900/60 bg-white/90 dark:bg-slate-900/60 p-3.5 sm:p-4 space-y-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-slate-600 dark:text-slate-300">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100/90 dark:bg-emerald-950/70 px-3 py-1 text-xs font-bold text-emerald-900 dark:text-emerald-300">
+                <span>{growth.currentRank.badge_emoji}</span>
+                <span>Lv.{growth.currentRank.level} {growth.currentRank.title_zh}（{growth.xp} XP）</span>
+              </span>
+              <span className="text-xs sm:text-sm">
+                已完成 <strong className="text-slate-900 dark:text-white tabular-nums">{done}</strong> / {ALL_LESSONS.length} 課
+              </span>
+              <span className="text-xs sm:text-sm">
+                已掌握 <strong className="text-emerald-700 dark:text-emerald-400 tabular-nums">{growth.pointsMasteredCount}</strong> / {growth.totalPointsCount} 個知識點
+              </span>
+            </div>
+            {(done > 0 || growth.xp > 0) && (
+              <button
+                type="button"
+                onClick={() => {
+                  if (window.confirm('確定要清除這個瀏覽器中的學習進度嗎？')) reset();
+                }}
+                className="inline-flex min-h-9 items-center gap-1 text-xs text-slate-500 hover:text-rose-600"
+              >
+                <RotateCcw className="w-3 h-3" aria-hidden="true" />
+                清除進度
+              </button>
+            )}
+          </div>
+          <ProgressBar
+            value={ALL_LESSONS.length > 0 ? Math.round((done / ALL_LESSONS.length) * 100) : 0}
+            tone="emerald"
+            label="總學習進度"
+          />
+        </div>
       </PageHeader>
 
       <nav aria-label="延伸學習" className="flex flex-wrap gap-x-5 gap-y-1 border-b border-slate-200 pb-3 dark:border-slate-800">
@@ -609,6 +617,7 @@ const LessonReader: React.FC<{ track: LearningTrack; lesson: Lesson }> = ({ trac
   const reviewCard = progress.reviewSchedule?.[lesson.id];
   const [showVisual, setShowVisual] = useState(false);
   const [showMatrix, setShowMatrix] = useState(false);
+  const [readingMode, setReadingMode] = useState<'full' | 'skim'>('full');
   const [copyError, setCopyError] = useState('');
   const [copiedNotes, setCopiedNotes] = useState(false);
   const [copiedFeynman, setCopiedFeynman] = useState(false);
@@ -662,23 +671,44 @@ const LessonReader: React.FC<{ track: LearningTrack; lesson: Lesson }> = ({ trac
     [lesson.update_ids]
   );
   const hasSources = Boolean(lesson.sources?.length);
+  const isSkim = readingMode === 'skim';
+  const visibleKeyPoints = isSkim ? lesson.key_points_zh.slice(0, 3) : lesson.key_points_zh;
+  const hiddenPointsCount = Math.max(0, lesson.key_points_zh.length - visibleKeyPoints.length);
   const readingSections = [
-    ['kp-h', '本課重點'],
+    ['kp-h', isSkim ? '精選重點' : '本課重點'],
     ['do-h', '今天就能做'],
     ...(lesson.see_doctor_zh?.length ? [['doc-h', '何時就醫']] : []),
     ...(lesson.quiz ? [['quiz-h', '小測驗']] : []),
-    ...(hasSources ? [['source-h', '來源與限制']] : updates.length ? [['basis-h', '相關實證']] : []),
-    ['lesson-visual', '圖解與對照表'],
-    ['deep-h', '延伸閱讀'],
+    ...(!isSkim && hasSources ? [['source-h', '來源與限制']] : !isSkim && updates.length ? [['basis-h', '相關實證']] : []),
+    ...(!isSkim ? [['lesson-visual', '圖解與對照表'], ['deep-h', '延伸閱讀']] : []),
   ];
   const finishLesson = (rating: FinishRating) => {
-    if (!done) markComplete(lesson.id, true);
+    const firstFinish = !done;
+    if (firstFinish) markComplete(lesson.id, true);
     // Only a confident answer counts every key point as mastered.
     if (rating !== 'again') markLessonPoints(lessonPointIds, true);
     recordRecall(lesson.id, rating);
     setLastRating(rating);
+    if (firstFinish && rating !== 'again' && typeof window !== 'undefined' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      import('canvas-confetti')
+        .then(({ default: confetti }) => {
+          confetti({ particleCount: 44, spread: 62, origin: { y: 0.72 }, colors: ['#047857', '#10B981', '#F59E0B'] });
+        })
+        .catch(() => { /* Celebration is optional. */ });
+    }
   };
   const jumpTo = (id: string) => {
+    const deepIds = new Set(['source-h', 'basis-h', 'lesson-visual', 'deep-h']);
+    if (isSkim && deepIds.has(id)) {
+      setReadingMode('full');
+      if (id === 'lesson-visual') setShowVisual(true);
+      requestAnimationFrame(() => {
+        const target = document.getElementById(id);
+        target?.scrollIntoView({ block: 'start' });
+        target?.focus({ preventScroll: true });
+      });
+      return;
+    }
     if (id === 'lesson-visual') setShowVisual(true);
     const target = document.getElementById(id);
     target?.scrollIntoView({ block: 'start' });
@@ -750,19 +780,64 @@ const LessonReader: React.FC<{ track: LearningTrack; lesson: Lesson }> = ({ trac
         )}
       </div>
 
-      <nav aria-label="本課閱讀導覽" className="flex flex-wrap gap-2 border-y border-slate-200 py-3 dark:border-slate-800">
-        <span className="sr-only">跳到：</span>
-        {readingSections.map(([id, label]) => (
-          <button key={id} type="button" onClick={() => jumpTo(id)} className="min-h-11 rounded-full border border-slate-200 bg-white/70 px-4 text-sm text-slate-700 transition-colors hover:border-emerald-600 hover:text-emerald-800 dark:border-slate-700 dark:bg-slate-900/40 dark:text-slate-300 dark:hover:text-emerald-300">{label}</button>
-        ))}
-      </nav>
+      <div className="flex flex-wrap items-center justify-between gap-3 border-y border-slate-200 py-3 dark:border-slate-800">
+        <nav aria-label="本課閱讀導覽" className="flex flex-wrap gap-2">
+          <span className="sr-only">跳到：</span>
+          {readingSections.map(([id, label]) => (
+            <button key={id} type="button" onClick={() => jumpTo(id)} className="min-h-11 rounded-full border border-slate-200 bg-white/70 px-3.5 text-sm text-slate-700 transition-colors hover:border-emerald-600 hover:text-emerald-800 dark:border-slate-700 dark:bg-slate-900/40 dark:text-slate-300 dark:hover:text-emerald-300">{label}</button>
+          ))}
+        </nav>
+        <div
+          role="group"
+          aria-label="選擇閱讀深度"
+          className="inline-flex items-center rounded-full border border-slate-200 dark:border-slate-700 bg-slate-100/80 dark:bg-slate-900/70 p-1 text-xs font-bold shrink-0"
+        >
+          <button
+            type="button"
+            aria-pressed={!isSkim}
+            onClick={() => setReadingMode('full')}
+            className={`min-h-9 rounded-full px-3 py-1 transition-colors ${
+              !isSkim
+                ? 'bg-emerald-800 text-white dark:bg-emerald-400 dark:text-slate-950 shadow-xs'
+                : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+            }`}
+          >
+            完整深入
+          </button>
+          <button
+            type="button"
+            aria-pressed={isSkim}
+            onClick={() => setReadingMode('skim')}
+            className={`min-h-9 rounded-full px-3 py-1 transition-colors ${
+              isSkim
+                ? 'bg-emerald-800 text-white dark:bg-emerald-400 dark:text-slate-950 shadow-xs'
+                : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+            }`}
+          >
+            精要速讀 1 分鐘
+          </button>
+        </div>
+      </div>
+
+      {isSkim && (
+        <div role="status" className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-emerald-200/80 dark:border-emerald-900/60 bg-emerald-50/50 dark:bg-emerald-950/20 px-4 py-2.5 text-xs sm:text-sm text-emerald-950 dark:text-emerald-200">
+          <span>正在使用「精要速讀」：聚焦一句話重點、前 3 個關鍵觀念、今天就能做與小測驗。</span>
+          <button
+            type="button"
+            onClick={() => setReadingMode('full')}
+            className="font-bold text-emerald-800 dark:text-emerald-300 underline underline-offset-4"
+          >
+            切回完整深入閱讀
+          </button>
+        </div>
+      )}
 
       {/* Key points (Interactive Mastery Checklist) */}
       <section aria-labelledby="kp-h" className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 id="kp-h" tabIndex={-1} className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
             <BookOpen className="w-5 h-5 text-emerald-700 dark:text-emerald-400" aria-hidden="true" />
-            <span>你需要知道的 {lesson.key_points_zh.length} 件事</span>
+            <span>{isSkim ? `先抓住最核心的 ${visibleKeyPoints.length} 件事` : `你需要知道的 ${lesson.key_points_zh.length} 件事`}</span>
           </h2>
           <div className="flex items-center gap-2">
             <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 tabular-nums">
@@ -778,7 +853,7 @@ const LessonReader: React.FC<{ track: LearningTrack; lesson: Lesson }> = ({ trac
           </div>
         </div>
         <ol className="space-y-3">
-          {lesson.key_points_zh.map((kp, i) => {
+          {visibleKeyPoints.map((kp, i) => {
             const pointId = lessonPointId(lesson.id, i);
             const mastered = isPointMastered(pointId);
             return (
@@ -812,6 +887,15 @@ const LessonReader: React.FC<{ track: LearningTrack; lesson: Lesson }> = ({ trac
             );
           })}
         </ol>
+        {isSkim && hiddenPointsCount > 0 && (
+          <button
+            type="button"
+            onClick={() => setReadingMode('full')}
+            className="w-full min-h-11 rounded-xl border border-dashed border-emerald-300 dark:border-emerald-800 bg-white/80 dark:bg-slate-900/40 px-4 py-2.5 text-sm font-semibold text-emerald-800 dark:text-emerald-300 hover:bg-emerald-50 dark:hover:bg-emerald-950/30 transition-colors"
+          >
+            展開其餘 {hiddenPointsCount} 個深入重點、圖解與參考來源
+          </button>
+        )}
       </section>
 
       {/* Do today */}
@@ -901,124 +985,144 @@ const LessonReader: React.FC<{ track: LearningTrack; lesson: Lesson }> = ({ trac
       {/* Quiz */}
       {lesson.quiz && <LessonQuizCard lessonId={lesson.id} quiz={lesson.quiz} onAnswer={recordQuiz} />}
 
-      {/* Evidence basis */}
-      {updates.length > 0 && (
-        <section aria-labelledby="basis-h" className="space-y-2">
-          <h2 id="basis-h" tabIndex={-1} className="font-bold text-slate-800 dark:text-slate-200">相關研究與指引</h2>
-          <ul className="flex flex-col gap-2">
-            {updates.map((u) => (
-              <li key={u.id}>
-                <button
-                  onClick={() => go(`updates/${u.id}`)}
-                  className="w-full text-left rounded-xl border border-slate-200 dark:border-slate-800 px-3 py-2 hover:border-emerald-400 dark:hover:border-emerald-700 transition-colors"
-                >
-                  <span className="block text-xs text-slate-500 dark:text-slate-400">
-                    {u.org} · {formatYM(u.date)}
-                  </span>
-                  <span className="block text-sm text-slate-800 dark:text-slate-200">{u.title_zh}</span>
-                </button>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-
-      {hasSources && <section aria-labelledby="source-h" className="space-y-3 border-t border-slate-200 pt-5 dark:border-slate-800">
-        <h2 id="source-h" tabIndex={-1} className="font-bold text-slate-800 dark:text-slate-200">本課參考來源與適用限制</h2>
-        <ul className="space-y-3">{lesson.sources?.map(source => <li key={source.url} className="text-sm leading-7">
-          <a href={source.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 font-semibold text-emerald-800 underline underline-offset-4 dark:text-emerald-300">{source.title}<ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" /><span className="sr-only">（另開視窗）</span></a>
-          {source.note && <p className="text-slate-600 dark:text-slate-400">{source.note}</p>}
-        </li>)}</ul>
-      </section>}
-      <details open={showVisual} onToggle={e => setShowVisual(e.currentTarget.open)} className="discovery-card p-5">
-        <summary id="lesson-visual" className="cursor-pointer scroll-mt-24 py-2 font-semibold">圖解與對照表</summary>
-        {showVisual && <Suspense fallback={<p role="status">載入圖解中…</p>}>
-          <div className="mt-3 space-y-5">
-            <LessonVisualGraphic track={track} lesson={lesson} />
-            <LessonReferenceTable lessonId={lesson.id} trackTitle={track.title_zh} />
+      {/* Deep-dive sections: shown in Full reading mode, compact prompt in Skim mode */}
+      {isSkim ? (
+        <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/40 p-4 flex flex-wrap items-center justify-between gap-3">
+          <div className="text-sm text-slate-700 dark:text-slate-300">
+            <strong className="text-slate-900 dark:text-white">想看更深入？</strong>
+            <span className="ml-1.5">完整模式包含原始研究來源、圖解對照表、親友分享卡與延伸閱讀。</span>
           </div>
-        </Suspense>}
-      </details>
-      {/* Feynman Technique: Explain to Family & Friends in Plain Language */}
-      {feynmanCard && (
-        <details
-          aria-label="用自己的話複習"
-          className="rounded-2xl border border-sky-200/90 dark:border-sky-900/60 bg-gradient-to-br from-sky-50/70 via-white to-emerald-50/40 dark:from-sky-950/30 dark:via-slate-900 dark:to-slate-900 p-5 space-y-3"
-        >
-          <summary className="cursor-pointer py-1 font-semibold">用自己的話複習，說給親友聽</summary>
-          <div>
-            <button
-              type="button"
-              onClick={handleCopyFeynman}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-sky-700 hover:bg-sky-800 dark:bg-sky-400 dark:text-slate-950 px-3 py-1.5 text-xs font-bold text-white transition-colors"
-            >
-              {copiedFeynman ? (
-                <>
-                  <Check className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>已複製親友分享卡！</span>
-                </>
-              ) : (
-                <>
-                  <Copy className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>一鍵複製分享給家人</span>
-                </>
-              )}
-            </button>
-          </div>
-          <div className="rounded-xl border border-slate-200/80 dark:border-slate-800 bg-white/90 dark:bg-slate-900/80 p-3.5 space-y-1.5 text-xs sm:text-sm leading-6 text-slate-700 dark:text-slate-200">
-            <p>💬 <strong>怎麼開口：</strong>{feynmanCard.opening_zh}</p>
-            <p>💡 <strong>打個比方：</strong>{feynmanCard.metaphor_zh}</p>
-            <p>🏃 <strong>一起試試：</strong>{feynmanCard.action_invite_zh}</p>
-          </div>
-          <div className="space-y-2 pt-2 border-t border-sky-200/70 dark:border-sky-900/50">
-            <label htmlFor={`feynman-note-${lesson.id}`} className="block text-xs font-bold text-slate-700 dark:text-slate-200">
-              費曼自測：不看上文，用一句自己的白話寫下這課重點（只存本機）
-            </label>
-            <textarea
-              id={`feynman-note-${lesson.id}`}
-              rows={2}
-              value={feynmanDraft}
-              onChange={(e) => setFeynmanDraft(e.target.value)}
-              placeholder="用自己的話，寫下一句想記住的觀念。"
-              className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-sm text-slate-900 dark:text-slate-100 focus:border-emerald-600 focus:outline-none"
-            />
-            <button
-              type="button"
-              onClick={() => {
-                saveFeynmanNote(lesson.id, feynmanDraft);
-                setSavedFeynmanNote(true);
-                setTimeout(() => setSavedFeynmanNote(false), 2000);
-              }}
-              className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-emerald-800 px-3.5 py-1.5 text-xs font-bold text-white hover:bg-emerald-900 dark:bg-emerald-400 dark:text-slate-950"
-            >
-              {savedFeynmanNote ? '已儲存我的白話筆記！' : '儲存這句白話筆記'}
-            </button>
-          </div>
-        </details>
-      )}
-
-      <details className="discovery-card p-5" onToggle={e => setShowMatrix(e.currentTarget.open)}>
-        <summary className="cursor-pointer py-2 font-semibold">飲食、運動、預防與治療如何連結？</summary>
-        {showMatrix && <Suspense fallback={<p role="status">載入延伸整理中…</p>}>
-          <FourPillarsClinicalMatrix pageIdOrTopic={TRACK_PILLAR_TOPIC[track.id] || 'cardiometabolic'} />
-        </Suspense>}
-      </details>
-      {/* Go deeper */}
-      <section aria-labelledby="deep-h" className="space-y-2">
-        <h2 id="deep-h" tabIndex={-1} className="text-sm font-bold text-slate-700 dark:text-slate-300">想看完整機制與圖解</h2>
-        <div className="flex flex-wrap gap-2">
-          {lesson.deep_links.map((d) => (
-            <button
-              key={d.hash}
-              onClick={() => go(d.hash)}
-              className="inline-flex items-center gap-1.5 rounded-full border border-slate-300 dark:border-slate-700 px-3 py-1.5 text-sm text-slate-700 dark:text-slate-300 hover:border-emerald-500 hover:text-emerald-800 dark:hover:text-emerald-300 transition-colors"
-            >
-              <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-              {d.label_zh}
-            </button>
-          ))}
+          <button
+            type="button"
+            onClick={() => setReadingMode('full')}
+            className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-emerald-800 px-3.5 py-1.5 text-xs sm:text-sm font-bold text-white hover:bg-emerald-900 dark:bg-emerald-400 dark:text-slate-950"
+          >
+            切換完整深入閱讀
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          </button>
         </div>
-      </section>
+      ) : (
+        <>
+          {/* Evidence basis */}
+          {updates.length > 0 && (
+            <section aria-labelledby="basis-h" className="space-y-2">
+              <h2 id="basis-h" tabIndex={-1} className="font-bold text-slate-800 dark:text-slate-200">相關研究與指引</h2>
+              <ul className="flex flex-col gap-2">
+                {updates.map((u) => (
+                  <li key={u.id}>
+                    <button
+                      onClick={() => go(`updates/${u.id}`)}
+                      className="w-full text-left rounded-xl border border-slate-200 dark:border-slate-800 px-3 py-2 hover:border-emerald-400 dark:hover:border-emerald-700 transition-colors"
+                    >
+                      <span className="block text-xs text-slate-500 dark:text-slate-400">
+                        {u.org} · {formatYM(u.date)}
+                      </span>
+                      <span className="block text-sm text-slate-800 dark:text-slate-200">{u.title_zh}</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          {hasSources && <section aria-labelledby="source-h" className="space-y-3 border-t border-slate-200 pt-5 dark:border-slate-800">
+            <h2 id="source-h" tabIndex={-1} className="font-bold text-slate-800 dark:text-slate-200">本課參考來源與適用限制</h2>
+            <ul className="space-y-3">{lesson.sources?.map(source => <li key={source.url} className="text-sm leading-7">
+              <a href={source.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 font-semibold text-emerald-800 underline underline-offset-4 dark:text-emerald-300">{source.title}<ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" /><span className="sr-only">（另開視窗）</span></a>
+              {source.note && <p className="text-slate-600 dark:text-slate-400">{source.note}</p>}
+            </li>)}</ul>
+          </section>}
+          <details open={showVisual} onToggle={e => setShowVisual(e.currentTarget.open)} className="discovery-card p-5">
+            <summary id="lesson-visual" className="cursor-pointer scroll-mt-24 py-2 font-semibold">圖解與對照表</summary>
+            {showVisual && <Suspense fallback={<p role="status">載入圖解中…</p>}>
+              <div className="mt-3 space-y-5">
+                <LessonVisualGraphic track={track} lesson={lesson} />
+                <LessonReferenceTable lessonId={lesson.id} trackTitle={track.title_zh} />
+              </div>
+            </Suspense>}
+          </details>
+          {/* Feynman Technique: Explain to Family & Friends in Plain Language */}
+          {feynmanCard && (
+            <details
+              aria-label="用自己的話複習"
+              className="rounded-2xl border border-sky-200/90 dark:border-sky-900/60 bg-gradient-to-br from-sky-50/70 via-white to-emerald-50/40 dark:from-sky-950/30 dark:via-slate-900 dark:to-slate-900 p-5 space-y-3"
+            >
+              <summary className="cursor-pointer py-1 font-semibold">用自己的話複習，說給親友聽</summary>
+              <div>
+                <button
+                  type="button"
+                  onClick={handleCopyFeynman}
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-sky-700 hover:bg-sky-800 dark:bg-sky-400 dark:text-slate-950 px-3 py-1.5 text-xs font-bold text-white transition-colors"
+                >
+                  {copiedFeynman ? (
+                    <>
+                      <Check className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>已複製親友分享卡！</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>一鍵複製分享給家人</span>
+                    </>
+                  )}
+                </button>
+              </div>
+              <div className="rounded-xl border border-slate-200/80 dark:border-slate-800 bg-white/90 dark:bg-slate-900/80 p-3.5 space-y-1.5 text-xs sm:text-sm leading-6 text-slate-700 dark:text-slate-200">
+                <p>💬 <strong>怎麼開口：</strong>{feynmanCard.opening_zh}</p>
+                <p>💡 <strong>打個比方：</strong>{feynmanCard.metaphor_zh}</p>
+                <p>🏃 <strong>一起試試：</strong>{feynmanCard.action_invite_zh}</p>
+              </div>
+              <div className="space-y-2 pt-2 border-t border-sky-200/70 dark:border-sky-900/50">
+                <label htmlFor={`feynman-note-${lesson.id}`} className="block text-xs font-bold text-slate-700 dark:text-slate-200">
+                  費曼自測：不看上文，用一句自己的白話寫下這課重點（只存本機）
+                </label>
+                <textarea
+                  id={`feynman-note-${lesson.id}`}
+                  rows={2}
+                  value={feynmanDraft}
+                  onChange={(e) => setFeynmanDraft(e.target.value)}
+                  placeholder="用自己的話，寫下一句想記住的觀念。"
+                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-sm text-slate-900 dark:text-slate-100 focus:border-emerald-600 focus:outline-none"
+                />
+                <button
+                  type="button"
+                  onClick={() => {
+                    saveFeynmanNote(lesson.id, feynmanDraft);
+                    setSavedFeynmanNote(true);
+                    setTimeout(() => setSavedFeynmanNote(false), 2000);
+                  }}
+                  className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-emerald-800 px-3.5 py-1.5 text-xs font-bold text-white hover:bg-emerald-900 dark:bg-emerald-400 dark:text-slate-950"
+                >
+                  {savedFeynmanNote ? '已儲存我的白話筆記！' : '儲存這句白話筆記'}
+                </button>
+              </div>
+            </details>
+          )}
+
+          <details className="discovery-card p-5" onToggle={e => setShowMatrix(e.currentTarget.open)}>
+            <summary className="cursor-pointer py-2 font-semibold">飲食、運動、預防與治療如何連結？</summary>
+            {showMatrix && <Suspense fallback={<p role="status">載入延伸整理中…</p>}>
+              <FourPillarsClinicalMatrix pageIdOrTopic={TRACK_PILLAR_TOPIC[track.id] || 'cardiometabolic'} />
+            </Suspense>}
+          </details>
+          {/* Go deeper */}
+          <section aria-labelledby="deep-h" className="space-y-2">
+            <h2 id="deep-h" tabIndex={-1} className="text-sm font-bold text-slate-700 dark:text-slate-300">想看完整機制與圖解</h2>
+            <div className="flex flex-wrap gap-2">
+              {lesson.deep_links.map((d) => (
+                <button
+                  key={d.hash}
+                  onClick={() => go(d.hash)}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-slate-300 dark:border-slate-700 px-3 py-1.5 text-sm text-slate-700 dark:text-slate-300 hover:border-emerald-500 hover:text-emerald-800 dark:hover:text-emerald-300 transition-colors"
+                >
+                  <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                  {d.label_zh}
+                </button>
+              ))}
+            </div>
+          </section>
+        </>
+      )}
 
       {/* Finish: one decision marks the lesson done and schedules its next review (v8.0). */}
       <section aria-labelledby="finish-h" className="border-t border-slate-200 dark:border-slate-800 pt-6 space-y-4">

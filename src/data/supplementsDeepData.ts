@@ -1464,6 +1464,16 @@ export const DEEP_SUPPLEMENTS: DeepSupplementItem[] = [
     caution_and_risks_en: 'High retail cost with weak clinical return; avoid in pregnancy, lactation, infants, or known sensitivity.',
     common_myths_zh: '迷思：吃穀胱甘肽或打美白針可以又白又保肝？真相：防曬才是預防黑色素沉澱的唯一 A 級實證；靜脈注射美白針缺乏核准適應症且有過敏休克風險。',
     common_myths_en: 'Myth: Glutathione pills or IV drips safely whiten skin. Reality: Broad-spectrum sunscreen is the proven defense; IV cosmetic drips lack approval and carry severe adverse event warnings.',
+    citations: [
+      {
+        study: 'Allen J & Bradley RD (Randomized Double-Blind Placebo-Controlled Trial of Oral Glutathione)',
+        journal: 'Journal of Alternative and Complementary Medicine',
+        year: 2011,
+        finding_zh: '健康成人連續 4 週每日口服 1,000 mg 穀胱甘肽後，血中氧化壓力指標與紅血球穀胱甘肽濃度相較安慰劑組皆無統計顯著變化。',
+        doi: '10.1089/acm.2010.0716',
+        url: 'https://doi.org/10.1089/acm.2010.0716',
+      },
+    ],
   },
   {
     id: 'SUP-GLUCOSAMINE',
@@ -1509,6 +1519,7 @@ export const DEEP_SUPPLEMENTS: DeepSupplementItem[] = [
     effect_summary_zh: '【Grade E 危險紅旗】完全違反人體零階酒精代謝動力學，沒有任何口服品能加速肝臟清除乙醇與乙醛；反而製造「虛假清醒感」釀成致命酒駕！',
     scientific_reality_zh: '肝臟乙醇脫氫酶 (ADH) 消除速率恆定在每小時約 0.015–0.020 g/dL（零階動力學）。市售醒酒飲多含高糖、B 群或咖啡因興奮劑，只能暫時掩蓋嗜睡感，血液中的酒精與一級致癌物乙醛分毫未減！台灣近半數人口帶有 ALDH2 基因缺損，更不可能靠保健品安全喝酒。',
     scientific_reality_en: 'Violates zero-order hepatic ethanol clearance (~0.015–0.020 g/dL/hr). Stimulant/sugar mixes mask drowsiness while blood alcohol and carcinogenic acetaldehyde remain dangerously high—driving fatal drunk-driving risk.',
+    mechanism_zh: '人體肝臟 ADH 酵素在一般飲酒濃度下已完全飽和，遵循零階消除動力學（單位時間僅代謝固定克數乙醇），無法被市售食品配方加速。',
     optimal_form_zh: '世界上不存在瞬間清空體內酒精的合法藥品或食品。唯一解方為「時間」與「指定代駕／不飲酒」。',
     optimal_form_en: 'No valid agent exists; time and abstaining from driving are the only safe measures.',
     therapeutic_dosage_zh: '嚴格拒絕購買與依賴。',
@@ -1517,6 +1528,16 @@ export const DEEP_SUPPLEMENTS: DeepSupplementItem[] = [
     caution_and_risks_en: 'Illegal health claims under TFDA law and lethal road-safety hazard.',
     common_myths_zh: '迷思：喝了解酒飲覺得頭腦清醒就能開車回家？真相：呼氣與血液酒精濃度仍在違法危險值，反應與視覺判斷嚴重受損！',
     common_myths_en: 'Myth: Feeling alert after a hangover shot makes driving safe. Reality: BAC and neuro-motor impairment remain completely unchanged.',
+    citations: [
+      {
+        study: 'Roberts E et al. (Systematic Review of 21 Placebo-Controlled RCTs for Alcohol Hangover Treatments)',
+        journal: 'Addiction',
+        year: 2022,
+        finding_zh: '系統審查 21 項隨機試驗確認目前沒有任何商業醒酒產品具備高品質證據證明能有效清除酒精或治療宿醉。',
+        doi: '10.1111/add.15786',
+        url: 'https://doi.org/10.1111/add.15786',
+      },
+    ],
   },
   {
     id: 'SUP-DETOX-PLUMS',
@@ -1530,6 +1551,7 @@ export const DEEP_SUPPLEMENTS: DeepSupplementItem[] = [
     effect_summary_zh: '【Grade E 實質器官危害】常違法或隱晦添加刺激性瀉藥番瀉苷 (Sennosides) / 氧化鎂 / 阿勃勒萃取，長期濫用造成「大腸黑變病」與終身排便依賴！',
     scientific_reality_zh: '醫學上根本沒有「宿便毒素」一詞。這類網紅排毒梅、酵素果凍常暗藏刺激性瀉劑（番瀉葉苷 Sennosides、蘆薈素、決明子蒽醌類），強迫結腸平滑肌劇烈痙攣排水。短期掉下的體重全是腸道水分與電解質，長期使用更會造成結腸黏膜凋亡變黑（大腸黑變病 Melanosis Coli）與腸神經叢受損，不吃就完全無法自主排便！',
     scientific_reality_en: 'Frequently spiked with anthraquinone stimulant laxatives (sennosides). Watery diarrhea sheds fluid/electrolytes—zero body fat—while chronic abuse causes irreversible Melanosis Coli and laxative-dependent bowel neuropathy.',
+    mechanism_zh: '蒽醌類刺激性瀉劑誘發結腸上皮細胞凋亡並由巨噬細胞吞噬堆積脂褐素 (Lipofuscin) 使大腸鏡下呈豹紋黑褐色，並直接干擾黏膜下神經叢自發蠕動。',
     optimal_form_zh: '安全改善排便請改用：每日 25–35 g 膳食纖維（蔬果、洋車前子、PHGG）＋ 2,000 mL 白開水＋規律步行；頑固便秘就醫使用溫和滲透型瀉劑 (PEG 4000)。',
     optimal_form_en: 'Use dietary fiber (psyllium/PHGG), hydration, walking, or clinician-guided osmotic PEG 4000.',
     therapeutic_dosage_zh: '嚴格禁止食用。',
@@ -1538,6 +1560,15 @@ export const DEEP_SUPPLEMENTS: DeepSupplementItem[] = [
     caution_and_risks_en: 'Risk of severe hypokalemic arrhythmia, dehydration, and structural colon mucosa pathology.',
     common_myths_zh: '迷思：吃完狂拉肚子代表把肚子裡的油脂宿便排乾淨了？真相：脂肪在十二指腸就已吸收完畢，拉出來的是水分與鉀鈉電解質，內臟脂肪絲毫未減！',
     common_myths_en: 'Myth: Diarrhea flushes out body fat. Reality: Dietary fat absorbs in the small intestine; diarrhea dumps water and electrolytes while visceral fat stays intact.',
+    citations: [
+      {
+        study: 'Bieracka-Kuryś M et al. / Nesheiwat Z (Melanosis Coli & Anthraquinone Laxative Abuse Clinical Review)',
+        journal: 'StatPearls / NCBI Bookshelf',
+        year: 2023,
+        finding_zh: '確認長期濫用番瀉葉、蘆薈與大黃等蒽醌類刺激性瀉劑為大腸黑變病與電解質失衡最主要病因，停藥並改採膳食纖維與滲透性治療為正規處置。',
+        url: 'https://www.ncbi.nlm.nih.gov/books/NBK493146/',
+      },
+    ],
   },
 ];
 

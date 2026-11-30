@@ -3,7 +3,7 @@ import {
   ArrowRight, BookOpen, ShieldCheck, Clock, ChevronDown, ChevronRight, CheckCircle2,
   Sparkles, ClipboardList, Stethoscope, GraduationCap, Calculator, Bookmark, RotateCcw,
   LibraryBig, CircleHelp, Search, Utensils, Pill, Footprints, Moon, Activity, X, Leaf,
-  Sun, Zap, Phone, AlertTriangle, FileCheck2, Lightbulb,
+  Sun, Zap, Phone, AlertTriangle, FileCheck2, Lightbulb, XCircle,
 } from 'lucide-react';
 import { useModal } from '../../context/ModalContext';
 import { useLearningProgress } from '../../hooks/useLearningProgress';
@@ -13,8 +13,8 @@ import { ALL_LESSONS, LEARNING_TRACKS, findLesson, getTrack } from '../../data/l
 import { getUpdate, UPDATE_CATEGORY_META } from '../../data/learning/evidenceUpdates';
 import { DISCOVERY_CATEGORIES, DISCOVERY_TOPICS, filterDiscoveryTopics, type DiscoveryCategory } from '../../data/learning/discovery';
 import {
-  HOME_EDITORIAL_PRINCIPLES, HOME_FEATURED_LESSON_ID, HOME_INTENTS, HOME_PILLARS,
-  HOME_QUICK_QUESTIONS, HOME_STARTERS, type HomeIconKey, type HomePillar,
+  HOME_EDITORIAL_PRINCIPLES, HOME_FEATURED_LESSON_ID, HOME_INTENTS, HOME_MYTH_CARDS,
+  HOME_PILLARS, HOME_QUICK_QUESTIONS, HOME_STARTERS, type HomeIconKey, type HomePillar,
 } from '../../data/learning/homeGuide';
 import { TrackIcon, ProgressBar, formatYM } from './learnUi';
 import './home.css';
@@ -36,7 +36,7 @@ const HOME_ICONS: Record<HomeIconKey, React.ElementType> = {
 const quizLessonIds = ALL_LESSONS.filter(lesson => lesson.quiz).map(lesson => lesson.id);
 const featuredLesson = findLesson(HOME_FEATURED_LESSON_ID);
 const featuredTrack = featuredLesson ? getTrack(featuredLesson.track_id) : undefined;
-const featuredEvidence = ['UPD-2026-DGA', 'UPD-2026-ACSM-RT', 'UPD-2025-STEPS']
+const featuredEvidence = ['UPD-2026-DGA', 'UPD-2024-CREATINE-COG', 'UPD-2025-STEPS']
   .map(getUpdate)
   .filter(update => update !== undefined);
 const CHALLENGE_LESSONS = ['L-EAT-01', 'L-EAT-02', 'L-EAT-04', 'L-MOVE-01', 'L-REST-01', 'L-PRE-01', 'L-BODY-01', 'L-CHK-01', 'L-MOVE-08']
@@ -665,29 +665,39 @@ function Expandable({ label, children }: { label: string; children: React.ReactN
 
 function LearningChallenge() {
   const { recordRecall } = useLearningProgress();
+  const [mode, setMode] = useState<'quiz' | 'myth'>('quiz');
   const [questionIdx, setQuestionIdx] = useState<number>(0);
   const [answer, setAnswer] = useState<number | null>(null);
   const [correctIds, setCorrectIds] = useState<string[]>([]);
   const [scheduledId, setScheduledId] = useState<string | null>(null);
 
+  const [mythIdx, setMythIdx] = useState<number>(0);
+  const [mythPick, setMythPick] = useState<boolean | null>(null);
+  const [mythHits, setMythHits] = useState<string[]>([]);
+
   const currentLesson = CHALLENGE_LESSONS[questionIdx];
-  if (!currentLesson) return null;
+  const currentMyth = HOME_MYTH_CARDS[mythIdx];
+  if (!currentLesson || !currentMyth) return null;
   const currentTrack = getTrack(currentLesson.track_id);
   const quiz = currentLesson.quiz;
+
+  const fireConfetti = () => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    import('canvas-confetti').then(({ default: confetti }) => {
+      confetti({
+        particleCount: 42,
+        spread: 58,
+        origin: { y: 0.75 },
+        colors: ['#047857', '#10B981', '#F59E0B'],
+      });
+    }).catch(() => { /* Celebration animation is optional. */ });
+  };
 
   const handleSelectOption = (idx: number) => {
     setAnswer(idx);
     if (idx === quiz.answer && !correctIds.includes(currentLesson.id)) {
       setCorrectIds((prev) => [...prev, currentLesson.id]);
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      import('canvas-confetti').then(({ default: confetti }) => {
-        confetti({
-          particleCount: 45,
-          spread: 60,
-          origin: { y: 0.75 },
-          colors: ['#047857', '#10B981', '#F59E0B'],
-        });
-      }).catch(() => { /* Quiz feedback remains available without animation. */ });
+      fireConfetti();
     }
   };
 
@@ -699,93 +709,224 @@ function LearningChallenge() {
 
   const handleNextQuestion = () => handleJump((questionIdx + 1) % CHALLENGE_LESSONS.length);
 
+  const handleMythPick = (pickedTrue: boolean) => {
+    setMythPick(pickedTrue);
+    if (pickedTrue === currentMyth.isTrue && !mythHits.includes(currentMyth.id)) {
+      setMythHits((prev) => [...prev, currentMyth.id]);
+      fireConfetti();
+    }
+  };
+
+  const handleMythJump = (nextIdx: number) => {
+    setMythPick(null);
+    setMythIdx(nextIdx);
+  };
+
+  const handleNextMyth = () => handleMythJump((mythIdx + 1) % HOME_MYTH_CARDS.length);
+
   return (
     <section className="home-quiz" aria-labelledby="challenge-title">
       <div className="home-quiz-head">
-        <p className="home-section-eyebrow">
-          <Sparkles size={14} aria-hidden="true" />
-          隨堂練習
-        </p>
+        <div className="home-quiz-mode" role="group" aria-label="切換練習模式">
+          <button
+            type="button"
+            aria-pressed={mode === 'quiz'}
+            onClick={() => setMode('quiz')}
+          >
+            <Sparkles size={14} aria-hidden="true" />
+            <span>隨堂小測驗</span>
+          </button>
+          <button
+            type="button"
+            aria-pressed={mode === 'myth'}
+            onClick={() => setMode('myth')}
+          >
+            <Zap size={14} aria-hidden="true" />
+            <span>真假迷思快閃</span>
+          </button>
+        </div>
+
         <div className="home-quiz-status">
-          {currentTrack && <span className="home-badge">{currentTrack.title_zh}</span>}
-          <span className="tabular-nums">第 {questionIdx + 1} / {CHALLENGE_LESSONS.length} 題</span>
-          {correctIds.length > 0 && <span className="home-badge is-warm">答對 {correctIds.length} 題</span>}
+          {mode === 'quiz' ? (
+            <>
+              {currentTrack && <span className="home-badge">{currentTrack.title_zh}</span>}
+              <span className="tabular-nums">第 {questionIdx + 1} / {CHALLENGE_LESSONS.length} 題</span>
+              {correctIds.length > 0 && <span className="home-badge is-warm">答對 {correctIds.length} 題</span>}
+            </>
+          ) : (
+            <>
+              <span className="home-badge">{currentMyth.tag}</span>
+              <span className="tabular-nums">第 {mythIdx + 1} / {HOME_MYTH_CARDS.length} 題</span>
+              {mythHits.length > 0 && <span className="home-badge is-warm">破除 {mythHits.length} 題</span>}
+            </>
+          )}
         </div>
       </div>
 
-      <div className="home-quiz-dots" role="group" aria-label="隨堂練習題目進度">
-        {CHALLENGE_LESSONS.map((l, i) => {
-          const isCur = i === questionIdx;
-          const isHit = correctIds.includes(l.id);
-          return (
-            <button
-              key={l.id}
-              type="button"
-              onClick={() => handleJump(i)}
-              aria-label={`跳至第 ${i + 1} 題${isHit ? '（已答對）' : ''}`}
-              aria-current={isCur ? 'step' : undefined}
-              className={isCur ? 'is-current' : isHit ? 'is-correct' : undefined}
-            />
-          );
-        })}
-      </div>
-
-      <div className="home-quiz-title-row">
-        <h2 id="challenge-title">用一題，測測你的健康觀念</h2>
-        <button type="button" onClick={handleNextQuestion} className="home-text-link is-small">
-          換一題<ArrowRight size={14} aria-hidden="true" />
-        </button>
-      </div>
-
-      <p className="home-quiz-question">{quiz.question_zh}</p>
-
-      <div className="home-quiz-options" role="group" aria-label={quiz.question_zh}>
-        {quiz.options_zh.map((option, i) => {
-          const picked = answer === i;
-          const isRight = i === quiz.answer;
-          const revealed = answer !== null;
-          const state = revealed && isRight ? ' is-right' : picked && !isRight ? ' is-wrong' : '';
-          return (
-            <button key={option} type="button" aria-pressed={picked} onClick={() => handleSelectOption(i)} className={'home-quiz-option' + state}>
-              <span className="home-quiz-letter" aria-hidden="true">{String.fromCharCode(65 + i)}</span>
-              <span className="flex-1">{option}</span>
-              {revealed && isRight && <CheckCircle2 size={17} aria-hidden="true" className="shrink-0" />}
-            </button>
-          );
-        })}
-      </div>
-
-      {answer !== null && (
-        <div role="status" className="home-quiz-feedback">
-          <p className="font-semibold">
-            {answer === quiz.answer ? '答對了！你已經掌握一個實用觀念。' : '差一點！一起看看背後的原理。'}
-          </p>
-          <p className="mt-1">正確答案：{quiz.options_zh[quiz.answer]}。{quiz.explain_zh}</p>
-          <div className="home-quiz-feedback-actions">
-            <a href={`#learn/${currentLesson.track_id}/${currentLesson.id}`} className="home-text-link">
-              閱讀完整小課：{currentLesson.title_zh}
-              <ArrowRight size={15} aria-hidden="true" />
-            </a>
-            <div className="flex flex-wrap items-center gap-2">
-              <button
-                type="button"
-                onClick={() => {
-                  recordRecall(currentLesson.id, answer === quiz.answer ? 'good' : 'again');
-                  setScheduledId(currentLesson.id);
-                }}
-                className="home-secondary is-small"
-              >
-                <RotateCcw size={14} aria-hidden="true" />
-                {scheduledId === currentLesson.id ? '已排入複習' : '過幾天提醒我複習'}
-              </button>
-              <button type="button" onClick={handleNextQuestion} className="home-primary is-small">
-                下一題<ArrowRight size={14} aria-hidden="true" />
-              </button>
-            </div>
+      {mode === 'quiz' ? (
+        <>
+          <div className="home-quiz-dots" role="group" aria-label="隨堂練習題目進度">
+            {CHALLENGE_LESSONS.map((l, i) => {
+              const isCur = i === questionIdx;
+              const isHit = correctIds.includes(l.id);
+              return (
+                <button
+                  key={l.id}
+                  type="button"
+                  onClick={() => handleJump(i)}
+                  aria-label={`跳至第 ${i + 1} 題${isHit ? '（已答對）' : ''}`}
+                  aria-current={isCur ? 'step' : undefined}
+                  className={isCur ? 'is-current' : isHit ? 'is-correct' : undefined}
+                />
+              );
+            })}
           </div>
-        </div>
+
+          <div className="home-quiz-title-row">
+            <h2 id="challenge-title">用一題，測測你的健康觀念</h2>
+            <button type="button" onClick={handleNextQuestion} className="home-text-link is-small">
+              換一題<ArrowRight size={14} aria-hidden="true" />
+            </button>
+          </div>
+
+          <p className="home-quiz-question">{quiz.question_zh}</p>
+
+          <div className="home-quiz-options" role="group" aria-label={quiz.question_zh}>
+            {quiz.options_zh.map((option, i) => {
+              const picked = answer === i;
+              const isRight = i === quiz.answer;
+              const revealed = answer !== null;
+              const state = revealed && isRight ? ' is-right' : picked && !isRight ? ' is-wrong' : '';
+              return (
+                <button key={option} type="button" aria-pressed={picked} onClick={() => handleSelectOption(i)} className={'home-quiz-option' + state}>
+                  <span className="home-quiz-letter" aria-hidden="true">{String.fromCharCode(65 + i)}</span>
+                  <span className="flex-1">{option}</span>
+                  {revealed && isRight && <CheckCircle2 size={17} aria-hidden="true" className="shrink-0" />}
+                </button>
+              );
+            })}
+          </div>
+
+          {answer !== null && (
+            <div role="status" className="home-quiz-feedback">
+              <p className="font-semibold">
+                {answer === quiz.answer ? '答對了！你已經掌握一個實用觀念。' : '差一點！一起看看背後的原理。'}
+              </p>
+              <p className="mt-1">正確答案：{quiz.options_zh[quiz.answer]}。{quiz.explain_zh}</p>
+              <div className="home-quiz-feedback-actions">
+                <a href={`#learn/${currentLesson.track_id}/${currentLesson.id}`} className="home-text-link">
+                  閱讀完整小課：{currentLesson.title_zh}
+                  <ArrowRight size={15} aria-hidden="true" />
+                </a>
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      recordRecall(currentLesson.id, answer === quiz.answer ? 'good' : 'again');
+                      setScheduledId(currentLesson.id);
+                    }}
+                    className="home-secondary is-small"
+                  >
+                    <RotateCcw size={14} aria-hidden="true" />
+                    {scheduledId === currentLesson.id ? '已排入複習' : '過幾天提醒我複習'}
+                  </button>
+                  <button type="button" onClick={handleNextQuestion} className="home-primary is-small">
+                    下一題<ArrowRight size={14} aria-hidden="true" />
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
+          <p className="home-quiz-note">小測驗只幫助理解，不評估體能或健康風險。</p>
+        </>
+      ) : (
+        <>
+          <div className="home-quiz-dots" role="group" aria-label="迷思快閃題目進度">
+            {HOME_MYTH_CARDS.map((card, i) => {
+              const isCur = i === mythIdx;
+              const isHit = mythHits.includes(card.id);
+              return (
+                <button
+                  key={card.id}
+                  type="button"
+                  onClick={() => handleMythJump(i)}
+                  aria-label={`跳至第 ${i + 1} 則迷思${isHit ? '（已答對）' : ''}`}
+                  aria-current={isCur ? 'step' : undefined}
+                  className={isCur ? 'is-current' : isHit ? 'is-correct' : undefined}
+                />
+              );
+            })}
+          </div>
+
+          <div className="home-quiz-title-row">
+            <h2 id="challenge-title">30 秒判斷：這句說法是真是假？</h2>
+            <button type="button" onClick={handleNextMyth} className="home-text-link is-small">
+              下一張<ArrowRight size={14} aria-hidden="true" />
+            </button>
+          </div>
+
+          <blockquote className="home-myth-statement">「{currentMyth.statement}」</blockquote>
+
+          <div className="home-myth-actions" role="group" aria-label="判斷這句健康說法是否正確">
+            <button
+              type="button"
+              aria-pressed={mythPick === true}
+              onClick={() => handleMythPick(true)}
+              className={
+                'home-myth-btn' +
+                (mythPick !== null && currentMyth.isTrue
+                  ? ' is-right'
+                  : mythPick === true && !currentMyth.isTrue
+                  ? ' is-wrong'
+                  : '')
+              }
+            >
+              <CheckCircle2 size={20} aria-hidden="true" />
+              <span>這是真的（正確觀念）</span>
+            </button>
+            <button
+              type="button"
+              aria-pressed={mythPick === false}
+              onClick={() => handleMythPick(false)}
+              className={
+                'home-myth-btn' +
+                (mythPick !== null && !currentMyth.isTrue
+                  ? ' is-right'
+                  : mythPick === false && currentMyth.isTrue
+                  ? ' is-wrong'
+                  : '')
+              }
+            >
+              <XCircle size={20} aria-hidden="true" />
+              <span>這是迷思（常見誤解）</span>
+            </button>
+          </div>
+
+          {mythPick !== null && (
+            <div role="status" className="home-quiz-feedback">
+              <p className="font-semibold">
+                {mythPick === currentMyth.isTrue ? `答對了！${currentMyth.verdict}` : `差一點！${currentMyth.verdict}`}
+              </p>
+              <p className="mt-1">{currentMyth.explain}</p>
+              <div className="home-quiz-feedback-actions">
+                <a href={'#' + currentMyth.hash} className="home-text-link">
+                  {currentMyth.linkLabel}
+                  <ArrowRight size={15} aria-hidden="true" />
+                </a>
+                <div className="flex flex-wrap items-center gap-2">
+                  <a href="#learn/flashcards" className="home-secondary is-small">
+                    挑戰全 16 題
+                  </a>
+                  <button type="button" onClick={handleNextMyth} className="home-primary is-small">
+                    下一張<ArrowRight size={14} aria-hidden="true" />
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
+          <p className="home-quiz-note">用生活常見傳言練直覺；點下方連結可看完整科學依據與適用限制。</p>
+        </>
       )}
-      <p className="home-quiz-note">小測驗只幫助理解，不評估體能或健康風險。</p>
     </section>
   );
 }

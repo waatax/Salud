@@ -266,3 +266,98 @@ export const HOME_EDITORIAL_PRINCIPLES: string[] = [
   '整理 2024–2026 年的新研究與指引，並註明發表單位與年份。',
   '免費、無廣告，不需註冊；學習紀錄只存在你自己的裝置上。',
 ];
+
+export interface HomeMythCard {
+  id: string;
+  tag: string;
+  statement: string;
+  isTrue: boolean;
+  verdict: string;
+  explain: string;
+  linkLabel: string;
+  hash: string;
+}
+
+/** 8 everyday True/False myth-buster cards on the home page (kept lean so masteryAcademy stays lazy). */
+export const HOME_MYTH_CARDS: HomeMythCard[] = [
+  {
+    id: 'HM-01',
+    tag: '健康飲食',
+    statement: '吃全蛋會讓壞膽固醇飆高，為了護血管應該把蛋黃全部丟掉。',
+    isTrue: false,
+    verdict: '這是過時迷思！',
+    explain: '人體約 70–80% 的膽固醇由肝臟自行調節；對多數健康人來說，適量吃全蛋對血中 LDL 影響有限，真正更該少吃的是飽和脂肪與反式脂肪。',
+    linkLabel: '讀小課：我的餐盤怎麼配',
+    hash: 'learn/eat/L-EAT-01',
+  },
+  {
+    id: 'HM-02',
+    tag: '營養補給品',
+    statement: '健康成人按建議量每天吃 3–5 克一水肌酸，會直接造成腎衰竭。',
+    isTrue: false,
+    verdict: '這是常見誤解！',
+    explain: '數十年人體試驗顯示健康成人每日 3–5 克一水肌酸安全性極高；抽血肌酸酐（Creatinine）略升多半只是代謝副產物假象，可改驗胱抑素 C（Cystatin C）確認（原有腎臟病者仍須先問醫師）。',
+    linkLabel: '看肌酸完整實證與劑量',
+    hash: 'supplements/PERFORMANCE_ENERGY',
+  },
+  {
+    id: 'HM-03',
+    tag: '餐後控糖',
+    statement: '吃完午晚餐後起身輕鬆散步 10–15 分鐘，能讓同一份餐點的血糖高峰更平緩。',
+    isTrue: true,
+    verdict: '完全正確！',
+    explain: '活動中的骨骼肌會直接啟動 GLUT4 葡萄糖通道，不靠胰島素就把血液中的糖送進肌肉當燃料，比飯後坐著滑手機護血管得多。',
+    linkLabel: '讀小課：醣、糖與膳食纖維',
+    hash: 'learn/eat/L-EAT-03',
+  },
+  {
+    id: 'HM-04',
+    tag: '運動步行',
+    statement: '每天如果沒走到 10,000 步，對心血管健康和長壽就幾乎沒有幫助。',
+    isTrue: false,
+    verdict: '這是迷思！',
+    explain: '2025 年《Lancet Public Health》大型統合分析發現：每天約 7,000 步就與全因死亡率顯著下降相關；原本少動的人，光是每天多走 1,000–2,000 步就有很明顯的回報。',
+    linkLabel: '讀小課：每週 150 分鐘基本盤',
+    hash: 'learn/move/L-MOVE-01',
+  },
+  {
+    id: 'HM-05',
+    tag: '睡眠科學',
+    statement: '睡前小酌一杯紅酒或威士忌，既能加快入睡又能讓人睡得更深沉。',
+    isTrue: false,
+    verdict: '這是迷思！',
+    explain: '酒精雖會讓人很快昏沉，但 3–4 小時後進入代謝反彈期，反而切碎後半夜的深睡與快速動眼期（REM），並放鬆咽喉肌肉加重打呼。',
+    linkLabel: '讀小課：咖啡因與酒精怎麼偷走睡眠',
+    hash: 'learn/rest/L-REST-03',
+  },
+  {
+    id: 'HM-06',
+    tag: '蛋白質分配',
+    statement: '把一天需要的蛋白質平均分到早、午、晚三餐，比全部集中在晚餐吃更能幫助維持肌肉。',
+    isTrue: true,
+    verdict: '完全正確！',
+    explain: '每餐約 20–30 克（約一掌心豆魚蛋肉）就能跨越白胺酸觸發肌肉合成的門檻；三餐平均分配特別能幫助中高齡與減重族群守住肌力。',
+    linkLabel: '讀小課：蛋白質怎麼吃才夠',
+    hash: 'learn/eat/L-EAT-02',
+  },
+  {
+    id: 'HM-07',
+    tag: '膳食纖維',
+    statement: '補充洋車前子殼粉幫助降低壞膽固醇（LDL）時，一定要搭配至少 250 毫升足量溫水喝下。',
+    isTrue: true,
+    verdict: '完全正確！',
+    explain: '洋車前子遇水會迅速膨脹成凝膠、把腸道膽汁酸帶出體外；水量不足不只容易腹脹便祕，更可能有食道阻塞風險，且須與處方藥間隔 2 小時。',
+    linkLabel: '看膳食纖維與益生元實證',
+    hash: 'supplements/FIBER_PREBIOTICS',
+  },
+  {
+    id: 'HM-08',
+    tag: '健檢判讀',
+    statement: '只要抽血的肝指數 AST / ALT（GOT / GPT）在正常範圍內，就絕對不會有脂肪肝或肝纖維化。',
+    isTrue: false,
+    verdict: '這是常見誤區！',
+    explain: '肝指數只反映抽血當下肝細胞有沒有正在發炎壞死；許多中度脂肪肝或已形成的肝纖維化肝指數仍正常，須配合腹部超音波、FIB-4 與 B/C 肝篩檢判讀。',
+    linkLabel: '看懂脂肪肝與肝功能檢查',
+    hash: 'gastro/MASLD_FATTY',
+  },
+];
