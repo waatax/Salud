@@ -433,3 +433,48 @@ test('masteryAcademy (v6.8): learner growth progression, 8 medical disciplines, 
   assert.match(topTargets('知識閃卡'), /learn\/flashcards/);
   assert.match(topTargets('醫學學科'), /learn\/academy/);
 });
+
+// ── v8.0: every home-page destination resolves, each shortcut finds something ──
+import {
+  HOME_FEATURED_LESSON_ID, HOME_INTENTS, HOME_PILLARS, HOME_QUICK_QUESTIONS, HOME_STARTERS,
+} from '../../data/learning/homeGuide';
+
+test('home guide: every pillar, goal step, starter and extra link resolves to a real page', () => {
+  const dead: string[] = [];
+  const check = (from: string, hash: string) => {
+    const why = deadLinkReason(hash);
+    if (why) dead.push(`${from} → #${hash} (${why})`);
+  };
+  for (const p of HOME_PILLARS) {
+    check(`pillar ${p.id}`, p.hash);
+    p.links.forEach((l) => check(`pillar ${p.id} · ${l.label}`, l.hash));
+  }
+  for (const intent of HOME_INTENTS) {
+    intent.steps.forEach((s, i) => check(`goal ${intent.id} step ${i + 1}`, s.hash));
+    intent.more.forEach((l) => check(`goal ${intent.id} · ${l.label}`, l.hash));
+  }
+  HOME_STARTERS.forEach((s) => check(`starter ${s.label}`, s.hash));
+  assert.deepEqual(dead, []);
+});
+
+test('home guide: healthy diet leads, ids are unique and each goal has three steps', () => {
+  assert.equal(HOME_PILLARS[0].id, 'diet', 'healthy diet is the first pillar');
+  assert.equal(HOME_INTENTS[0].id, 'diet', 'healthy diet is the first goal');
+  assert.ok(ALL_LESSONS.some((l) => l.id === HOME_FEATURED_LESSON_ID), 'featured lesson exists');
+  assert.equal(new Set(HOME_PILLARS.map((p) => p.id)).size, HOME_PILLARS.length);
+  assert.equal(new Set(HOME_INTENTS.map((i) => i.id)).size, HOME_INTENTS.length);
+  for (const intent of HOME_INTENTS) {
+    assert.equal(intent.steps.length, 3, intent.id);
+    assert.ok(intent.tip.length >= 20 && intent.summary.length >= 20, `${intent.id} needs a real summary and tip`);
+    // A goal's three steps should lead to three different places.
+    assert.equal(new Set(intent.steps.map((s) => s.hash)).size, 3, `${intent.id} repeats a step`);
+  }
+  for (const p of HOME_PILLARS) assert.equal(new Set(p.links.map((l) => l.hash + l.label)).size, p.links.length, p.id);
+});
+
+test('home guide: every quick question returns search results', () => {
+  const docs = buildSearchIndex();
+  for (const q of HOME_QUICK_QUESTIONS) {
+    assert.ok(searchDocs(docs, q.query, 6).length > 0, `quick question "${q.label}" (${q.query}) finds nothing`);
+  }
+});

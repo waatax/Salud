@@ -1,7 +1,7 @@
 import { AlertTriangle, ExternalLink } from 'lucide-react';
 import { useLanguage } from '../../i18n';
 import { useModal } from '../../context/ModalContext';
-import { APP_VERSION } from '../../config/version';
+import { APP_VERSION, CONTENT_REVIEWED_EN, CONTENT_REVIEWED_ZH } from '../../config/version';
 
 const groups = [
   {
@@ -67,7 +67,9 @@ export function SiteFooter() {
         ))}
       </div>
       <div className="mt-5 flex flex-wrap items-center justify-between gap-x-5 border-t border-slate-200 pt-2 text-sm text-slate-600 dark:border-slate-800 dark:text-slate-300">
-        <span>Salud · v{APP_VERSION}</span>
+        <span className="py-2">
+          Salud · v{APP_VERSION} · {zh ? `內容最後整理：${CONTENT_REVIEWED_ZH}` : `Content last reviewed: ${CONTENT_REVIEWED_EN}`}
+        </span>
         <a href="https://github.com/waatax/Salud" target="_blank" rel="noopener noreferrer" className={footerLink}>
           {zh ? 'GitHub 原始碼' : 'GitHub source code'}
           <ExternalLink size={14} aria-hidden="true" />

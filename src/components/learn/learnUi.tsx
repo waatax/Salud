@@ -140,7 +140,7 @@ export const PageHeader: React.FC<{
 }> = ({ eyebrow, title, lead, children }) => (
   <header className="space-y-3 pb-2">
     {eyebrow && <p className="text-xs font-semibold tracking-wide text-emerald-700 dark:text-emerald-400">{eyebrow}</p>}
-    <h1 className="text-2xl sm:text-3xl font-display font-bold tracking-tight text-slate-900 dark:text-white text-balance">
+    <h1 className="font-editorial text-[1.7rem] leading-snug sm:text-[2.1rem] sm:leading-[1.3] font-bold text-slate-900 dark:text-white text-balance">
       {title}
     </h1>
     {lead && <p className="text-base leading-7 text-slate-600 dark:text-slate-300 max-w-3xl">{lead}</p>}

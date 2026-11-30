@@ -22,7 +22,9 @@ import {
   Search,
   ChevronDown,
   ChevronUp,
-  Copy
+  Copy,
+  FileCheck2,
+  ShieldCheck,
 } from 'lucide-react';
 import { useNavigation } from '../../context/NavigationContext';
 import { useLearningProgress, lessonPointId } from '../../hooks/useLearningProgress';
@@ -661,6 +663,12 @@ const LessonReader: React.FC<{ track: LearningTrack; lesson: Lesson }> = ({ trac
     ['lesson-visual', '圖解與對照表'],
     ['deep-h', '延伸閱讀'],
   ];
+  const jumpTo = (id: string) => {
+    if (id === 'lesson-visual') setShowVisual(true);
+    const target = document.getElementById(id);
+    target?.scrollIntoView({ block: 'start' });
+    target?.focus({ preventScroll: true });
+  };
 
   return (
     <article className="lesson-reader max-w-3xl mx-auto space-y-8 animate-fade-in" aria-labelledby="lesson-title">
@@ -681,9 +689,25 @@ const LessonReader: React.FC<{ track: LearningTrack; lesson: Lesson }> = ({ trac
             </span>
           )}
         </div>
-        <h1 id="lesson-title" className="text-2xl sm:text-3xl font-display font-bold tracking-tight text-slate-900 dark:text-white text-balance">
+        <h1 id="lesson-title" className="font-editorial text-[1.7rem] leading-snug sm:text-[2.15rem] sm:leading-[1.3] font-bold text-slate-900 dark:text-white text-balance">
           {lesson.title_zh}
         </h1>
+        <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-slate-600 dark:text-slate-400">
+          {hasSources && (
+            <button
+              type="button"
+              onClick={() => jumpTo('source-h')}
+              className="inline-flex min-h-9 items-center gap-1.5 font-semibold text-emerald-800 underline-offset-4 hover:underline dark:text-emerald-300"
+            >
+              <FileCheck2 className="w-4 h-4" aria-hidden="true" />
+              依據 {lesson.sources?.length} 個參考來源
+            </button>
+          )}
+          <span className="inline-flex items-center gap-1.5">
+            <ShieldCheck className="w-4 h-4 text-emerald-700 dark:text-emerald-400" aria-hidden="true" />
+            衛教內容，不取代醫師的個別評估
+          </span>
+        </p>
         <div className="flex gap-1" aria-hidden="true">
           {track.lessons.map((l, i) => (
             <span
@@ -712,13 +736,9 @@ const LessonReader: React.FC<{ track: LearningTrack; lesson: Lesson }> = ({ trac
       </div>
 
       <nav aria-label="本課閱讀導覽" className="flex flex-wrap gap-2 border-y border-slate-200 py-3 dark:border-slate-800">
+        <span className="sr-only">跳到：</span>
         {readingSections.map(([id, label]) => (
-          <button key={id} type="button" onClick={() => {
-            if (id === 'lesson-visual') setShowVisual(true);
-            const target = document.getElementById(id);
-            target?.scrollIntoView({ block: 'start' });
-            target?.focus({ preventScroll: true });
-          }} className="min-h-11 rounded-full border border-slate-200 px-4 text-sm text-slate-700 hover:border-emerald-600 dark:border-slate-700 dark:text-slate-300">{label}</button>
+          <button key={id} type="button" onClick={() => jumpTo(id)} className="min-h-11 rounded-full border border-slate-200 bg-white/70 px-4 text-sm text-slate-700 transition-colors hover:border-emerald-600 hover:text-emerald-800 dark:border-slate-700 dark:bg-slate-900/40 dark:text-slate-300 dark:hover:text-emerald-300">{label}</button>
         ))}
       </nav>
 

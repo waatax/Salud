@@ -48,6 +48,9 @@ a.discovery-card:hover, button.discovery-card:hover { border-color: rgb(var(--em
 .animate-spin-slow {
   animation: spin-slow 18s linear infinite;
 }
+/* v8.0: one editorial voice for page titles (home, hubs, learner pages, lessons): CJK serif
+   headline over a sans body. Noto Serif TC 700 is loaded in index.html. */
+.font-editorial { font-family: "Noto Serif TC", "PMingLiU", "Songti TC", serif; letter-spacing: .015em; }
 /* v6.4: shared opening of the specialist hubs — same quiet surface as the home hero. */
 .hub-hero { background: linear-gradient(135deg, var(--surface) 0%, var(--card) 100%); }
 .hub-hero h1 { text-wrap: balance; }
