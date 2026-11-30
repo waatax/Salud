@@ -8,6 +8,7 @@ import {
   Zap,
   RotateCcw
 } from 'lucide-react';
+import { pressable } from '../../utils/pressable';
 
 const STORAGE_KEY = 'salud_ultrahealth_habits';
 
@@ -31,7 +32,7 @@ export const AtomicHabitTracker: React.FC = () => {
     }
   }, [completedHabits]);
 
-  const toggleHabit = (id: string, e: React.MouseEvent) => {
+  const toggleHabit = (id: string, e: React.SyntheticEvent) => {
     const isCompleted = completedHabits.includes(id);
     let newCompleted: string[];
 
@@ -167,7 +168,7 @@ export const AtomicHabitTracker: React.FC = () => {
           return (
             <div
               key={habit.id}
-              onClick={(e) => toggleHabit(habit.id, e)}
+              {...pressable((e) => toggleHabit(habit.id, e), isDone)}
               className={`p-6 rounded-3xl border cursor-pointer transition-all relative overflow-hidden group ${
                 isDone
                   ? 'bg-emerald-500/10 dark:bg-emerald-500/15 border-emerald-500/50 shadow-sm'

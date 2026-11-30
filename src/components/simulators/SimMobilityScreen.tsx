@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useLanguage } from '../../i18n';
 import { ShieldCheck, AlertCircle, Activity, Sparkles, Check } from 'lucide-react';
 import { MOBILITY_SCREEN_TESTS } from '../../data/mobilityData';
+import { pressable } from '../../utils/pressable';
 
 export const SimMobilityScreen: React.FC = () => {
   const { language } = useLanguage();
@@ -95,7 +96,7 @@ export const SimMobilityScreen: React.FC = () => {
           return (
             <div
               key={test.id}
-              onClick={() => toggleTest(test.id)}
+              {...pressable(() => toggleTest(test.id))}
               className={`p-4 rounded-2xl border cursor-pointer transition-all ${
                 isPassed
                   ? 'bg-slate-800/60 border-emerald-500/50 hover:border-emerald-400'

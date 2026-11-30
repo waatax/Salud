@@ -25,6 +25,7 @@ import {
   RotateCcw
 } from 'lucide-react';
 import { getChapterKnowledgeConfig } from '../../data/chapterKnowledgeConfig';
+import { pressable } from '../../utils/pressable';
 
 interface Props {
   pages: KnowledgePage[];
@@ -226,7 +227,7 @@ export const MedicalKnowledgeBase: React.FC<Props> = ({
           {clinicalConstants.map((c) => (
             <div
               key={c.id}
-              onClick={() => onSelectPage(c.targetPage)}
+              {...pressable(() => onSelectPage(c.targetPage))}
               className="btn-tactile p-3 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/70 hover:border-nature-sky-400 dark:hover:border-nature-sky-600 cursor-pointer transition-all shadow-xs space-y-1 group"
             >
               <div className="flex items-center justify-between font-mono text-[0.75rem] text-slate-400">
@@ -475,10 +476,10 @@ export const MedicalKnowledgeBase: React.FC<Props> = ({
               return (
                 <div
                   key={step.step}
-                  onClick={() => {
+                  {...pressable(() => {
                     setSelectedPathwayStep(isStepSelected ? null : step.step);
                     setSelectedTag(null);
-                  }}
+                  }, isStepSelected)}
                   className={`btn-tactile p-3 rounded-2xl border transition-all cursor-pointer text-left space-y-1.5 ${
                     isStepSelected
                       ? 'border-nature-sky-500 bg-sky-50/90 dark:bg-sky-950/60 ring-2 ring-nature-sky-400/30 font-bold shadow-xs'
@@ -519,7 +520,7 @@ export const MedicalKnowledgeBase: React.FC<Props> = ({
               return (
                 <div
                   key={page.id}
-                  onClick={() => onSelectPage(page.id)}
+                  {...pressable(() => onSelectPage(page.id))}
                   className={`btn-tactile p-5 sm:p-6 rounded-3xl border transition-all cursor-pointer shadow-sm hover:shadow-lg flex flex-col justify-between group relative overflow-hidden backdrop-blur-xs ${
                     hasGated
                       ? 'border-rose-200/90 dark:border-rose-900/60 bg-gradient-to-b from-rose-50/35 via-white to-white dark:from-rose-950/25 dark:via-salud-dark-card dark:to-slate-950 hover:border-rose-400'
@@ -629,11 +630,11 @@ export const MedicalKnowledgeBase: React.FC<Props> = ({
                         {page.tags.map((tag) => (
                           <span
                             key={tag}
-                            onClick={(e) => {
+                            {...pressable((e) => {
                               e.stopPropagation();
                               setSelectedTag(tag);
                               setSelectedPathwayStep(null);
-                            }}
+                            }, selectedTag === tag)}
                             className={`text-[0.75rem] font-mono px-2.5 py-0.5 rounded-xl border transition-all ${getTagColor(
                               tag
                             )}`}
@@ -679,7 +680,7 @@ export const MedicalKnowledgeBase: React.FC<Props> = ({
                 return (
                   <div
                     key={page.id}
-                    onClick={() => onSelectPage(page.id)}
+                    {...pressable(() => onSelectPage(page.id))}
                     className="p-4 hover:bg-slate-50 dark:hover:bg-slate-800/50 cursor-pointer transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-3 group"
                   >
                     <div className="flex items-start gap-3 min-w-0">

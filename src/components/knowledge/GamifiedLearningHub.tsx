@@ -11,6 +11,7 @@ import {
   Droplets,
   RotateCcw
 } from 'lucide-react';
+import { pressable } from '../../utils/pressable';
 
 interface Props {
   completedPages: string[];
@@ -516,7 +517,7 @@ export const GamifiedLearningHub: React.FC<Props> = ({ completedPages, onSelectP
             return (
               <div
                 key={medal.id}
-                onClick={() => medal.requiredPage && onSelectPage(medal.requiredPage)}
+                {...pressable(() => medal.requiredPage && onSelectPage(medal.requiredPage))}
                 className={`p-3 rounded-2xl border transition-all text-center space-y-1.5 cursor-pointer ${
                   isUnlocked
                     ? 'border-amber-300 dark:border-amber-700 bg-amber-50/70 dark:bg-amber-950/40 shadow-xs'

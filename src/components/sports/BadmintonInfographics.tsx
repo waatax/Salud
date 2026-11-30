@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useLanguage } from '../../i18n';
 import { BADMINTON_INFOGRAPHICS } from '../../data/badmintonData';
 import { Wind, Zap, Activity, Compass } from 'lucide-react';
+import { pressable } from '../../utils/pressable';
 
 export const BadmintonInfographics: React.FC = () => {
   const { language } = useLanguage();
@@ -170,7 +171,7 @@ export const BadmintonInfographics: React.FC = () => {
             {kineticPhases.map((phase, idx) => (
               <div
                 key={idx}
-                onClick={() => setActiveKineticPhase(idx)}
+                {...pressable(() => setActiveKineticPhase(idx), activeKineticPhase === idx)}
                 className={`p-2.5 rounded-xl border cursor-pointer transition-all flex items-center justify-between text-xs ${
                   activeKineticPhase === idx
                     ? 'bg-nature-amber-500 text-white font-bold border-nature-amber-600 shadow-sm shadow'

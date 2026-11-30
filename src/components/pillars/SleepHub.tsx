@@ -32,6 +32,7 @@ import {
   Map as MapIcon,
 } from 'lucide-react';
 import { LazyAtlasPanel } from '../knowledge/LazyAtlasPanel';
+import { pressable } from '../../utils/pressable';
 
 const SLEEP_TAB_GROUPS: HubTabGroup<SleepSubTab>[] = [
   {
@@ -542,7 +543,7 @@ export const SleepHub: React.FC = () => {
               return (
                 <div
                   key={q.id}
-                  onClick={() => toggleStopBang(q.id)}
+                  {...pressable(() => toggleStopBang(q.id), isChecked)}
                   className={`p-3.5 rounded-2xl border transition-all cursor-pointer flex items-center justify-between gap-3 ${
                     isChecked
                       ? 'bg-rose-50/90 dark:bg-rose-950/40 border-rose-400 dark:border-rose-600 text-slate-900 dark:text-white'

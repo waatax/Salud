@@ -20,6 +20,7 @@ import {
   FileCheck2,
   Compass
 } from 'lucide-react';
+import { pressable } from '../../utils/pressable';
 
 interface Props {
   kp: KnowledgePoint;
@@ -386,7 +387,7 @@ export const KpInfoGraphRenderer: React.FC<Props> = ({ kp }) => {
               {graph.steps.map((st, idx) => (
                 <div
                   key={idx}
-                  onClick={() => setActiveStepIndex(idx)}
+                  {...pressable(() => setActiveStepIndex(idx), activeStepIndex === idx)}
                   className={`p-3 rounded-xl border cursor-pointer transition-all ${
                     activeStepIndex === idx
                       ? 'bg-slate-800 border-salud-cyan shadow-md ring-1 ring-salud-cyan/50'

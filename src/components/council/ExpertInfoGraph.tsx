@@ -12,6 +12,7 @@ import {
   FileCheck2,
   Eye
 } from 'lucide-react';
+import { pressable } from '../../utils/pressable';
 
 interface Props {
   title: string;
@@ -310,7 +311,7 @@ export const ExpertInfoGraph: React.FC<Props> = ({
             return (
               <div
                 key={idx}
-                onClick={() => setActiveStepIndex(idx)}
+                {...pressable(() => setActiveStepIndex(idx), isSelected)}
                 className={`p-3.5 rounded-2xl border transition-all cursor-pointer flex flex-col justify-between space-y-2 ${getStepColorClass(
                   step.type,
                   isSelected

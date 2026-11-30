@@ -23,6 +23,7 @@ import {
   Pill,
   Sliders,
 } from 'lucide-react';
+import { pressable } from '../../utils/pressable';
 
 interface Props {
   onSelectChapter: (chapterId: string) => void;
@@ -41,8 +42,8 @@ const DIET_TAB_GROUPS: HubTabGroup<DietSubTab>[] = [
   {
     label: '延伸與專章',
     tabs: [
-      { id: 'supplements', label: '特別營養品與補給品（蛋白/肌酸/維他命/纖維）', icon: Pill },
-      { id: 'chapters', label: '水（W）、油（O）、酒（A）專章', icon: BookOpen },
+      { id: 'supplements', label: '保健品標示與用藥安全', icon: Pill },
+      { id: 'chapters', label: '喝水・選油・飲酒專章', icon: BookOpen },
     ],
   },
 ];
@@ -53,7 +54,7 @@ export const DietaryPatternsHub: React.FC<Props> = ({ onSelectChapter }) => {
   const [activeSubTab, setActiveSubTab] = useState<DietSubTab>(() =>
     window.location.hash.startsWith('#diet/patterns') ? 'simulator' : 'nutrients'
   );
-  const [showAllChapters, setShowAllChapters] = useState(false);
+  const [showAllChapters, setShowAllChapters] = useState(true);
 
   useEffect(() => {
     const onHash = () => {
@@ -103,31 +104,44 @@ export const DietaryPatternsHub: React.FC<Props> = ({ onSelectChapter }) => {
           {/* Sub-Tab 2: Nutrition & Supplements Hub (Integrated) */}
           {activeSubTab === 'supplements' && (
             <div className="space-y-6 pt-2 animate-fade-in">
+              <a
+                href="#supplements"
+                className="flex items-center justify-between gap-3 rounded-2xl border border-emerald-200 dark:border-emerald-800/70 bg-emerald-50/70 dark:bg-emerald-950/30 px-5 py-4 text-emerald-900 dark:text-emerald-200 hover:border-emerald-400 transition-colors"
+              >
+                <span className="flex items-center gap-3 min-w-0">
+                  <Pill className="w-5 h-5 shrink-0" aria-hidden="true" />
+                  <span className="min-w-0">
+                    <strong className="block">想查某一種補給品值不值得吃？</strong>
+                    <span className="block text-sm text-emerald-800/90 dark:text-emerald-300/90">到營養補給品專區，看研究強度、建議劑量、吸收型態與安全上限</span>
+                  </span>
+                </span>
+                <ArrowRight className="w-5 h-5 shrink-0" aria-hidden="true" />
+              </a>
               {/* TFDA Firewall Overview */}
               <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
                 <div className="flex items-center gap-2 text-sm font-bold text-nature-green-700 dark:text-nature-green-400 font-display">
                   <ShieldCheck className="w-5 h-5 text-nature-green-600 dark:text-nature-green-400" />
-                  <span>台灣食藥署 (TFDA) 食品與藥品四層分級：看懂包裝標示</span>
+                  <span>看懂包裝標示：台灣食藥署的食品與藥品四個等級</span>
                 </div>
 
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 font-mono text-center text-xs">
                   <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-0.5 shadow-sm">
-                    <span className="text-slate-400 text-[0.75rem] block">Level 1</span>
+                    <span className="text-slate-500 text-[0.75rem] block">第 1 級</span>
                     <strong className="text-slate-800 dark:text-slate-300">一般食品</strong>
                     <span className="text-[0.75rem] text-slate-500 block">不得宣稱療效或特定保健功效</span>
                   </div>
                   <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-0.5 shadow-sm">
-                    <span className="text-slate-400 text-[0.75rem] block">Level 2</span>
+                    <span className="text-slate-500 text-[0.75rem] block">第 2 級</span>
                     <strong className="text-nature-sky-700 dark:text-nature-sky-400 font-bold">膳食營養補充劑</strong>
                     <span className="text-[0.75rem] text-slate-500 block">補充日常飲食不足的維生素或礦物質</span>
                   </div>
                   <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-0.5 shadow-sm">
-                    <span className="text-slate-400 text-[0.75rem] block">Level 3</span>
+                    <span className="text-slate-500 text-[0.75rem] block">第 3 級</span>
                     <strong className="text-nature-green-700 dark:text-nature-green-400 font-bold">健康食品 (小綠人標章)</strong>
                     <span className="text-[0.75rem] text-slate-500 block">經審核具特定保健功效，但不能取代藥物</span>
                   </div>
                   <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-0.5 shadow-sm">
-                    <span className="text-slate-400 text-[0.75rem] block">Level 4</span>
+                    <span className="text-slate-500 text-[0.75rem] block">第 4 級</span>
                     <strong className="text-purple-700 dark:text-purple-400 font-bold">指示/處方藥品</strong>
                     <span className="text-[0.75rem] text-slate-500 block">具臨床試驗驗證之疾病治療效果</span>
                   </div>
@@ -171,14 +185,14 @@ export const DietaryPatternsHub: React.FC<Props> = ({ onSelectChapter }) => {
                 {/* 1. Chapter W (Hydration) */}
                 {chapterW && (
                   <div
-                    onClick={() => onSelectChapter('W')}
+                    {...pressable(() => onSelectChapter('W'))}
                     className="btn-tactile p-5 rounded-2xl border border-nature-sky-200 dark:border-nature-sky-800/60 bg-white dark:bg-slate-900/80 hover:border-nature-sky-400 dark:hover:border-nature-sky-500 cursor-pointer transition-all shadow-sm hover:shadow-md space-y-3 group"
                   >
                     <div className="flex items-center justify-between">
                       <div className="w-9 h-9 rounded-xl bg-nature-sky-100 dark:bg-nature-sky-950/60 border border-nature-sky-200 dark:border-nature-sky-800/50 flex items-center justify-center text-nature-sky-600 dark:text-nature-sky-400">
                         <Droplets className="w-5 h-5" />
                       </div>
-                      <span className="font-mono text-xs font-bold text-nature-sky-700 dark:text-nature-sky-400">Chapter W</span>
+                      <span className="text-xs font-bold text-nature-sky-700 dark:text-nature-sky-400">W 專章・喝水</span>
                     </div>
                     <div>
                       <h4 className="font-bold text-sm text-slate-900 dark:text-white group-hover:text-nature-sky-700 dark:group-hover:text-nature-sky-300 transition-colors">
@@ -200,14 +214,14 @@ export const DietaryPatternsHub: React.FC<Props> = ({ onSelectChapter }) => {
                 {/* 2. Chapter O (Fats & Oils) */}
                 {chapterO && (
                   <div
-                    onClick={() => onSelectChapter('O')}
+                    {...pressable(() => onSelectChapter('O'))}
                     className="btn-tactile p-5 rounded-2xl border border-nature-amber-200 dark:border-nature-amber-800/60 bg-white dark:bg-slate-900/80 hover:border-nature-amber-400 dark:hover:border-nature-amber-500 cursor-pointer transition-all shadow-sm hover:shadow-md space-y-3 group"
                   >
                     <div className="flex items-center justify-between">
                       <div className="w-9 h-9 rounded-xl bg-nature-amber-100 dark:bg-nature-amber-950/60 border border-nature-amber-200 dark:border-nature-amber-800/50 flex items-center justify-center text-nature-amber-600 dark:text-nature-amber-400">
                         <Flame className="w-5 h-5" />
                       </div>
-                      <span className="font-mono text-xs font-bold text-nature-amber-700 dark:text-nature-amber-400">Chapter O</span>
+                      <span className="text-xs font-bold text-nature-amber-700 dark:text-nature-amber-400">O 專章・選油</span>
                     </div>
                     <div>
                       <h4 className="font-bold text-sm text-slate-900 dark:text-white group-hover:text-nature-amber-700 dark:group-hover:text-nature-amber-300 transition-colors">
@@ -229,14 +243,14 @@ export const DietaryPatternsHub: React.FC<Props> = ({ onSelectChapter }) => {
                 {/* 3. Chapter A (Alcohol - strictly ordered last) */}
                 {chapterA && (
                   <div
-                    onClick={() => onSelectChapter('A')}
+                    {...pressable(() => onSelectChapter('A'))}
                     className="btn-tactile p-5 rounded-2xl border border-purple-200 dark:border-purple-800/60 bg-white dark:bg-slate-900/80 hover:border-purple-400 dark:hover:border-purple-500 cursor-pointer transition-all shadow-sm hover:shadow-md space-y-3 group"
                   >
                     <div className="flex items-center justify-between">
                       <div className="w-9 h-9 rounded-xl bg-purple-100 dark:bg-purple-950/60 border border-purple-200 dark:border-purple-800/50 flex items-center justify-center text-purple-600 dark:text-purple-400">
                         <Wine className="w-5 h-5" />
                       </div>
-                      <span className="font-mono text-xs font-bold text-purple-700 dark:text-purple-400">Chapter A (酒精)</span>
+                      <span className="text-xs font-bold text-purple-700 dark:text-purple-400">A 專章・飲酒</span>
                     </div>
                     <div>
                       <h4 className="font-bold text-sm text-slate-900 dark:text-white group-hover:text-purple-700 dark:group-hover:text-purple-300 transition-colors">
@@ -267,10 +281,10 @@ export const DietaryPatternsHub: React.FC<Props> = ({ onSelectChapter }) => {
               <div>
                 <h4 className="font-display font-bold text-sm sm:text-base text-slate-900 dark:text-white flex items-center gap-2">
                   <Layers className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-                  <span>11 章飲食營養主題地圖</span>
+                  <span>完整飲食營養課綱：11 章</span>
                 </h4>
                 <p className="text-xs text-slate-500 pt-0.5">
-                  涵蓋水分、食用油、飲酒風險，以及能量平衡、蛋白質、膳食纖維、微量營養素與台灣外食指南
+                  從喝水、選油、飲酒，到熱量、蛋白質、醣與纖維、糖、鈉鉀、微量營養素、飲食模式與外食標示，每章附圖解與互動試算。
                 </p>
               </div>
               <button
@@ -291,7 +305,7 @@ export const DietaryPatternsHub: React.FC<Props> = ({ onSelectChapter }) => {
                   return (
                     <div
                       key={ch.id}
-                      onClick={() => onSelectChapter(ch.id)}
+                      {...pressable(() => onSelectChapter(ch.id))}
                       className={`btn-tactile p-3.5 rounded-2xl border text-left transition-all cursor-pointer ${
                         isPublished
                           ? 'border-emerald-200 dark:border-emerald-800/50 bg-white dark:bg-slate-900 hover:border-emerald-400'
@@ -301,8 +315,8 @@ export const DietaryPatternsHub: React.FC<Props> = ({ onSelectChapter }) => {
                       }`}
                     >
                       <div className="flex items-center justify-between font-mono text-[0.75rem] mb-1">
-                        <span className="font-bold text-slate-700 dark:text-slate-300">Chapter {ch.id}</span>
-                        <span
+                        <span className="font-bold text-slate-700 dark:text-slate-300">{ch.id} 章</span>
+                        {!isPublished && <span
                           className={`px-1.5 py-0.2 rounded font-bold border ${
                             isPublished
                               ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800'
@@ -311,8 +325,8 @@ export const DietaryPatternsHub: React.FC<Props> = ({ onSelectChapter }) => {
                               : 'bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400 border-slate-200 dark:border-slate-700'
                           }`}
                         >
-                          {isPublished ? '已發布' : isDev ? '擴充中' : '課綱預覽'}
-                        </span>
+                          {isDev ? '擴充中' : '課綱預覽'}
+                        </span>}
                       </div>
                       <h5 className="font-bold text-xs text-slate-900 dark:text-white truncate">
                         {language === 'zh-TW' ? ch.title_zh : ch.title_en}

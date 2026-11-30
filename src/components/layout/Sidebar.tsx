@@ -191,7 +191,7 @@ export const Sidebar: React.FC<{ variant?: 'desktop' | 'drawer' }> = ({ variant 
                 <li key={sub.hash}>
                   <button
                     onClick={() => nav.go(sub.hash)}
-                    className={subLink(isActive)}
+                    aria-current={isActive ? 'page' : undefined} className={subLink(isActive)}
                   >
                     <SubIcon className={`w-3.5 h-3.5 shrink-0 ${isActive ? 'text-emerald-700 dark:text-emerald-400' : 'text-slate-400'}`} aria-hidden="true" />
                     <span className="truncate">{zh ? sub.label_zh : sub.label_en}</span>
@@ -206,7 +206,7 @@ export const Sidebar: React.FC<{ variant?: 'desktop' | 'drawer' }> = ({ variant 
                 <li key={ch.id}>
                   <button
                     onClick={() => nav.selectChapter(ch.id)}
-                    className={subLink(isActive)}
+                    aria-current={isActive ? 'page' : undefined} className={subLink(isActive)}
                   >
                     <ChIcon className={`w-3.5 h-3.5 shrink-0 ${ch.tone}`} aria-hidden="true" />
                     <span className="font-semibold text-emerald-700 dark:text-emerald-400 w-3">{ch.id}</span>
@@ -228,7 +228,7 @@ export const Sidebar: React.FC<{ variant?: 'desktop' | 'drawer' }> = ({ variant 
                     const isActive = nav.activePillar === 'clinic' && clinicDept[0] === 'clinic' && clinicDept[1] === d.id;
                     return (
                       <li key={d.id}>
-                        <button onClick={() => nav.go(`clinic/${d.id}`)} className={subLink(isActive)}>
+                        <button onClick={() => nav.go(`clinic/${d.id}`)} aria-current={isActive ? 'page' : undefined} className={subLink(isActive)}>
                           <span className="truncate">{d.name_zh}</span>
                         </button>
                       </li>
@@ -249,7 +249,7 @@ export const Sidebar: React.FC<{ variant?: 'desktop' | 'drawer' }> = ({ variant 
                 <li key={sub.hash}>
                   <button
                     onClick={() => nav.go(sub.hash)}
-                    className={subLink(isActive)}
+                    aria-current={isActive ? 'page' : undefined} className={subLink(isActive)}
                   >
                     <SubIcon className={`w-3.5 h-3.5 shrink-0 ${isActive ? 'text-emerald-700 dark:text-emerald-400' : 'text-slate-400'}`} aria-hidden="true" />
                     <span className="truncate">{zh ? sub.label_zh : sub.label_en}</span>

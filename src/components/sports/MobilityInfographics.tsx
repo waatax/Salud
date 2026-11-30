@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useLanguage } from '../../i18n';
 import { MOBILITY_INFOGRAPHICS } from '../../data/mobilityData';
 import { RotateCw, Zap, Layers, CheckCircle2 } from 'lucide-react';
+import { pressable } from '../../utils/pressable';
 
 export const MobilityInfographics: React.FC = () => {
   const { language } = useLanguage();
@@ -104,7 +105,7 @@ export const MobilityInfographics: React.FC = () => {
               return (
                 <div
                   key={idx}
-                  onClick={() => setSelectedJointIdx(idx)}
+                  {...pressable(() => setSelectedJointIdx(idx), isSelected)}
                   className={`p-2 rounded-xl border cursor-pointer transition-all flex items-center justify-between text-xs ${
                     isSelected
                       ? 'bg-teal-500/10 border-teal-500/50 shadow-sm'
@@ -252,7 +253,7 @@ export const MobilityInfographics: React.FC = () => {
             {pnfSteps.map((s, idx) => (
               <div
                 key={idx}
-                onClick={() => setPnfStep(idx)}
+                {...pressable(() => setPnfStep(idx), pnfStep === idx)}
                 className={`p-3.5 rounded-xl border cursor-pointer transition-all space-y-1.5 ${
                   pnfStep === idx
                     ? 'bg-emerald-500/10 border-emerald-500/50 shadow-sm'

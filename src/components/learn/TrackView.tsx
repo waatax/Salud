@@ -579,6 +579,13 @@ const TrackCompetencyTable: React.FC<{ track: LearningTrack }> = ({ track }) => 
   );
 };
 
+type FinishRating = 'again' | 'good' | 'easy';
+const FINISH_RATINGS: [FinishRating, string, string][] = [
+  ['again', '還不太熟', '很快再複習一次'],
+  ['good', '大致記得', '照進度安排複習'],
+  ['easy', '很熟了', '拉長下次複習間隔'],
+];
+
 const LessonReader: React.FC<{ track: LearningTrack; lesson: Lesson }> = ({ track, lesson }) => {
   const { go } = useNavigation();
   const {
@@ -607,6 +614,7 @@ const LessonReader: React.FC<{ track: LearningTrack; lesson: Lesson }> = ({ trac
   const [copiedFeynman, setCopiedFeynman] = useState(false);
   const [feynmanDraft, setFeynmanDraft] = useState(() => progress.feynmanNotes?.[lesson.id] ?? '');
   const [savedFeynmanNote, setSavedFeynmanNote] = useState(false);
+  const [lastRating, setLastRating] = useState<FinishRating | null>(null);
 
   const lessonPointIds = useMemo(
     () => lesson.key_points_zh.map((_, i) => lessonPointId(lesson.id, i)),
@@ -663,6 +671,13 @@ const LessonReader: React.FC<{ track: LearningTrack; lesson: Lesson }> = ({ trac
     ['lesson-visual', '圖解與對照表'],
     ['deep-h', '延伸閱讀'],
   ];
+  const finishLesson = (rating: FinishRating) => {
+    if (!done) markComplete(lesson.id, true);
+    // Only a confident answer counts every key point as mastered.
+    if (rating !== 'again') markLessonPoints(lessonPointIds, true);
+    recordRecall(lesson.id, rating);
+    setLastRating(rating);
+  };
   const jumpTo = (id: string) => {
     if (id === 'lesson-visual') setShowVisual(true);
     const target = document.getElementById(id);
@@ -1005,78 +1020,77 @@ const LessonReader: React.FC<{ track: LearningTrack; lesson: Lesson }> = ({ trac
         </div>
       </section>
 
-      {/* Complete + nav */}
-      <div className="border-t border-slate-200 dark:border-slate-800 pt-6 space-y-4">
-        <div className="flex flex-wrap items-center gap-3">
-          <button
-            type="button"
-            onClick={() => {
-              const nextDone = !done;
-              markComplete(lesson.id, nextDone);
-              if (nextDone) markLessonPoints(lessonPointIds, true);
-            }}
-            className={`w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 font-semibold transition-colors ${
-              done
-                ? 'border border-emerald-300 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/30'
-                : 'bg-emerald-700 hover:bg-emerald-800 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-emerald-950'
-            }`}
-            aria-pressed={done}
-          >
-            <CheckCircle2 className="w-5 h-5" aria-hidden="true" />
-            {done ? '已標記完成（點擊取消）' : '標記本課已讀完'}
-          </button>
-
-          <button
-            type="button"
-            onClick={handleCopyNotes}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 dark:border-slate-700 px-4 py-3 text-sm font-semibold text-slate-700 dark:text-slate-300 hover:border-emerald-500 hover:text-emerald-800 dark:hover:text-emerald-300 transition-colors"
-          >
-            {copiedNotes ? (
-              <>
-                <Check className="w-4 h-4 text-emerald-600" aria-hidden="true" />
-                <span>已複製本課重點筆記</span>
-              </>
-            ) : (
-              <>
-                <Copy className="w-4 h-4" aria-hidden="true" />
-                <span>複製本課重點筆記</span>
-              </>
-            )}
-          </button>
-        </div>
-
-        {/* Spaced Repetition Scheduling Bar (Ultralearning: Retention) */}
-        <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-900/50 p-4 space-y-2.5">
-          <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-            <span className="font-bold text-slate-800 dark:text-slate-200">
-              依熟悉度安排下次複習
-            </span>
-            <a href="#learn/mastery/recall" className="font-semibold text-emerald-800 dark:text-emerald-300 hover:underline">
+      {/* Finish: one decision marks the lesson done and schedules its next review (v8.0). */}
+      <section aria-labelledby="finish-h" className="border-t border-slate-200 dark:border-slate-800 pt-6 space-y-4">
+        <div
+          className={`rounded-2xl border p-5 sm:p-6 space-y-3 transition-colors ${
+            done
+              ? 'border-emerald-300 bg-emerald-50/70 dark:border-emerald-800 dark:bg-emerald-950/30'
+              : 'border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900/60'
+          }`}
+        >
+          <h2 id="finish-h" tabIndex={-1} className="flex items-center gap-2 text-lg font-bold text-slate-900 dark:text-white">
+            <CheckCircle2 className={`w-5 h-5 ${done ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400'}`} aria-hidden="true" />
+            {done ? '這一課已完成' : '讀完這一課了嗎？'}
+          </h2>
+          <p className="text-sm leading-7 text-slate-600 dark:text-slate-300">
+            {done
+              ? '想更新熟悉程度，可以再選一次，下次複習的時間會跟著調整。'
+              : '選一個最接近你現在的感覺：我們會標記這課完成，並排好下次複習的時間。'}
+          </p>
+          <div className="grid gap-2 sm:grid-cols-3" role="group" aria-label="這一課你記得多少">
+            {FINISH_RATINGS.map(([rating, label, hint]) => {
+              const picked = lastRating === rating;
+              return (
+                <button
+                  key={rating}
+                  type="button"
+                  aria-pressed={picked}
+                  onClick={() => finishLesson(rating)}
+                  className={`min-h-[3.25rem] rounded-xl border px-4 py-2 text-left transition-colors ${
+                    picked
+                      ? 'border-emerald-700 bg-emerald-700 text-white dark:border-emerald-400 dark:bg-emerald-400 dark:text-emerald-950'
+                      : 'border-slate-300 bg-white text-slate-800 hover:border-emerald-500 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200'
+                  }`}
+                >
+                  <span className="block text-sm font-bold">{label}</span>
+                  <span className="block text-xs opacity-80">{hint}</span>
+                </button>
+              );
+            })}
+          </div>
+          <p role="status" className="min-h-[1.6rem] text-sm font-semibold text-emerald-800 dark:text-emerald-300">
+            {reviewCard && Number.isFinite(reviewCard.nextDueAt) &&
+              `下次複習：${new Intl.DateTimeFormat('zh-TW', { dateStyle: 'medium', timeStyle: 'short' }).format(reviewCard.nextDueAt)}`}
+          </p>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-1 border-t border-slate-200/80 pt-3 text-sm dark:border-slate-800">
+            <button
+              type="button"
+              onClick={handleCopyNotes}
+              className="inline-flex min-h-10 items-center gap-1.5 font-semibold text-slate-700 hover:text-emerald-800 dark:text-slate-300 dark:hover:text-emerald-300"
+            >
+              {copiedNotes ? <Check className="w-4 h-4 text-emerald-600" aria-hidden="true" /> : <Copy className="w-4 h-4" aria-hidden="true" />}
+              {copiedNotes ? '已複製本課重點筆記' : '複製本課重點筆記'}
+            </button>
+            <a href="#learn/mastery/recall" className="inline-flex min-h-10 items-center gap-1.5 font-semibold text-emerald-800 hover:underline underline-offset-4 dark:text-emerald-300">
+              <RotateCcw className="w-4 h-4" aria-hidden="true" />
               打開複習題組
             </a>
-          </div>
-          <div className="flex flex-wrap items-center gap-2">
-            {(
-              [
-                ['again', '還不熟'],
-                ['good', '記得大部分'],
-                ['easy', '已經很熟'],
-              ] as const
-            ).map(([rating, label]) => (
+            {done && (
               <button
-                key={rating}
                 type="button"
-                onClick={() => recordRecall(lesson.id, rating)}
-                className="min-h-10 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-1.5 text-xs font-semibold text-slate-800 dark:text-slate-200 hover:border-emerald-500"
+                onClick={() => {
+                  markComplete(lesson.id, false);
+                  setLastRating(null);
+                }}
+                className="inline-flex min-h-10 items-center text-slate-500 hover:text-rose-700 dark:text-slate-400 dark:hover:text-rose-300"
               >
-                {label}
+                取消完成標記
               </button>
-            ))}
+            )}
           </div>
-          <p role="status" className="text-sm text-emerald-800 dark:text-emerald-300">
-            {reviewCard && Number.isFinite(reviewCard.nextDueAt) && `下次複習 ${new Intl.DateTimeFormat('zh-TW', { dateStyle: 'medium', timeStyle: 'short' }).format(reviewCard.nextDueAt)}`}
-          </p>
         </div>
+
         {copyError && <p role="status" className="text-sm">{copyError}</p>}
         <div className="grid grid-cols-2 gap-3">
           {prev ? (
@@ -1116,7 +1130,7 @@ const LessonReader: React.FC<{ track: LearningTrack; lesson: Lesson }> = ({ trac
             <span />
           )}
         </div>
-      </div>
+      </section>
     </article>
   );
 };

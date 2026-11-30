@@ -33,6 +33,7 @@ import { deriveCertainty } from '../../compose/certainty';
 import { KnowledgeGraphView } from './KnowledgeGraphView';
 import { GovernanceDashboardModal } from './GovernanceDashboardModal';
 import { buildPaperUrls } from '../../utils/paperLinks';
+import { pressable } from '../../utils/pressable';
 
 type ViewMode = 'summary' | 'mastery' | 'evidence' | 'safety';
 
@@ -324,7 +325,7 @@ export const KnowledgeExplorerPage: React.FC = () => {
             return (
               <div
                 key={atom.id}
-                onClick={() => setSelectedAtomId(atom.id)}
+                {...pressable(() => setSelectedAtomId(atom.id), isSelected)}
                 className={`p-3.5 rounded-2xl border transition-all cursor-pointer ${
                   isSelected
                     ? 'border-salud-cyan bg-cyan-50/80 dark:bg-cyan-950/30 shadow-md ring-1 ring-salud-cyan/50'
