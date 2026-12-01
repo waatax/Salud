@@ -92,20 +92,27 @@ main p { text-wrap: pretty; }
   }
 
   :root {
-    /* Default Forest Green (森林綠): Serene Botanical Mist, Crisp White Paper & Deep Forest Ink */
-    --bg: #F5F9F6;
-    --surface: #FFFFFF;
-    --card: #ECF4EE;
-    --card-subtle: #E6F4EC;
-    --border: #D6E4DA;
-    --border-hover: #74C69D;
-    --text: #0F2018;
-    --muted: #465E52;
-    --accent: #047857; /* Rich Forest Emerald */
-    --accent-glow: rgba(4, 120, 87, 0.18);
-    --pastel-green: #D1FAE5;
-    --pastel-green-bg: #ECFDF5;
-    --pastel-green-border: #A7F3D0;
+    /* v9.0 default「若葉 Wakaba」: washi-paper white, matcha green ink, sora-blue and sakura
+       accents — a calm Japanese-fresh palette. Theme id stays 'light' for saved preferences. */
+    --bg: #F8F7F2;
+    --surface: #FFFFFE;
+    --card: #F1F4EE;
+    --card-subtle: #ECF4EE;
+    --border: #E2E4DA;
+    --border-hover: #96CAAA;
+    --text: #1E2621;
+    --muted: #545C54;
+    --accent: #26684D; /* Matcha ink */
+    --accent-glow: rgba(70, 150, 110, 0.18);
+    --pastel-green: #DFEFE4;
+    --pastel-green-bg: #F1F8F3;
+    --pastel-green-border: #C0E0CB;
+    --sakura: #F4C7CF;
+    --sakura-soft: #FCEEF0;
+    --sora: #BFDDEA;
+    --sora-soft: #EEF6FA;
+    --yuzu: #F6E3A6;
+    --yuzu-soft: #FDF7E3;
     --info: #0284C7;   /* Sky Blue */
     --warning: #D97706;
     --danger: #DC2626;
@@ -114,7 +121,7 @@ main p { text-wrap: pretty; }
     --nature-sky: #0284C7;
     --nature-sky-bg: #F0F9FF;
     --nature-sky-border: #BAE6FD;
-    --nature-green: #10B981;
+    --nature-green: #46966E;
     --nature-green-bg: #ECFDF5;
     --nature-green-border: #A7F3D0;
     --nature-amber: #059669;
@@ -126,13 +133,13 @@ main p { text-wrap: pretty; }
     --fig-ink-weak: #4B5563;
     --fig-surface: #FFFFFF;
     --fig-border: #DFE8E2;
-    --fig-series-1: #10B981;
+    --fig-series-1: #46966E;
     --fig-series-2: #0284C7;
     --fig-series-3: #14B8A6;
     --fig-series-4: #8B5CF6;
     --fig-series-5: #059669;
     --fig-alert: #DC2626;
-    --fig-highlight: rgba(16, 185, 129, 0.12);
+    --fig-highlight: rgba(70, 150, 110, 0.12);
 
     /* v4.4 Medical illustration & chart roles (validated categorical steps, light surface) */
     --viz-surface: #FFFFFF;
@@ -231,17 +238,18 @@ main p { text-wrap: pretty; }
      resolve to these channels, so one data-theme attribute re-skins every page. */
 
   :root {
-    --slate-50: 245 249 246; --slate-100: 236 244 238; --slate-200: 214 228 218; --slate-300: 186 206 192; --slate-400: 132 156 141; --slate-500: 88 112 98; --slate-600: 66 89 76; --slate-700: 47 68 57; --slate-800: 28 45 36; --slate-900: 15 32 24; --slate-950: 7 18 13;
-    --emerald-50: 236 253 245; --emerald-100: 209 250 229; --emerald-200: 167 243 208; --emerald-300: 110 231 183; --emerald-400: 52 211 153; --emerald-500: 16 185 129; --emerald-600: 5 150 105; --emerald-700: 4 120 87; --emerald-800: 6 95 70; --emerald-900: 6 78 59; --emerald-950: 2 44 34;
-    --teal-50: 240 253 250; --teal-100: 204 251 241; --teal-200: 153 246 228; --teal-300: 94 234 212; --teal-400: 45 212 191; --teal-500: 20 184 166; --teal-600: 13 148 136; --teal-700: 15 118 110; --teal-800: 17 94 89; --teal-900: 19 78 74; --teal-950: 4 47 46;
-    --sl-bg: 245 249 246;
-    --sl-surface: 255 255 255;
-    --sl-card: 236 244 238;
-    --sl-cardSubtle: 230 244 236;
-    --sl-border: 214 228 218;
-    --sl-borderHover: 116 198 157;
-    --sl-muted: 70 94 82;
-    --sl-text: 15 32 24;
+    /* 若葉: warm washi greys, matcha greens, mizu-iro (water blue) teals. */
+    --slate-50: 250 249 245; --slate-100: 243 243 237; --slate-200: 228 230 221; --slate-300: 207 210 199; --slate-400: 158 164 152; --slate-500: 110 118 108; --slate-600: 82 90 82; --slate-700: 60 68 61; --slate-800: 40 47 42; --slate-900: 26 32 28; --slate-950: 13 18 15;
+    --emerald-50: 241 248 243; --emerald-100: 223 239 228; --emerald-200: 192 224 203; --emerald-300: 150 202 170; --emerald-400: 104 176 136; --emerald-500: 70 150 110; --emerald-600: 50 126 92; --emerald-700: 38 104 77; --emerald-800: 31 84 64; --emerald-900: 27 68 53; --emerald-950: 14 40 31;
+    --teal-50: 240 248 250; --teal-100: 220 239 243; --teal-200: 188 222 230; --teal-300: 142 197 210; --teal-400: 95 167 186; --teal-500: 62 140 162; --teal-600: 46 115 136; --teal-700: 38 93 111; --teal-800: 33 76 90; --teal-900: 29 63 75; --teal-950: 15 39 48;
+    --sl-bg: 248 247 242;
+    --sl-surface: 255 255 254;
+    --sl-card: 241 244 238;
+    --sl-cardSubtle: 236 244 238;
+    --sl-border: 226 228 218;
+    --sl-borderHover: 150 202 170;
+    --sl-muted: 84 92 84;
+    --sl-text: 30 38 33;
   }
 
   :root[data-theme="ocean"] {

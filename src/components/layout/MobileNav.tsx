@@ -32,7 +32,7 @@ export const MobileNav: React.FC<Props> = ({ activePillar, onSelectPillar, onOpe
 
   return (
     <nav
-      className="fixed bottom-0 inset-x-0 z-40 border-t border-emerald-900/10 dark:border-slate-800/80 bg-[#F8FBF9]/95 dark:bg-slate-950/95 backdrop-blur-xl lg:hidden transition-colors"
+      className="fixed bottom-0 inset-x-0 z-40 fresh-tabbar backdrop-blur-xl lg:hidden transition-colors"
       style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
       aria-label={zh ? '主要導覽' : 'Primary'}
     >
@@ -42,9 +42,9 @@ export const MobileNav: React.FC<Props> = ({ activePillar, onSelectPillar, onOpe
             <button
               onClick={it.onClick}
               aria-current={it.active ? 'page' : undefined}
-              className={`btn-tactile relative w-full min-h-[52px] rounded-xl flex flex-col items-center justify-center gap-0.5 text-[0.75rem] transition-all select-none ${
+              className={`btn-tactile relative w-full min-h-[52px] rounded-2xl flex flex-col items-center justify-center gap-0.5 text-[0.75rem] transition-all select-none ${
                 it.active
-                  ? 'bg-emerald-100/75 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 font-bold'
+                  ? 'text-emerald-800 dark:text-emerald-300 font-bold'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
               }`}
               aria-label={it.label}

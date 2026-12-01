@@ -19,7 +19,7 @@ export interface ThemeOption {
 }
 
 export const THEME_OPTIONS: ThemeOption[] = [
-  { id: 'light', label: '森林綠', hint: '預設主題・溫潤護眼、自然清透', swatch: ['#F5F9F6', '#FFFFFF', '#047857'], meta: '#F5F9F6' },
+  { id: 'light', label: '若葉綠', hint: '預設主題・和紙白底、抹茶綠，清新護眼', swatch: ['#F8F7F2', '#FFFFFE', '#46966E'], meta: '#F8F7F2' },
   { id: 'dark', label: '暗色', hint: '夜間閱讀、減少眩光', swatch: ['#0A110E', '#15231C', '#34D399'], meta: '#090E0C' },
   { id: 'ocean', label: '藍青', hint: '冷靜專注的海洋色調', swatch: ['#EEF6F9', '#FFFFFF', '#0D7D99'], meta: '#e6f2f7' },
   { id: 'earth', label: '棕色', hint: '溫暖紙本的大地色調', swatch: ['#F6F0E6', '#FFFDF9', '#8B552C'], meta: '#f3ebdf' },

@@ -166,7 +166,7 @@ export function AppShell() {
   const learnerPage = activePillar === 'home' || activePillar === 'start' || activePillar === 'learn' || activePillar === 'updates' || activePillar === 'checkup' || activePillar === 'glossary';
 
   return (
-    <div className="min-h-screen flex flex-col bg-salud-light-bg dark:bg-salud-dark-bg text-salud-light-text dark:text-salud-dark-text transition-colors">
+    <div className="app-wash min-h-screen flex flex-col text-salud-light-text dark:text-salud-dark-text transition-colors">
       <a
         href="#main-content"
         onClick={(e) => {

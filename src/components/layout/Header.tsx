@@ -22,6 +22,15 @@ const QUICK_LINKS: { id: HealthPillar; zh: string; en: string; icon: any }[] = [
   { id: 'clinic', zh: '就醫導引', en: 'Find care', icon: Stethoscope },
 ];
 
+/** Salud brand glyph: a sprouting leaf cradling a small sun — growth, warmth, daily care. */
+const BrandLeaf: React.FC = () => (
+  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true">
+    <path d="M5 18.5C5 11 10 6 19 5c-.4 8.6-5.2 13.6-12.6 13.6" fill="rgba(255,255,255,.92)" />
+    <path d="M5.2 18.8C8.2 15.4 11 13 14.6 10.6" stroke="rgb(var(--emerald-600))" strokeWidth="1.5" strokeLinecap="round" />
+    <circle cx="17.6" cy="16.6" r="2.4" fill="#FBD5DC" stroke="#fff" strokeWidth="1" />
+  </svg>
+);
+
 const isMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform);
 
 /**
@@ -42,7 +51,7 @@ export const Header: React.FC<Props> = ({ activePillar, onSelectPillar }) => {
   const backpackCount = bookmarks.length + plan.items.length;
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-emerald-900/10 dark:border-slate-800/80 bg-[#F8FBF9]/90 dark:bg-salud-dark-bg/90 backdrop-blur-xl transition-colors">
+    <header className="sticky top-0 z-40 w-full fresh-header backdrop-blur-xl transition-colors">
       <div className="max-w-7xl mx-auto px-3 sm:px-5 xl:px-6 h-16 flex items-center gap-2 xl:gap-4">
         <button
           className="min-h-11 flex items-center gap-2.5 select-none text-left shrink-0 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
@@ -52,8 +61,8 @@ export const Header: React.FC<Props> = ({ activePillar, onSelectPillar }) => {
           }}
           aria-label={zh ? 'Salud 首頁' : 'Salud home'}
         >
-          <span className="w-8 h-8 rounded-[.65rem] bg-gradient-to-br from-emerald-700 to-emerald-900 dark:from-emerald-300 dark:to-emerald-400 shadow-xs flex items-center justify-center text-white dark:text-emerald-950 font-serif font-bold text-lg" aria-hidden="true">
-            S
+          <span className="brand-mark" aria-hidden="true">
+            <BrandLeaf />
           </span>
           <span className="hidden sm:block leading-tight">
             <span className="block text-base font-display font-bold tracking-tight text-slate-900 dark:text-white">Salud</span>
@@ -64,7 +73,7 @@ export const Header: React.FC<Props> = ({ activePillar, onSelectPillar }) => {
         {/* Search: the fastest way in for a first-time reader */}
         <button
           onClick={() => openModal('search')}
-          className="min-h-11 flex-1 min-w-11 max-w-md ml-auto flex items-center gap-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-3 py-2 text-left text-sm text-slate-500 dark:text-slate-400 hover:border-emerald-400 dark:hover:border-emerald-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 transition-colors"
+          className="min-h-11 flex-1 min-w-11 max-w-md ml-auto flex items-center gap-2 rounded-full border border-emerald-900/10 dark:border-slate-700 bg-white/80 dark:bg-slate-900 px-3.5 py-2 text-left shadow-[0_1px_2px_rgba(30,38,33,.04)] text-sm text-slate-500 dark:text-slate-400 hover:border-emerald-400 dark:hover:border-emerald-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 transition-colors"
           aria-label={zh ? '搜尋（快捷鍵 Ctrl K）' : 'Search (Ctrl K)'}
         >
           <Search className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -93,7 +102,7 @@ export const Header: React.FC<Props> = ({ activePillar, onSelectPillar }) => {
                 aria-current={active ? 'page' : undefined}
                 className={`flex min-h-11 items-center gap-1.5 px-2.5 xl:px-3 py-2 rounded-xl text-sm transition-colors ${
                   active
-                    ? 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300 font-semibold'
+                    ? 'bg-emerald-100/70 ring-1 ring-emerald-200/80 dark:ring-0 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300 font-semibold'
                     : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800'
                 }`}
               >

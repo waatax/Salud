@@ -173,7 +173,7 @@ export default {
       fontFamily: {
         sans: ['"Plus Jakarta Sans"', '"Noto Sans TC"', '"PingFang TC"', '"Microsoft JhengHei"', 'system-ui', '-apple-system', 'sans-serif'],
         mono: ['"JetBrains Mono"', '"Noto Sans TC"', '"PingFang TC"', '"Microsoft JhengHei"', 'Menlo', 'Consolas', 'monospace'],
-        display: ['"Space Grotesk"', '"Noto Sans TC"', '"PingFang TC"', '"Microsoft JhengHei"', 'sans-serif'],
+        display: ['"Nunito"', '"Noto Sans TC"', '"PingFang TC"', '"Microsoft JhengHei"', 'sans-serif'],
       },
       keyframes: {
         'fade-in': {
