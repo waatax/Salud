@@ -57,6 +57,11 @@ export const StrengthPanel: React.FC = () => {
 
   return (
     <div className="space-y-8 animate-fade-in">
+      <aside className="rounded-2xl border border-teal-200 dark:border-teal-800 p-5 space-y-2">
+        <h2 className="text-lg font-bold">第一次排肌力課表，先選每週能持續的兩天</h2>
+        <p className="text-sm leading-relaxed">健康成人可以用徒手、彈力帶或重量器材練到全身主要肌群。想增加最大肌力，可逐步提高負荷；想增加肌肉量，可先檢視各肌群一週累積的組數。</p>
+        <a className="inline-block underline text-sm" href="#updates/UPD-2026-ACSM-RT">閱讀 ACSM 2026 建議與適用範圍</a>
+      </aside>
       {/* Quick Section Jump Navigation */}
       <nav
         aria-label="肌力與肌耐力專區章節導覽"

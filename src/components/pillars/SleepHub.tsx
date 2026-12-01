@@ -105,6 +105,11 @@ export const SleepHub: React.FC = () => {
     <div className="space-y-8 max-w-5xl mx-auto font-sans pb-20 animate-fade-in">
       <MindBodyBridge from="sleep" />
       <HubHero primer={HUB_PRIMERS.sleep} compact={activeTab !== 'OVERVIEW'} />
+      {activeTab === 'OVERVIEW' && <aside className="rounded-2xl border border-indigo-200 dark:border-indigo-800 p-5 space-y-2">
+        <h2 className="text-lg font-bold">昨晚睡了多久？醒來有精神嗎？</h2>
+        <p className="text-sm leading-relaxed">在睡眠日誌分別記下時數、夜醒和隔天精神。有時兩晚睡得一樣久，白天的感受卻差很多；回診時，這些差異也值得一起討論。</p>
+        <a className="inline-block underline text-sm" href="#updates/UPD-2026-NCHS-SLEEP">看 2026 年美國睡眠調查如何區分時數與品質</a>
+      </aside>}
 
       <HubTabBar groups={SLEEP_TAB_GROUPS} active={activeTab} onChange={setActiveTab} ariaLabel="睡眠專區分頁" />
 

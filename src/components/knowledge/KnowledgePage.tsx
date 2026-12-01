@@ -136,6 +136,7 @@ export const KnowledgePage: React.FC<Props> = ({ page, onNavigatePage }) => {
     );
   };
 
+  const hasSimulator = ['W', 'O', 'A'].includes(page.chapter_id);
   const isAlcoholPage12 = page.id === 'PAGE-A-12';
 
   // Navigation calculation
@@ -187,7 +188,7 @@ export const KnowledgePage: React.FC<Props> = ({ page, onNavigatePage }) => {
   };
 
   const handleCopySummary = () => {
-    const text = `【Salud 臨床醫學知識】${language === 'zh-TW' ? page.title_zh : page.title_en}\n\n💡 核心結論：${page.hook}\n\n🎯 今日行動處方：${page.do_this.tier1}\n\n🔗 閱讀全文：${window.location.origin}/#${page.chapter_id}/${page.id}`;
+    const text = `【Salud 臨床醫學知識】${language === 'zh-TW' ? page.title_zh : page.title_en}\n\n💡 核心結論：${page.hook}\n\n🎯 今日行動處方：${page.do_this.tier1}\n\n🔗 閱讀全文：${window.location.origin}${window.location.pathname}#${page.chapter_id}/${page.id}`;
     if (navigator.clipboard) {
       navigator.clipboard.writeText(text).then(() => {
         setCopiedToast(true);
@@ -201,7 +202,7 @@ export const KnowledgePage: React.FC<Props> = ({ page, onNavigatePage }) => {
     { id: 'sec-four-pillars', label: '✨ 四大維度處方 (飲食·運動·預防·治療)' },
     { id: 'sec-kps', label: `01 知識點 (${page.kps.length})` },
     ...(page.figure_ids && page.figure_ids.length > 0 ? [{ id: 'sec-figs', label: '02 實證圖解' }] : []),
-    { id: 'sec-sim', label: '03 互動試算' },
+    ...(hasSimulator ? [{ id: 'sec-sim', label: '03 互動試算' }] : []),
     { id: 'sec-tw', label: '05 台灣在地' },
     ...(page.myths && page.myths.length > 0 ? [{ id: 'sec-myths', label: '06 闢謠迷思' }] : []),
     { id: 'sec-dothis', label: '07 今日處方' },
@@ -397,11 +398,11 @@ export const KnowledgePage: React.FC<Props> = ({ page, onNavigatePage }) => {
       )}
 
       {/* ── ⚡ 30 秒快速掌握核心重點 (30-Second Fast Takeaways Card) ── */}
-      <div className="p-4 sm:p-5 rounded-3xl border border-emerald-200 dark:border-emerald-800/60 bg-gradient-to-br from-emerald-50/80 via-teal-50/30 to-white dark:from-emerald-950/30 dark:via-salud-dark-card dark:to-slate-900 shadow-xs space-y-3">
+      <div id="sec-hook" className="p-4 sm:p-5 rounded-3xl border border-emerald-200 dark:border-emerald-800/60 bg-gradient-to-br from-emerald-50/80 via-teal-50/30 to-white dark:from-emerald-950/30 dark:via-salud-dark-card dark:to-slate-900 shadow-xs space-y-3">
         <div className="flex items-center justify-between gap-2 border-b border-emerald-100 dark:border-slate-800 pb-2">
           <span className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-800 dark:text-emerald-300">
             <Sparkles className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-            <span>⚡ 30 秒快速精華卡片 (30-Sec Takeaway)</span>
+            <span>30 秒掌握本頁</span>
           </span>
           <span className="text-[0.75rem] font-mono text-slate-500">
             臨床精華 · 實踐導向
@@ -412,8 +413,8 @@ export const KnowledgePage: React.FC<Props> = ({ page, onNavigatePage }) => {
         </p>
         <div className="pt-1 flex flex-wrap items-center justify-between gap-2 text-xs">
           <div className="flex items-center gap-2">
-            <span className="font-bold text-emerald-700 dark:text-emerald-400 text-xs shrink-0">🎯 核心處方：</span>
-            <span className="text-slate-700 dark:text-slate-300 line-clamp-1">{page.do_this.tier1}</span>
+            <span className="font-bold text-emerald-700 dark:text-emerald-400 text-xs shrink-0">可以先做</span>
+            <span className="text-slate-700 dark:text-slate-300">{page.do_this.tier1}</span>
           </div>
           <button
             onClick={handleCopySummary}
@@ -440,16 +441,6 @@ export const KnowledgePage: React.FC<Props> = ({ page, onNavigatePage }) => {
           </p>
         </div>
       )}
-
-      {/* ── 00 Hook ── */}
-      <section id="sec-hook" className="p-5 rounded-2xl border border-nature-amber-200/90 dark:border-nature-amber-500/30 bg-nature-amber-50/70 dark:bg-nature-amber-950/20 shadow-sm">
-        <div className="font-mono text-[0.75rem] text-nature-amber-800 dark:text-nature-amber-400 font-bold mb-1.5 uppercase tracking-wider">
-          {t('page.sec_00_hook')}
-        </div>
-        <p className="text-sm sm:text-base font-medium text-slate-800 dark:text-slate-200 leading-relaxed font-sans">
-          {page.hook}
-        </p>
-      </section>
 
       {/* ── 🌟 全人醫療與生活實證 · 四大健康處方導圖 (Four Pillars Clinical Matrix: 飲食·運動·預防·治療) ── */}
       <FourPillarsClinicalMatrix pageIdOrTopic={page.id} pageTitle={language === 'zh-TW' ? page.title_zh : page.title_en} />
@@ -806,7 +797,7 @@ export const KnowledgePage: React.FC<Props> = ({ page, onNavigatePage }) => {
       )}
 
       {/* ── Interactive Simulators for Chapter W, O, and A ── */}
-      <section id="sec-sim" className="space-y-3">
+      {hasSimulator && <section id="sec-sim" className="space-y-3">
         <div className="border-b border-slate-200 dark:border-slate-800 pb-2">
           <h3 className="text-sm sm:text-base font-display font-bold text-slate-900 dark:text-white flex items-center gap-2">
             <Sparkles className="w-4 h-4 text-nature-sky-600 dark:text-nature-sky-400" />
@@ -833,7 +824,7 @@ export const KnowledgePage: React.FC<Props> = ({ page, onNavigatePage }) => {
             <SbxALDH2 />
           </div>
         )}
-      </section>
+      </section>}
 
       {/* ── 05 Taiwan Context ── */}
       <section id="sec-tw" className="p-5 rounded-2xl border border-nature-amber-200/90 dark:border-slate-800 bg-nature-amber-50/50 dark:bg-slate-900/60 space-y-3 shadow-sm">

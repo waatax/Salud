@@ -9,6 +9,26 @@ import { EvidenceUpdate, UpdateCategory } from '../../types/learning';
  * easy to over-apply. Retrieved and checked 2026-09.
  */
 export const EVIDENCE_UPDATES: EvidenceUpdate[] = [
+  {
+    id: 'UPD-2026-WHO-DIET',
+    date: '2026-01', category: 'diet', org: '世界衛生組織（WHO）健康飲食資料頁',
+    title_zh: '一天的蔬果與纖維，分別怎麼算？',
+    what_changed_zh: 'WHO 在 2026 年更新的資料頁彙整兩個指標：蔬果看食物重量，纖維看食物裡含多少膳食纖維。兩者單位同為克，計算的東西不同。',
+    what_it_means_zh: '成人可在午晚餐各加一道蔬菜，點心選完整水果，再從全穀與豆類補足纖維。與其只盯一餐，可把整天的食物一起盤點。',
+    numbers: [{ label_zh: '成人每日蔬果', value: '至少 400 克' }, { label_zh: '成人每日天然膳食纖維', value: '至少 25 克' }],
+    caveat_zh: '這是一般飲食目標。幼兒有不同的建議量；醫療團隊已交代低渣或其他特殊飲食者，應依個別計畫安排。',
+    url: 'https://www.who.int/news-room/fact-sheets/detail/healthy-diet', related_hash: 'C/PAGE-C-02',
+  },
+  {
+    id: 'UPD-2026-NCHS-SLEEP',
+    date: '2026-04', category: 'sleep', org: '美國國家衛生統計中心（NCHS）第 559 號簡報',
+    title_zh: '睡多久、睡得好嗎？用兩個問題記錄睡眠',
+    what_changed_zh: '2026 年公布的美國訪查將睡眠時數、醒後精神與入睡或維持睡眠的困難分開統計。2024 年有 30.5% 的美國成人自述平均每天睡不到七小時。',
+    what_it_means_zh: '記睡眠日誌時，把入睡與起床時間、夜間醒來及隔天精神分欄記錄。若睡眠問題持續影響白天生活，可帶著紀錄與醫療人員討論。',
+    numbers: [{ label_zh: '多數日子或每天醒來感到休息充足', value: '54.8%' }],
+    caveat_zh: '資料來自美國成人自述，無法推估台灣盛行率，也無法僅靠時數診斷失眠。',
+    url: 'https://www.cdc.gov/nchs/products/databriefs/db559.htm', related_hash: 'sleep',
+  },
   // ── Heart & circulation ──────────────────────────────────────────────
   {
     id: 'UPD-2026-LIPID',
@@ -343,15 +363,12 @@ export const EVIDENCE_UPDATES: EvidenceUpdate[] = [
     date: '2026-03',
     category: 'exercise',
     org: '美國運動醫學會 ACSM 2026 立場聲明',
-    title_zh: '練肌力，每組都要做到再也做不動嗎？保留 2–3 下同樣有效且更安全',
-    what_changed_zh:
-      'ACSM 彙整 137 篇系統性回顧確立現代阻力訓練共識：每週 ≥2 天針對大肌群訓練，無論輕重負荷只要接近疲勞都能增肌；重點是「無需每組做到完全力竭」，保留約 2–3 下餘力 (RIR 2–3) 即可獲得相近的肌力與肌肥大進步，同時大幅降低關節過勞與恢復債。',
-    what_it_means_zh:
-      '剛開始可選做得穩、能控制的動作（如椅子坐站、靠牆伏地挺身或彈力帶），每組練到「覺得還能標準再做 2–3 下」就停。先把動作軌道做穩，再每 2–3 週漸進加一點負荷，就能開心練一輩子。',
+    title_zh: '肌力訓練怎麼開始？每週規律練到各大肌群',
+    what_changed_zh: 'ACSM 彙整 137 篇系統性回顧。健康成人以徒手、彈力帶或器械訓練都能進步。研究沒有發現每組做到力竭能一致帶來額外效益。',
+    what_it_means_zh: '先挑每週兩天能持續做的動作，涵蓋腿、髖、背、胸、肩與手臂。建立習慣後，再按目標調整重量或每週組數。',
     numbers: [
-      { label_zh: '每週頻率', value: '≥2 次/週' },
-      { label_zh: '保留次數 (RIR)', value: '保留 2–3 下' },
-      { label_zh: '增肌量參考', value: '~10 組/肌群/週' },
+      { label_zh: '各大肌群訓練頻率', value: '每週至少 2 天' },
+      { label_zh: '以增肌為目標的週訓練量參考', value: '每肌群約 10 組' },
     ],
     caveat_zh: '立場聲明主要納入健康成人的訓練研究。傷後復健、骨鬆骨折史、未控制高血壓或慢性病情況應由醫師或物理治療師個別化調整。',
     url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12965823/',

@@ -1,6 +1,7 @@
 import React from 'react';
 import { Chapter, KnowledgePage } from '../../types';
 import { useLanguage } from '../../i18n';
+import { ChapterGuide } from './ChapterGuide';
 import { KnowledgeGraph } from './KnowledgeGraph';
 import { BehaviorExperiment } from './BehaviorExperiment';
 import { MedicalKnowledgeBase } from './MedicalKnowledgeBase';
@@ -9,7 +10,6 @@ import {
   Flame,
   Wine,
   BookOpen,
-  Sparkles,
   ArrowRight,
   Zap,
   Dumbbell,
@@ -228,13 +228,7 @@ export const ChapterLanding: React.FC<Props> = ({
                 <ArrowRight className="w-4 h-4" />
               </button>
 
-              <button
-                onClick={() => onStartReading(pages[0]?.id || '')}
-                className="btn-tactile px-5 py-3 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-800 font-mono text-xs flex items-center gap-2 text-slate-700 dark:text-slate-300 transition-all shadow-sm"
-              >
-                <Sparkles className="w-4 h-4 text-nature-amber-600 dark:text-salud-amber" />
-                <span>{t('landing.btn_sim')}</span>
-              </button>
+
             </div>
           ) : (
             <div className="pt-3 flex flex-wrap items-center gap-3">
@@ -245,6 +239,8 @@ export const ChapterLanding: React.FC<Props> = ({
           )}
         </div>
       </div>
+
+      {language === 'zh-TW' && <ChapterGuide id={chapter.id} />}
 
       {/* ── Knowledge Path Graph or Syllabus Section ── */}
       {pages.length > 0 ? (
