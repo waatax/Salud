@@ -50,7 +50,7 @@ export const Modal: React.FC<Props> = ({
   }[maxWidth];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-md animate-fade-in">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/45 dark:bg-black/75 backdrop-blur-md animate-fade-in">
       <div
         className="fixed inset-0"
         onClick={onClose}
@@ -63,7 +63,7 @@ export const Modal: React.FC<Props> = ({
         role="dialog"
         aria-modal="true"
         aria-labelledby="modal-title"
-        className={`relative w-full ${maxWidthClass} max-h-[90vh] flex flex-col rounded-2xl border border-salud-dark-border dark:border-salud-dark-border light:border-salud-light-border bg-salud-dark-surface dark:bg-salud-dark-surface light:bg-salud-light-surface shadow-2xl overflow-hidden z-10`}
+        className={`relative w-full ${maxWidthClass} max-h-[90vh] flex flex-col rounded-[1.6rem] fresh-modal border border-salud-dark-border dark:border-salud-dark-border light:border-salud-light-border bg-salud-dark-surface dark:bg-salud-dark-surface light:bg-salud-light-surface shadow-2xl overflow-hidden z-10`}
       >
         {/* Modal Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-salud-dark-border/60 dark:border-salud-dark-border/60 light:border-salud-light-border/60 bg-salud-dark-card/40 dark:bg-salud-dark-card/40 light:bg-salud-light-card/40">
@@ -79,7 +79,7 @@ export const Modal: React.FC<Props> = ({
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 rounded-lg text-salud-dark-muted hover:text-salud-dark-text dark:text-salud-dark-muted dark:hover:text-salud-dark-text light:text-salud-light-muted light:hover:text-salud-light-text hover:bg-slate-800/50 transition-colors"
+            className="p-2 rounded-full text-salud-dark-muted hover:text-salud-dark-text dark:text-salud-dark-muted dark:hover:text-salud-dark-text light:text-salud-light-muted light:hover:text-salud-light-text hover:bg-slate-800/50 transition-colors"
             aria-label="關閉視窗"
           >
             <X className="w-5 h-5" />

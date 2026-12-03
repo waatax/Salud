@@ -74,16 +74,16 @@ export const HubHero: React.FC<{
 }> = ({ icon: Icon, eyebrow, title, lead, helps, stats, tone = 'emerald', actions, children }) => {
   const t = TONE[tone];
   return (
-    <section className={`relative overflow-hidden rounded-3xl border bg-gradient-to-br ${t.wrap} px-5 py-6 sm:px-8 sm:py-8`}>
+    <section className={`fresh-hub-hero relative overflow-hidden rounded-[1.85rem] border bg-gradient-to-br ${t.wrap} px-5 py-6 sm:px-8 sm:py-9`}>
       <div className="flex flex-col lg:flex-row gap-6 lg:items-start">
         <div className="flex-1 min-w-0 space-y-3.5">
           <p className={`inline-flex items-center gap-2 text-xs font-semibold border rounded-full px-3 py-1 ${t.eyebrow}`}>
-            <span className={`w-5 h-5 rounded-md inline-flex items-center justify-center ${t.icon}`} aria-hidden="true">
+            <span className={`w-6 h-6 rounded-full inline-flex items-center justify-center ${t.icon}`} aria-hidden="true">
               <Icon className="w-3.5 h-3.5" />
             </span>
             {eyebrow}
           </p>
-          <h1 className="text-2xl sm:text-4xl font-display font-bold tracking-tight text-slate-900 dark:text-white text-balance leading-tight">{title}</h1>
+          <h1 className="font-editorial text-[1.7rem] sm:text-[2.3rem] font-bold text-slate-900 dark:text-white text-balance leading-tight">{title}</h1>
           <div className="text-[15px] sm:text-base leading-7 text-slate-700 dark:text-slate-300 max-w-3xl">{lead}</div>
           {helps && helps.length > 0 && (
             <ul className="grid gap-1.5 sm:grid-cols-2 max-w-3xl">
@@ -101,7 +101,7 @@ export const HubHero: React.FC<{
         {stats && stats.length > 0 && (
           <dl className="grid grid-cols-2 gap-2.5 lg:w-72 shrink-0">
             {stats.map((s) => (
-              <div key={s.label} className="flex flex-col-reverse rounded-2xl bg-white/85 dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800 px-3 py-2.5">
+              <div key={s.label} className="flex flex-col-reverse rounded-2xl bg-white/75 dark:bg-slate-900/70 border border-white dark:border-slate-800 px-3.5 py-3 shadow-[0_10px_24px_-18px_rgba(31,84,64,.45)] backdrop-blur-sm">
                 <dt className="text-[12px] leading-snug text-slate-600 dark:text-slate-400">{s.label}</dt>
                 <dd className={`text-xl font-display font-bold ${t.stat}`}>{s.value}</dd>
               </div>
@@ -123,11 +123,7 @@ export const HeroButton: React.FC<{ onClick: () => void; icon?: LucideIcon; prim
   <button
     type="button"
     onClick={onClick}
-    className={`btn-tactile inline-flex items-center gap-2 rounded-xl px-4 py-2.5 min-h-[44px] text-sm font-semibold transition-colors ${
-      primary
-        ? 'bg-emerald-700 hover:bg-emerald-800 text-white dark:bg-emerald-500 dark:hover:bg-emerald-400 dark:text-emerald-950'
-        : 'border border-slate-300 dark:border-slate-700 bg-white/80 dark:bg-slate-900/70 text-slate-800 dark:text-slate-200 hover:border-emerald-500'
-    }`}
+    className={primary ? 'discovery-primary' : 'discovery-secondary'}
   >
     {Icon && <Icon className="w-4 h-4" aria-hidden="true" />}
     {children}

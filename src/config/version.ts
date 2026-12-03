@@ -1,5 +1,5 @@
 /** Single place the app version is declared for UI display; keep in sync with package.json. */
-export const APP_VERSION = '9.0.0';
+export const APP_VERSION = '9.1.0';
 
 /** When the site's lessons and guides were last reviewed as a whole; shown in the footer. */
 export const CONTENT_REVIEWED_ZH = '2026 年 11 月';

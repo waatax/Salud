@@ -14,6 +14,7 @@ import { Modal } from '../common/Modal';
 import { LearnHome } from '../learn/LearnHome';
 import { SearchPalette } from '../learn/SearchPalette';
 import { SiteFooter } from './SiteFooter';
+import { SaludMark } from '../brand/SaludLogo';
 import { useDialogFocus } from '../../hooks/useDialogFocus';
 import { pageTitle } from '../../config/pageTitle';
 // v6.13: tips render below the main content, so they no longer ride in the entry bundle.
@@ -66,8 +67,8 @@ const LearningBackpackModal = lazy(() => import('../common/LearningBackpackModal
 
 const Loading: React.FC = () => (
   <div className="py-16 text-center text-sm text-slate-500" role="status">
-    <div className="w-8 h-8 rounded-full border-2 border-emerald-500 border-t-transparent animate-spin mx-auto mb-2" aria-hidden="true" />
-    載入中…
+    <SaludMark size={44} animated className="mx-auto mb-3" />
+    <span className="fresh-loading-text">載入中…</span>
   </div>
 );
 
@@ -194,7 +195,7 @@ export function AppShell() {
             <div className="absolute inset-0 bg-slate-950/60 backdrop-blur-sm animate-fade-in" onClick={() => toggleMobileSidebar()} />
             <div className="relative w-[85vw] max-w-xs h-full bg-white dark:bg-salud-dark-surface overflow-y-auto border-r border-slate-200 dark:border-slate-800 px-3 pb-8 animate-slide-in-left">
               <div className="sticky top-0 z-10 -mx-3 px-4 py-2 flex justify-between items-center bg-white/95 dark:bg-salud-dark-surface/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
-                <span className="font-display font-bold text-slate-900 dark:text-white">全部主題</span>
+                <span className="inline-flex items-center gap-2 font-display font-bold text-slate-900 dark:text-white"><SaludMark size={28} />全部主題</span>
                 <button
                   onClick={() => toggleMobileSidebar()}
                   className="grid min-h-11 min-w-11 place-items-center rounded-lg text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"

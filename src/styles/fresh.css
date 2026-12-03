@@ -48,21 +48,41 @@ svg.lucide { stroke-width: 1.8; }
 }
 .dark :where(a, button, input, select, textarea, summary):focus-visible { outline-color: rgb(var(--emerald-300)); }
 
-/* ── Brand mark ───────────────────────────────────────────── */
+/* ── Brand system (see components/brand/SaludLogo.tsx) ─────── */
 
-.brand-mark {
-  display: inline-grid;
-  place-items: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  flex-shrink: 0;
-  border-radius: .85rem;
-  background: linear-gradient(145deg, rgb(var(--emerald-400)) 0%, rgb(var(--emerald-600)) 55%, rgb(var(--teal-600)) 100%);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / .45), 0 6px 14px -8px rgb(var(--emerald-700) / .8);
-  color: #fff;
-  transition: transform .4s var(--fresh-ease);
+.salud-mark { display: inline-block; flex-shrink: 0; border-radius: 30%; box-shadow: 0 1px 0 rgb(255 255 255 / .5) inset, 0 8px 18px -10px rgb(var(--emerald-800) / .7); }
+.salud-mark-leaves, .salud-mark-sun { transform-box: fill-box; transition: transform .5s var(--fresh-ease); }
+.salud-mark-leaves { transform-origin: 50% 100%; }
+.salud-mark-sun { transform-origin: 50% 50%; }
+button:hover > .salud-mark .salud-mark-leaves,
+a:hover .salud-mark .salud-mark-leaves { transform: scale(1.05) translateY(-.5px); }
+button:hover > .salud-mark .salud-mark-sun,
+a:hover .salud-mark .salud-mark-sun { transform: translateY(-1.5px) scale(1.08); }
+@keyframes salud-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.07); } }
+@keyframes salud-rise { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2.5px); } }
+.salud-mark.is-animated .salud-mark-leaves { animation: salud-breathe 2.4s var(--fresh-ease) infinite; }
+.salud-mark.is-animated .salud-mark-sun { animation: salud-rise 2.4s var(--fresh-ease) infinite; }
+
+.salud-wordmark {
+  font-family: "Nunito", "Noto Sans TC", system-ui, sans-serif;
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: -.01em;
+  color: rgb(var(--emerald-900));
 }
-button:hover > .brand-mark { transform: rotate(-6deg) scale(1.04); }
+.dark .salud-wordmark { color: #fff; }
+.salud-wordmark-dot {
+  display: inline-block;
+  width: .36em;
+  height: .36em;
+  margin-left: .12em;
+  border-radius: 999px;
+  background: radial-gradient(circle at 35% 35%, #FDE3E8 0%, #E89AA8 75%);
+  vertical-align: baseline;
+}
+.salud-tagline { margin-top: .05rem; color: var(--muted); font-size: .75rem; letter-spacing: .04em; }
+.salud-logo .salud-wordmark { font-size: 1.45rem; }
+.fresh-loading-text { color: var(--muted); letter-spacing: .08em; }
 
 /* ── Header & bottom bar ──────────────────────────────────── */
 
@@ -350,3 +370,76 @@ button.discovery-card:hover {
 }
 .rounded-2xl { border-radius: 1.15rem; }
 .rounded-3xl { border-radius: 1.6rem; }
+
+/* ── v9.1 surfaces: hub heroes, sidebar, modals, search, footer ── */
+
+.fresh-hub-hero { box-shadow: 0 1px 2px rgb(30 38 33 / .03), 0 30px 60px -46px rgb(var(--emerald-800) / .5); }
+.fresh-hub-hero::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 28px;
+  background: var(--fresh-seigaiha) 0 0 / 56px 28px repeat-x;
+  pointer-events: none;
+  opacity: .9;
+}
+.dark .fresh-hub-hero { box-shadow: none; }
+.dark .fresh-hub-hero::after { opacity: .35; }
+.fresh-hub-hero h1 { text-wrap: balance; letter-spacing: .015em; }
+
+.fresh-nav-active {
+  position: relative;
+  background: linear-gradient(90deg, rgb(var(--emerald-100) / .9) 0%, rgb(var(--emerald-50) / .6) 100%);
+  box-shadow: inset 0 0 0 1px rgb(var(--emerald-200) / .7);
+}
+.fresh-nav-active::before {
+  content: "";
+  position: absolute;
+  left: -.55rem;
+  top: 22%;
+  bottom: 22%;
+  width: 3px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgb(var(--emerald-400)), rgb(var(--teal-500)));
+}
+.dark .fresh-nav-active { background: rgb(var(--emerald-500) / .14); box-shadow: inset 0 0 0 1px rgb(var(--emerald-400) / .2); }
+
+.light .fresh-modal { box-shadow: 0 2px 4px rgb(30 38 33 / .05), 0 40px 80px -30px rgb(var(--emerald-900) / .45); border-color: rgb(255 255 255 / .9); }
+
+.fresh-search-panel { box-shadow: 0 2px 4px rgb(30 38 33 / .05), 0 40px 80px -30px rgb(var(--emerald-900) / .45); backdrop-filter: blur(10px); }
+.fresh-search-icon {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 999px;
+  background: linear-gradient(145deg, rgb(var(--emerald-50)), rgb(var(--emerald-100)));
+  color: rgb(var(--emerald-700));
+  box-shadow: inset 0 0 0 1px rgb(var(--emerald-200) / .7);
+}
+.dark .fresh-search-icon { background: rgb(var(--emerald-500) / .14); color: rgb(var(--emerald-300)); box-shadow: none; }
+
+.fresh-footer {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(1.5rem, 4vw, 2.5rem) clamp(1.25rem, 4vw, 2.5rem) 1rem;
+  border: 1px solid rgb(var(--emerald-900) / .07);
+  border-radius: 2rem;
+  background:
+    radial-gradient(60% 80% at 100% 0%, var(--sakura-soft) 0%, transparent 60%),
+    radial-gradient(60% 80% at 0% 100%, rgb(var(--emerald-50)) 0%, transparent 60%),
+    rgb(255 255 255 / .7);
+  box-shadow: var(--fresh-shadow-rest);
+}
+.dark .fresh-footer { background: var(--surface); border-color: var(--border); box-shadow: none; }
+
+/* Hub tab bars: selected tab gets the same soft matcha gradient as primary buttons. */
+.snap-start.rounded-full[aria-selected="true"]:not(.dark *),
+.snap-start.rounded-full[aria-current="page"]:not(.dark *) {
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .3), 0 8px 18px -12px rgb(var(--emerald-700) / .6);
+}
+
+/* Gentle page entrance for main content (respects reduced-motion via index.css). */
+@keyframes fresh-enter { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+main#main-content > * { animation: fresh-enter .45s var(--fresh-ease) both; }

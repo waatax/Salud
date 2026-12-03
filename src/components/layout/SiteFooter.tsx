@@ -1,6 +1,7 @@
 import { AlertTriangle, ExternalLink } from 'lucide-react';
 import { useLanguage } from '../../i18n';
 import { useModal } from '../../context/ModalContext';
+import { SaludLogo } from '../brand/SaludLogo';
 import { APP_VERSION, CONTENT_REVIEWED_EN, CONTENT_REVIEWED_ZH } from '../../config/version';
 
 const groups = [
@@ -44,10 +45,10 @@ export function SiteFooter() {
   const zh = language === 'zh-TW';
 
   return (
-    <footer className="mx-auto mt-12 max-w-[72rem] border-t border-slate-200 pt-7 dark:border-slate-800 sm:mt-16">
+    <footer className="fresh-footer mx-auto mt-12 max-w-[72rem] sm:mt-16">
       <div className="grid gap-x-6 gap-y-5 sm:grid-cols-2 xl:grid-cols-[1.2fr_1fr_1fr_1fr]">
         <div className="space-y-2">
-          <p className="font-serif text-2xl font-bold text-emerald-900 dark:text-emerald-200">Salud</p>
+          <SaludLogo size={44} tagline={zh ? '從今天開始，好好照顧自己' : 'Care for yourself, starting today'} />
           <p className="max-w-xs text-sm leading-7 text-slate-600 dark:text-slate-300">
             {zh ? '健康、醫學與運動的公開學習資源。個人診斷、用藥與治療請與醫療人員討論。' : 'Open learning for health, medicine and exercise. Discuss individual diagnosis, medication and treatment with a health professional.'}
           </p>
@@ -66,7 +67,7 @@ export function SiteFooter() {
           </nav>
         ))}
       </div>
-      <div className="mt-5 flex flex-wrap items-center justify-between gap-x-5 border-t border-slate-200 pt-2 text-sm text-slate-600 dark:border-slate-800 dark:text-slate-300">
+      <div className="mt-6 flex flex-wrap items-center justify-between gap-x-5 border-t border-dashed border-emerald-900/15 pt-2 text-sm text-slate-600 dark:border-slate-800 dark:text-slate-300">
         <span className="py-2">
           Salud · v{APP_VERSION} · {zh ? `內容最後整理：${CONTENT_REVIEWED_ZH}` : `Content last reviewed: ${CONTENT_REVIEWED_EN}`}
         </span>

@@ -132,7 +132,7 @@ export const Sidebar: React.FC<{ variant?: 'desktop' | 'drawer' }> = ({ variant 
   const subLink = (active: boolean) =>
     `w-full px-2 py-1.5 rounded-lg text-left text-[13px] flex items-center gap-2 transition-colors ${
       active
-        ? 'text-emerald-800 dark:text-emerald-300 font-semibold bg-emerald-50/80 dark:bg-emerald-950/30'
+        ? 'text-emerald-800 dark:text-emerald-300 font-semibold bg-emerald-50/80 dark:bg-emerald-950/30 rounded-full'
         : 'text-slate-600 dark:text-slate-400 hover:text-emerald-800 dark:hover:text-emerald-300'
     }`;
 
@@ -146,7 +146,7 @@ export const Sidebar: React.FC<{ variant?: 'desktop' | 'drawer' }> = ({ variant 
         <div
           className={`w-full rounded-xl flex items-center transition-colors ${
             isActive
-              ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-200'
+              ? 'fresh-nav-active text-emerald-900 dark:text-emerald-200'
               : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/60'
           }`}
         >

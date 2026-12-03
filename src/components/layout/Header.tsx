@@ -1,5 +1,6 @@
 import React from 'react';
 import { ThemePicker } from '../common/ThemePicker';
+import { SaludMark } from '../brand/SaludLogo';
 import { LanguageToggle } from '../common/LanguageToggle';
 import { FontSizeToggle } from '../common/FontSizeToggle';
 import { HealthPillar } from '../../types';
@@ -21,15 +22,6 @@ const QUICK_LINKS: { id: HealthPillar; zh: string; en: string; icon: any }[] = [
   { id: 'learn', zh: '學習路徑', en: 'Learn', icon: GraduationCap },
   { id: 'clinic', zh: '就醫導引', en: 'Find care', icon: Stethoscope },
 ];
-
-/** Salud brand glyph: a sprouting leaf cradling a small sun — growth, warmth, daily care. */
-const BrandLeaf: React.FC = () => (
-  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true">
-    <path d="M5 18.5C5 11 10 6 19 5c-.4 8.6-5.2 13.6-12.6 13.6" fill="rgba(255,255,255,.92)" />
-    <path d="M5.2 18.8C8.2 15.4 11 13 14.6 10.6" stroke="rgb(var(--emerald-600))" strokeWidth="1.5" strokeLinecap="round" />
-    <circle cx="17.6" cy="16.6" r="2.4" fill="#FBD5DC" stroke="#fff" strokeWidth="1" />
-  </svg>
-);
 
 const isMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform);
 
@@ -61,12 +53,10 @@ export const Header: React.FC<Props> = ({ activePillar, onSelectPillar }) => {
           }}
           aria-label={zh ? 'Salud 首頁' : 'Salud home'}
         >
-          <span className="brand-mark" aria-hidden="true">
-            <BrandLeaf />
-          </span>
+          <SaludMark size={36} className="brand-mark-svg" />
           <span className="hidden sm:block leading-tight">
-            <span className="block text-base font-display font-bold tracking-tight text-slate-900 dark:text-white">Salud</span>
-            <span className="hidden text-[0.75rem] text-slate-500 dark:text-slate-400 xl:block">{zh ? '給每個人的健康學習平台' : 'Health learning for everyone'}</span>
+            <span className="salud-wordmark block">Salud<span className="salud-wordmark-dot" aria-hidden="true" /></span>
+            <span className="salud-tagline hidden xl:block">{zh ? '給每個人的健康學習平台' : 'Health learning for everyone'}</span>
           </span>
         </button>
 

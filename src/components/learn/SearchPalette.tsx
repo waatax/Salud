@@ -177,10 +177,10 @@ export const SearchPalette: React.FC = () => {
 
   return (
     <div ref={dialogRef} tabIndex={-1} className="fixed inset-0 z-[60] flex items-start justify-center px-3 pt-[8vh] sm:pt-[12vh]" role="dialog" aria-modal="true" aria-label="搜尋 Salud">
-      <div className="absolute inset-0 bg-slate-950/50 backdrop-blur-sm animate-fade-in" onClick={() => closeModal('search')} />
-      <div className="relative w-full max-w-2xl rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-2xl overflow-hidden animate-fade-in" onKeyDown={onKeyDown}>
+      <div className="absolute inset-0 bg-slate-900/35 dark:bg-slate-950/60 backdrop-blur-md animate-fade-in" onClick={() => closeModal('search')} />
+      <div className="fresh-search-panel relative w-full max-w-2xl rounded-[1.6rem] border border-white/80 dark:border-slate-700 bg-white/95 dark:bg-slate-900 shadow-2xl overflow-hidden animate-fade-in" onKeyDown={onKeyDown}>
         <div className="flex items-center gap-3 border-b border-slate-200 dark:border-slate-800 px-4">
-          <Search className="w-5 h-5 text-slate-400 shrink-0" aria-hidden="true" />
+          <span className="fresh-search-icon" aria-hidden="true"><Search className="w-[18px] h-[18px]" /></span>
           <input
             ref={inputRef}
             value={query}
@@ -255,7 +255,7 @@ export const SearchPalette: React.FC = () => {
                       key={c.query}
                       type="button"
                       onClick={() => useSuggestion(c.query)}
-                      className={`min-h-11 rounded-xl border px-3 py-2 text-sm font-semibold text-center ${c.tone}`}
+                      className={`min-h-11 rounded-full border px-3 py-2 text-sm font-semibold text-center ${c.tone}`}
                     >
                       {c.label}
                     </button>
