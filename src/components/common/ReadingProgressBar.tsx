@@ -20,7 +20,7 @@ export const ReadingProgressBar: React.FC = () => {
   return (
     <div data-print-hide className="fixed top-0 left-0 right-0 h-[3px] z-50 bg-transparent pointer-events-none">
       <div
-        className="h-full bg-gradient-to-r from-emerald-500 via-emerald-600 to-teal-500 dark:from-emerald-400 dark:via-emerald-300 dark:to-teal-300 transition-all duration-150 ease-out shadow-sm"
+        className="hx-progress h-full transition-all duration-150 ease-out"
         style={{ width: `${progress}%` }}
       />
     </div>

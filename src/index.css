@@ -240,7 +240,7 @@ main p { text-wrap: pretty; }
   :root {
     /* 若葉: warm washi greys, matcha greens, mizu-iro (water blue) teals. */
     --slate-50: 250 249 245; --slate-100: 243 243 237; --slate-200: 228 230 221; --slate-300: 207 210 199; --slate-400: 158 164 152; --slate-500: 110 118 108; --slate-600: 82 90 82; --slate-700: 60 68 61; --slate-800: 40 47 42; --slate-900: 26 32 28; --slate-950: 13 18 15;
-    --emerald-50: 241 248 243; --emerald-100: 223 239 228; --emerald-200: 192 224 203; --emerald-300: 150 202 170; --emerald-400: 104 176 136; --emerald-500: 70 150 110; --emerald-600: 50 126 92; --emerald-700: 38 104 77; --emerald-800: 31 84 64; --emerald-900: 27 68 53; --emerald-950: 14 40 31;
+    --emerald-50: 241 248 243; --emerald-100: 223 239 228; --emerald-200: 192 224 203; --emerald-300: 142 204 172; --emerald-400: 92 180 138; --emerald-500: 60 152 112; --emerald-600: 50 126 92; --emerald-700: 38 104 77; --emerald-800: 31 84 64; --emerald-900: 27 68 53; --emerald-950: 14 40 31;
     --teal-50: 240 248 250; --teal-100: 220 239 243; --teal-200: 188 222 230; --teal-300: 142 197 210; --teal-400: 95 167 186; --teal-500: 62 140 162; --teal-600: 46 115 136; --teal-700: 38 93 111; --teal-800: 33 76 90; --teal-900: 29 63 75; --teal-950: 15 39 48;
     --sl-bg: 248 247 242;
     --sl-surface: 255 255 254;

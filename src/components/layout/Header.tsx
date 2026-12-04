@@ -63,10 +63,10 @@ export const Header: React.FC<Props> = ({ activePillar, onSelectPillar }) => {
         {/* Search: the fastest way in for a first-time reader */}
         <button
           onClick={() => openModal('search')}
-          className="min-h-11 flex-1 min-w-11 max-w-md ml-auto flex items-center gap-2 rounded-full border border-emerald-900/10 dark:border-slate-700 bg-white/80 dark:bg-slate-900 px-3.5 py-2 text-left shadow-[0_1px_2px_rgba(30,38,33,.04)] text-sm text-slate-500 dark:text-slate-400 hover:border-emerald-400 dark:hover:border-emerald-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 transition-colors"
+          className="hx-search min-h-11 flex-1 min-w-11 max-w-md ml-auto flex items-center gap-2 rounded-full border border-emerald-900/10 dark:border-slate-700 bg-white/80 dark:bg-slate-900 px-3.5 py-2 text-left shadow-[0_1px_2px_rgba(30,38,33,.04)] text-sm text-slate-500 dark:text-slate-400 hover:border-emerald-400 dark:hover:border-emerald-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 transition-colors"
           aria-label={zh ? '搜尋（快捷鍵 Ctrl K）' : 'Search (Ctrl K)'}
         >
-          <Search className="w-4 h-4 shrink-0" aria-hidden="true" />
+          <Search className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
           <span className="flex-1 truncate sm:hidden">{zh ? '搜尋健康知識' : 'Search'}</span>
           <span className="hidden flex-1 truncate sm:inline">{zh ? '搜尋症狀、數值、主題' : 'Search topics, labs, symptoms'}</span>
           <kbd className="hidden shrink-0 whitespace-nowrap text-[0.75rem] font-mono border border-slate-300 dark:border-slate-700 rounded px-1.5 py-0.5 2xl:inline">
@@ -107,7 +107,7 @@ export const Header: React.FC<Props> = ({ activePillar, onSelectPillar }) => {
         <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
           <button
             onClick={() => openModal('simulators')}
-            className="hidden sm:flex p-2 sm:px-2.5 sm:py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-emerald-400 hover:text-emerald-700 dark:hover:text-emerald-400 bg-white dark:bg-slate-900 text-xs font-semibold items-center gap-1.5 transition-colors"
+            className="hx-icon-btn hidden sm:flex p-2 sm:px-2.5 sm:py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-emerald-400 hover:text-emerald-700 dark:hover:text-emerald-400 bg-white dark:bg-slate-900 text-xs font-semibold items-center gap-1.5 transition-colors"
             title={zh ? '互動健康試算工具箱 (18+ 模擬器)' : 'Health Calculators'}
             aria-label={zh ? '健康試算工具箱' : 'Calculators'}
           >

@@ -42,14 +42,16 @@ export const MobileNav: React.FC<Props> = ({ activePillar, onSelectPillar, onOpe
             <button
               onClick={it.onClick}
               aria-current={it.active ? 'page' : undefined}
-              className={`btn-tactile relative w-full min-h-[52px] rounded-2xl flex flex-col items-center justify-center gap-0.5 text-[0.75rem] transition-all select-none ${
+              className={`btn-tactile relative w-full min-h-[56px] rounded-2xl flex flex-col items-center justify-center gap-0.5 text-[0.75rem] transition-all select-none ${
                 it.active
                   ? 'text-emerald-800 dark:text-emerald-300 font-bold'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
               }`}
               aria-label={it.label}
             >
-              <it.icon className="w-5 h-5 shrink-0" aria-hidden="true" />
+              <span className="hx-dock-icon">
+                <it.icon className="w-5 h-5 shrink-0" aria-hidden="true" />
+              </span>
               <span className="leading-tight">{it.label}</span>
             </button>
           </li>

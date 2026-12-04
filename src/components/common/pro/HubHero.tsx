@@ -1,5 +1,6 @@
 import React from 'react';
 import { CheckCircle2, LucideIcon } from 'lucide-react';
+import { HappyIcon, heroToneToHappy } from '../../brand/HappyIcon';
 
 /**
  * HubHero — v4.4 plain-language opening for every topic hub.
@@ -78,7 +79,7 @@ export const HubHero: React.FC<{
       <div className="flex flex-col lg:flex-row gap-6 lg:items-start">
         <div className="flex-1 min-w-0 space-y-3.5">
           <p className={`inline-flex items-center gap-2 text-xs font-semibold border rounded-full px-3 py-1 ${t.eyebrow}`}>
-            <span className={`w-6 h-6 rounded-full inline-flex items-center justify-center ${t.icon}`} aria-hidden="true">
+            <span className={`w-6 h-6 rounded-full inline-flex items-center justify-center lg:hidden ${t.icon}`} aria-hidden="true">
               <Icon className="w-3.5 h-3.5" />
             </span>
             {eyebrow}
@@ -98,16 +99,23 @@ export const HubHero: React.FC<{
           {actions && <div className="flex flex-wrap gap-2.5 pt-1">{actions}</div>}
           {children}
         </div>
-        {stats && stats.length > 0 && (
-          <dl className="grid grid-cols-2 gap-2.5 lg:w-72 shrink-0">
-            {stats.map((s) => (
-              <div key={s.label} className="flex flex-col-reverse rounded-2xl bg-white/75 dark:bg-slate-900/70 border border-white dark:border-slate-800 px-3.5 py-3 shadow-[0_10px_24px_-18px_rgba(31,84,64,.45)] backdrop-blur-sm">
-                <dt className="text-[12px] leading-snug text-slate-600 dark:text-slate-400">{s.label}</dt>
-                <dd className={`text-xl font-display font-bold ${t.stat}`}>{s.value}</dd>
-              </div>
-            ))}
-          </dl>
-        )}
+        <div className={`flex flex-col gap-4 shrink-0 ${stats && stats.length > 0 ? 'lg:w-72' : 'hidden lg:flex'}`}>
+          <div className="hidden lg:flex justify-end pr-3 pt-2">
+            <span className="hx-hero-emblem-inline">
+              <HappyIcon icon={Icon} tone={heroToneToHappy(tone)} size="xl" orbit />
+            </span>
+          </div>
+          {stats && stats.length > 0 && (
+            <dl className="grid grid-cols-2 gap-2.5">
+              {stats.map((s) => (
+                <div key={s.label} className="hx-hero-stat flex flex-col-reverse rounded-2xl bg-white/75 dark:bg-slate-900/70 border border-white dark:border-slate-800 px-3.5 py-3 backdrop-blur-sm">
+                  <dt className="text-[12px] leading-snug text-slate-600 dark:text-slate-400">{s.label}</dt>
+                  <dd className={`text-xl font-display font-bold ${t.stat}`}>{s.value}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+        </div>
       </div>
     </section>
   );
