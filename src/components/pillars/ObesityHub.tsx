@@ -239,7 +239,10 @@ export const ObesityHub: React.FC = () => {
           TAB 3: FAT LOSS BIOCHEMICAL CASCADE (減脂生化代謝)
       ───────────────────────────────────────────────────────────── */}
       {activeTab === 'FAT_LOSS' && (
-        <FatLossMetabolismPanel />
+        <section className="space-y-4" aria-label="減脂與體組成">
+          <a href="#supplements/wiki/fat-loss" className="inline-block text-sm font-bold text-emerald-800 underline underline-offset-4 dark:text-emerald-300">減脂時怎麼看體重、體脂與腰圍趨勢</a>
+          <FatLossMetabolismPanel />
+        </section>
       )}
 
       {/* ─────────────────────────────────────────────────────────────
@@ -614,6 +617,7 @@ export const ObesityHub: React.FC = () => {
       ───────────────────────────────────────────────────────────── */}
       {activeTab === 'DIETARY_REGIMENS' && (
         <div className="space-y-6 animate-fade-in">
+          <a href="#supplements/wiki/fasting" className="inline-block text-sm font-bold text-emerald-800 underline underline-offset-4 dark:text-emerald-300">168、間歇性斷食與生酮的證據</a>
           {/* Diet Selector Pills */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
             {DIET_REGIMENS.map((diet) => (

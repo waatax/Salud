@@ -53,6 +53,9 @@ export const RunningPanel: React.FC = () => {
   return (
     <div className="space-y-8 animate-fade-in">
       <RunningFieldGuide />
+      <a href="#supplements/wiki/slow-jogging" className="inline-block text-sm font-bold text-emerald-800 underline underline-offset-4 dark:text-emerald-300">
+        {isChinese ? '節拍超慢跑：180 步是固定目標嗎？' : 'Slow jogging and cadence (Traditional Chinese)'}
+      </a>
       <section aria-labelledby="run-science-tools" className="space-y-3">
         <h3 id="run-science-tools" tabIndex={-1} className="scroll-mt-28 font-display text-xl font-extrabold text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-600 dark:text-white sm:text-2xl">
           {isChinese ? '配速工具與跑步科學' : 'Pace calculator and running science'}

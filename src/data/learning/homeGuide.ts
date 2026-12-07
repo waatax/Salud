@@ -76,11 +76,11 @@ export const HOME_PILLARS: HomePillar[] = [
   },
   {
     id: 'supplements',
-    title: '營養補給品',
-    description: '先把三餐吃好，再看哪些補給品真的有人體研究支持、該吃多少，以及會不會和藥物互相影響。',
+    title: '營養與保健 Wiki',
+    description: '按類別查營養素、補充品與食物，閱讀人體研究、產品標示及用藥注意事項。',
     meta: `${SUPPLEMENT_COUNT} 項成分・依研究強度分級`,
     hash: 'supplements',
-    cta: `查看 ${SUPPLEMENT_COUNT} 項補給品`,
+    cta: '開啟分類索引',
     icon: 'pill',
     links: [
       { label: '蛋白質與胺基酸', hash: 'supplements/AMINO_PROTEIN' },

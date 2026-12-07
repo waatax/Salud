@@ -108,6 +108,7 @@ export const MindBodyHub: React.FC = () => (
     related={{
       title: '讀完身心修復專區，接著可以看',
       items: [
+        { hash: 'supplements/wiki/wl-habits', label: 'WL 生活筆記', hint: '誠、目標設定與開心 12 條' },
         { hash: 'sleep', label: '睡眠修復', hint: '咖啡因代謝、OSA 快篩、晝夜模擬' },
         { hash: 'mental', label: '心理呼吸', hint: '壓力生理、HRV、焦慮急救' },
         { hash: 'exercise/mobility', label: '伸展與筋膜', hint: '睡前伸展與活動度' },

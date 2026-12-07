@@ -61,7 +61,7 @@ function pageName(i: PageTitleInput): string | null {
       return track ? `${track.title_zh}・學習路徑` : '學習路徑';
     }
     case 'supplements':
-      return '特別營養品與補給品實證';
+      return '營養與保健 Wiki';
     case 'diet':
       if (i.chapterPageTitle) return i.chapterTitle ? `${i.chapterPageTitle}・${i.chapterTitle}` : i.chapterPageTitle;
       return i.chapterTitle ?? '健康飲食與營養';

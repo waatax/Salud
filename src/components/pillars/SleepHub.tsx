@@ -275,6 +275,7 @@ export const SleepHub: React.FC = () => {
       {/* ── Sub-Tab 3: CAFFEINE_SIM ── */}
       {activeTab === 'CAFFEINE_SIM' && (
         <div className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-slate-900/90 border border-amber-300/80 dark:border-amber-700/60 shadow-lg space-y-6">
+          <a href="#supplements/wiki/coffee" className="inline-block text-sm font-bold text-emerald-800 underline underline-offset-4 dark:text-emerald-300">查咖啡因、B 群與睡眠的研究</a>
           <div className="border-b border-slate-200 dark:border-slate-800 pb-4">
             <h3 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white font-display flex items-center gap-2">
               <Coffee className="w-5 h-5 text-amber-600 dark:text-amber-400" />

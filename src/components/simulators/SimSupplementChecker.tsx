@@ -130,10 +130,10 @@ export const SimSupplementChecker: React.FC<Props> = ({ initialCategory, onCateg
       {/* Title */}
       <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-4">
         <div className="space-y-1">
-          <h3 className="text-lg sm:text-xl font-display font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+          <h2 tabIndex={-1} className="text-lg sm:text-xl font-display font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
             <Pill className="w-5 h-5 text-emerald-700 dark:text-emerald-400 shrink-0" aria-hidden="true" />
             <span>{t('supplements.deep_heading')}</span>
-          </h3>
+          </h2>
           <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
             依同儕審查人體隨機對照試驗 (RCT)、系統性統合分析與國際運動／臨床醫學立場聲明編寫，誠實呈現有效邊界與無效迷思。
           </p>

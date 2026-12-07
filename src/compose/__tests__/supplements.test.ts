@@ -10,6 +10,9 @@ import { parseHash, SUPPLEMENTS_TABS, PILLAR_TABS } from '../../config/routes';
 import { buildSearchIndex, searchDocs } from '../../data/learning/searchIndex';
 import { DISCOVERY_TOPICS, filterDiscoveryTopics } from '../../data/learning/discovery';
 import { SUPPLEMENT_COUNT } from '../../config/version';
+import { filterNutritionWiki, NUTRITION_WIKI_ENTRIES, NUTRITION_WIKI_FEATURED } from '../../data/nutritionWiki';
+import { nutritionWikiHash } from '../../data/nutritionWikiTypes';
+import { WL_HEALTH_SLIDE_INDEX } from '../../data/wlHealthTopics';
 
 test('supplements (v7.1): database covers all 4 flagship pillars with unique IDs and rigorous citations', () => {
   assert.equal(DEEP_SUPPLEMENTS.length, SUPPLEMENT_COUNT, 'SUPPLEMENT_COUNT in version.ts must equal DEEP_SUPPLEMENTS.length');
@@ -98,4 +101,51 @@ test('supplements & healthy diet (v7.1): deep category routes and site search re
   for (const q of ['乳清蛋白', '胺基酸', '肌酸', '洋車前子', '纖維素', '維生素 D3', '維他命', '特別營養品']) {
     assert.match(topTargets(q), /supplements/, `search "${q}" should resolve to supplements, got: ${topTargets(q)}`);
   }
+});
+
+test('nutrition wiki: each of the 36 source slides and every wiki link resolve', () => {
+  const ids = new Set(NUTRITION_WIKI_ENTRIES.map((entry) => entry.id));
+  assert.equal(ids.size, NUTRITION_WIKI_ENTRIES.length);
+  for (const id of NUTRITION_WIKI_FEATURED) assert.ok(ids.has(id), id);
+  for (const item of DEEP_SUPPLEMENTS) assert.ok(ids.has(item.id.slice(4).toLowerCase()), item.id);
+
+  const coveredPages = WL_HEALTH_SLIDE_INDEX.flatMap(({ pages, id }) => {
+    const entry = NUTRITION_WIKI_ENTRIES.find((item) => item.id === id);
+    assert.ok(entry, id);
+    const [first, last = first] = pages.split('–').map(Number);
+    return Array.from({ length: last - first + 1 }, (_, index) => {
+      const number = first + index;
+      assert.ok(entry.slides?.includes(number), id + ' page ' + number);
+      return number;
+    });
+  });
+  assert.deepEqual(coveredPages, Array.from({ length: 36 }, (_, index) => index + 1));
+
+  for (const entry of NUTRITION_WIKI_ENTRIES) {
+    assert.deepEqual(parseHash(nutritionWikiHash(entry.id)), {
+      kind: 'pillar', pillar: 'supplements', sub: ['wiki', entry.id],
+    });
+    for (const link of entry.related ?? []) {
+      const route = parseHash(link.href);
+      assert.ok(route, link.href);
+      if (route.kind === 'pillar' && route.pillar === 'supplements' && route.sub?.[0] === 'wiki') {
+        assert.ok(ids.has(route.sub[1]), link.href);
+      }
+    }
+  }
+});
+
+test('nutrition wiki: ingredient aliases resolve locally and in site search', () => {
+  const docs = buildSearchIndex();
+  for (const [query, id] of [
+    ['谷氨酰胺', 'glutamine'],
+    ['水飛薊', 'milk-thistle'],
+    ['康普茶', 'kombucha'],
+    ['小綠人', 'health-food-label'],
+    ['超慢跑', 'slow-jogging'],
+  ]) {
+    assert.ok(filterNutritionWiki(query, 'all').some((entry) => entry.id === id), query);
+    assert.ok(searchDocs(docs, query, 8).some((doc) => doc.target === nutritionWikiHash(id)), query);
+  }
+  assert.deepEqual(filterNutritionWiki('水飛薊', 'performance'), []);
 });

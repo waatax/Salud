@@ -97,6 +97,11 @@ export const DietaryPatternsHub: React.FC<Props> = ({ onSelectChapter }) => {
           {/* Sub-Tab 1: Dietary Nutrients (Carbs, Fiber, Protein, Vitamins, Minerals, etc.) */}
           {activeSubTab === 'nutrients' && (
             <div className="pt-2 animate-fade-in">
+              <div className="mb-4 flex flex-wrap gap-x-4 gap-y-2 text-sm font-semibold text-emerald-800 dark:text-emerald-300">
+                <a className="underline underline-offset-4" href="#supplements/wiki/protein-foods">從食物補蛋白質</a>
+                <a className="underline underline-offset-4" href="#supplements/wiki/phytate">植酸與礦物質吸收</a>
+                <a className="underline underline-offset-4" href="#supplements/wiki/cooking-alcohol">料理的酒精殘留</a>
+              </div>
               <DietaryNutrientsView />
             </div>
           )}
@@ -105,14 +110,14 @@ export const DietaryPatternsHub: React.FC<Props> = ({ onSelectChapter }) => {
           {activeSubTab === 'supplements' && (
             <div className="space-y-6 pt-2 animate-fade-in">
               <a
-                href="#supplements"
+                href="#supplements/wiki"
                 className="flex items-center justify-between gap-3 rounded-2xl border border-emerald-200 dark:border-emerald-800/70 bg-emerald-50/70 dark:bg-emerald-950/30 px-5 py-4 text-emerald-900 dark:text-emerald-200 hover:border-emerald-400 transition-colors"
               >
                 <span className="flex items-center gap-3 min-w-0">
                   <Pill className="w-5 h-5 shrink-0" aria-hidden="true" />
                   <span className="min-w-0">
-                    <strong className="block">想查某一種補給品值不值得吃？</strong>
-                    <span className="block text-sm text-emerald-800/90 dark:text-emerald-300/90">到營養補給品專區，看研究強度、建議劑量、吸收型態與安全上限</span>
+                    <strong className="block">開啟營養與保健 Wiki</strong>
+                    <span className="block text-sm text-emerald-800/90 dark:text-emerald-300/90">查營養素、保健品、食物、健康食品許可與用藥安全</span>
                   </span>
                 </span>
                 <ArrowRight className="w-5 h-5 shrink-0" aria-hidden="true" />

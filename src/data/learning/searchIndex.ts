@@ -18,7 +18,9 @@ import { LTC_CHAPTERS, OTHER_SCALES, FACILITY_TYPES, SKILL_CARDS, OTHER_SUBSIDIE
 import { STRENGTH_CHAPTERS } from '../strengthCoachData';
 import { MINDBODY_CHAPTERS, BREATH_METHODS, MINDFUL_PRACTICES, LIU_ZI_JUE } from '../mindbodyData';
 import { CLINIC_SEARCH_DOCS } from '../clinical/searchLite.generated';
-import { DEEP_SUPPLEMENTS, DRUG_NUTRIENT_INTERACTIONS } from '../supplementsDeepData';
+import { DRUG_NUTRIENT_INTERACTIONS } from '../supplementsDeepData';
+import { NUTRITION_WIKI_ENTRIES } from '../nutritionWiki';
+import { NUTRITION_WIKI_CATEGORIES, nutritionWikiHash } from '../nutritionWikiTypes';
 import { expandLay, splitWho } from './layTerms';
 
 export type SearchGroup =
@@ -195,23 +197,30 @@ export function buildSearchIndex(): SearchDoc[] {
     docs.push({ id: `diet:${d.hash}`, group: '主題', title: d.label_zh, subtitle: '健康飲食與營養', target: d.hash, keywords: `${d.label_en} 健康飲食 特別營養品 補給品` });
   }
 
-  // 特別營養品與科學補給品實證庫 (v7.1): 40 項核心成分 + 處方藥交互作用
-  for (const sup of DEEP_SUPPLEMENTS) {
+  for (const entry of NUTRITION_WIKI_ENTRIES) {
     docs.push({
-      id: `supp:${sup.id}`,
+      id: 'nutrition:' + entry.id,
       group: '營養補給品',
-      title: sup.name_zh,
-      subtitle: `實證 ${sup.evidence_grade} · ${sup.effect_summary_zh ?? sup.primary_claim_zh}`,
-      target: `supplements/${sup.category}`,
-      keywords: `${sup.name_en} ${sup.primary_claim_zh} ${sup.scientific_reality_zh} ${sup.food_first_zh ?? ''} 特別營養品 補給品 保健品 營養補充品`,
+      title: entry.title,
+      subtitle: entry.summary,
+      target: nutritionWikiHash(entry.id),
+      keywords: [entry.term, entry.keywords, NUTRITION_WIKI_CATEGORIES[entry.category].label].filter(Boolean).join(' '),
     });
   }
+  docs.push({
+    id: 'nutrition:source',
+    group: '營養補給品',
+    title: 'WL Health 原稿頁次索引',
+    subtitle: '查閱 36 頁簡報各主題與 Salud 整理條目',
+    target: nutritionWikiHash('source'),
+    keywords: 'WL Health 2023-01 投影片 簡報 來源 原稿',
+  });
   docs.push({
     id: 'tool:drug-nutrient-interactions',
     group: '工具',
     title: '處方藥物 × 營養補給品交互作用檢查器',
     subtitle: `比對 ${DRUG_NUTRIENT_INTERACTIONS.length} 大常見慢性病用藥（Warfarin、Statin、甲狀腺素、Metformin、CKD、抗生素）`,
-    target: 'supplements',
+    target: 'supplements/ALL',
     keywords: DRUG_NUTRIENT_INTERACTIONS.map((d) => `${d.drug_class_zh} ${d.example_drugs} ${d.supplement_name_zh}`).join(' ') + ' 交互作用 禁忌 保健品 補給品',
   });
 

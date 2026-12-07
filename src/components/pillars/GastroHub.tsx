@@ -136,6 +136,8 @@ export const GastroHub: React.FC = () => (
     related={{
       title: '讀完肝膽腸胃科專區，接著可以看',
       items: [
+        { hash: 'supplements/wiki/alcohol', label: '酒精代謝、臉紅與宿醉', hint: '乙醛、ALDH2、飲酒與肝病風險' },
+        { hash: 'supplements/wiki/milk-thistle', label: '奶薊與水飛薊素', hint: '護肝宣稱、人體試驗與安全' },
         { hash: 'hepb', label: 'B 型肝炎深度專區', hint: '帶原追蹤、表面抗原與抗病毒藥' },
         { hash: 'oncology/COLORECTAL_CANCER', label: '大腸直腸癌與肝膽胰癌', hint: '癌症篩檢與精準醫療專區' },
         { hash: 'diet', label: '飲食模式與腸道營養', hint: '地中海飲食與高纖抗發炎' },

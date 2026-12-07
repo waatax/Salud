@@ -379,6 +379,7 @@ export const STRENGTH_TABS: readonly StrengthTab[] = ['OVERVIEW', 'M1_SCIENCE', 
 
 /** 特別營養品與補給品分類深層路由 (v7.1). */
 export type SupplementsTab =
+  | 'wiki'
   | 'ALL'
   | 'AMINO_PROTEIN'
   | 'PERFORMANCE_ENERGY'
@@ -390,6 +391,7 @@ export type SupplementsTab =
   | 'COGNITIVE_SLEEP'
   | 'ANTIOXIDANT_LIVER';
 export const SUPPLEMENTS_TABS: readonly SupplementsTab[] = [
+  'wiki',
   'ALL',
   'AMINO_PROTEIN',
   'PERFORMANCE_ENERGY',

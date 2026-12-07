@@ -266,10 +266,10 @@ export const PILLAR_NAV: PillarNavItem[] = [
     id: 'supplements',
     hash: 'supplements',
     icon: Pill,
-    label_zh: '特別營養品與補給品',
-    label_en: 'Evidence Supplements',
-    blurb_zh: '蛋白·肌酸·維他命·纖維',
-    blurb_en: 'Protein · creatine · fiber',
+    label_zh: '營養與保健 Wiki',
+    label_en: 'Nutrition & Supplements Wiki',
+    blurb_zh: '營養素·保健品·健康食品',
+    blurb_en: 'Nutrients · supplements · health foods',
     group: 'daily',
     mobile: false,
     short_zh: '補給品',
@@ -397,7 +397,7 @@ export const PILLAR_NAV: PillarNavItem[] = [
 /** Sub-destinations that live underneath a pillar rather than beside it. */
 export const DIET_SUB_NAV = [
   { hash: 'diet/patterns', label_zh: '各式飲食法比較', label_en: 'Dietary patterns' },
-  { hash: 'supplements', label_zh: '特別營養品與補給品實證', label_en: 'Evidence-based supplements' },
+  { hash: 'supplements', label_zh: '營養與保健 Wiki', label_en: 'Nutrition & Supplements Wiki' },
 ];
 
 export const EXERCISE_SUB_NAV = [
