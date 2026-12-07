@@ -5,9 +5,12 @@ import { Zap, Footprints, Layers, Droplets, CheckCircle2 } from 'lucide-react';
 
 export const RunningInfographics: React.FC = () => {
   const { language } = useLanguage();
+  const isChinese = language === 'zh-TW';
 
   // Interactive State for Infographic 1: Cadence
-  const [cadenceMode, setCadenceMode] = useState<'150' | '180'>('180');
+  const [cadence, setCadence] = useState(160);
+  const distancePerMinute = 1000 / 6;
+  const stepLength = Math.round((distancePerMinute / cadence) * 100);
 
   // Interactive State for Infographic 2: Polarized Training
   const [trainingParadigm, setTrainingParadigm] = useState<'POLARIZED' | 'BLACK_HOLE'>('POLARIZED');
@@ -15,9 +18,21 @@ export const RunningInfographics: React.FC = () => {
   // Interactive State for Infographic 3: SSC Phase
   const [sscPhase, setSscPhase] = useState<number>(1);
   const sscPhases = [
-    { titleZh: '1. 著地瞬態 (Touchdown / 離心加載)', titleEn: '1. Touchdown (Eccentric)', descZh: '腳掌於重心下方著地，踝背屈拉伸跟腱，膠原纖維被動拉長吸收動能', energyZh: '儲存 70% 著地衝擊能' },
-    { titleZh: '2. 支撐過渡 (Amortization / 等長剛性)', titleEn: '2. Amortization (Isometric)', descZh: '小腿比目魚肌強力等長收縮「鎖死」肌腹，迫使全部形變集中於跟腱彈簧', energyZh: '極速過渡 (<200 ms)' },
-    { titleZh: '3. 蹬地回彈 (Toe-off / 向心爆發)', titleEn: '3. Toe-off (Concentric Recoil)', descZh: '跟腱瞬間彈性回縮釋放高達 50% 推進功，骨骼肌幾乎無耗能獲得向上向前推力', energyZh: '回彈 50% 推進能量' },
+    {
+      titleZh: '著地', titleEn: 'Landing',
+      descZh: '足部接觸地面，小腿與跟腱開始承受張力。',
+      descEn: 'The foot meets the ground and tension builds in the calf and Achilles.',
+    },
+    {
+      titleZh: '支撐', titleEn: 'Stance',
+      descZh: '身體重量移過支撐腳，跟腱伸長並儲存一部分彈性能量。',
+      descEn: 'As the body passes over the stance foot, the tendon lengthens and stores some elastic energy.',
+    },
+    {
+      titleZh: '蹬地', titleEn: 'Push-off',
+      descZh: '跟腱回彈，與小腿肌肉一起協助離地。',
+      descEn: 'The tendon recoils as the calf muscles help push the foot off the ground.',
+    },
   ];
 
   // Interactive State for Infographic 4: Dual Carb Intake
@@ -47,7 +62,7 @@ export const RunningInfographics: React.FC = () => {
           </h3>
         </div>
         <p className="text-xs text-slate-500 font-mono mt-1">
-          Cadence Biomechanics & Joint Load, 80/20 Polarized Model, Achilles SSC Spring Recoil, Dual-Carb Saturation
+          {isChinese ? '步頻與步長、強度分配、跟腱回彈與長跑補給。' : 'Cadence and step length, training intensity, Achilles recoil and endurance fueling.'}
         </p>
       </div>
 
@@ -70,108 +85,36 @@ export const RunningInfographics: React.FC = () => {
             {language === 'zh-TW' ? RUNNING_INFOGRAPHICS[0].subtitle_zh : RUNNING_INFOGRAPHICS[0].subtitle_en}
           </p>
 
-          {/* Interactive Cadence Toggle */}
-          <div className="flex gap-2 p-1 bg-slate-100 dark:bg-slate-950 rounded-xl border border-slate-200 dark:border-slate-800 text-xs font-mono font-bold">
-            <button
-              onClick={() => setCadenceMode('180')}
-              className={`flex-1 py-1.5 rounded-lg transition-all ${
-                cadenceMode === '180'
-                  ? 'bg-amber-500 text-white shadow'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
-              }`}
-            >
-              ✓ 180 spm (重心下方著地 · 減震 20%)
-            </button>
-            <button
-              onClick={() => setCadenceMode('150')}
-              className={`flex-1 py-1.5 rounded-lg transition-all ${
-                cadenceMode === '150'
-                  ? 'bg-rose-600 text-white shadow'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
-              }`}
-            >
-              ✕ 150 spm (過度跨步 · 煞車剪力大)
-            </button>
+          <div className="flex gap-2 rounded-xl bg-slate-100 p-1 text-sm dark:bg-slate-950"
+            role="group" aria-label={isChinese ? '選擇範例步頻' : 'Select an example cadence'}>
+            {[160, 168].map(rate => (
+              <button
+                key={rate}
+                type="button"
+                aria-pressed={cadence === rate}
+                onClick={() => setCadence(rate)}
+                className={`min-h-11 flex-1 rounded-lg px-2 font-semibold ${cadence === rate
+                  ? 'bg-amber-600 text-slate-950 shadow'
+                  : 'text-slate-700 hover:bg-slate-200 dark:text-slate-200 dark:hover:bg-slate-800'}`}
+              >
+                {rate} {isChinese ? '步／分鐘' : 'steps/min'}
+                {rate === 168 && ' (+5%)'}
+              </button>
+            ))}
           </div>
 
-          {/* Biomechanical Data Spotlight */}
-          <div className="grid grid-cols-3 gap-2 text-center font-mono text-[0.75rem]">
-            <div className="p-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
-              <span className="text-[0.75rem] text-slate-400 block">垂直振幅 (Oscillation)</span>
-              <span className={`font-bold ${cadenceMode === '180' ? 'text-nature-green-600 dark:text-nature-green-400' : 'text-rose-500'}`}>
-                {cadenceMode === '180' ? '6.2 cm (省力)' : '10.8 cm (起伏大)'}
-              </span>
+          <div aria-live="polite" className="space-y-2 rounded-xl border border-slate-200 p-4 dark:border-slate-800">
+            <div className="flex items-baseline justify-between gap-2">
+              <span className="text-sm text-slate-600 dark:text-slate-300">{isChinese ? '單步步長' : 'Step length'}</span>
+              <strong className="font-display text-xl text-slate-900 dark:text-white">{stepLength} cm</strong>
             </div>
-            <div className="p-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
-              <span className="text-[0.75rem] text-slate-400 block">觸地時間 (GCT)</span>
-              <span className={`font-bold ${cadenceMode === '180' ? 'text-nature-green-600 dark:text-nature-green-400' : 'text-rose-500'}`}>
-                {cadenceMode === '180' ? '198 ms (彈簧)' : '285 ms (黏地)'}
-              </span>
-            </div>
-            <div className="p-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
-              <span className="text-[0.75rem] text-slate-400 block">髕骨壓力 (PFJRF)</span>
-              <span className={`font-bold ${cadenceMode === '180' ? 'text-nature-green-600 dark:text-nature-green-400' : 'text-rose-500'}`}>
-                {cadenceMode === '180' ? '5.1x 體重' : '6.6x 體重 (+25%)'}
-              </span>
-            </div>
-          </div>
-
-          {/* SVG Ground Reaction Force Waveform */}
-          <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800">
-            <div className="h-44 w-full">
-              <svg viewBox="0 0 380 170" className="w-full h-full" role="img" aria-label="Ground Reaction Force Waveform">
-                {/* Axes */}
-                <line x1="35" y1="20" x2="35" y2="140" stroke="#64748b" strokeWidth="1.5" />
-                <line x1="35" y1="140" x2="365" y2="140" stroke="#64748b" strokeWidth="1.5" />
-
-                {/* Y Axis Labels */}
-                <text x="30" y="28" fill="#94a3b8" fontSize="8" textAnchor="end" fontFamily="monospace">3.0x BW</text>
-                <text x="30" y="80" fill="#94a3b8" fontSize="8" textAnchor="end" fontFamily="monospace">1.5x BW</text>
-                <text x="30" y="140" fill="#94a3b8" fontSize="8" textAnchor="end" fontFamily="monospace">0</text>
-
-                {/* X Axis Labels */}
-                <text x="35" y="155" fill="#94a3b8" fontSize="8" textAnchor="middle" fontFamily="monospace">0ms</text>
-                <text x="120" y="155" fill="#94a3b8" fontSize="8" textAnchor="middle" fontFamily="monospace">50ms</text>
-                <text x="210" y="155" fill="#94a3b8" fontSize="8" textAnchor="middle" fontFamily="monospace">120ms</text>
-                <text x="300" y="155" fill="#94a3b8" fontSize="8" textAnchor="middle" fontFamily="monospace">200ms</text>
-                <text x="365" y="155" fill="#94a3b8" fontSize="8" textAnchor="middle" fontFamily="monospace">280ms</text>
-
-                {cadenceMode === '150' ? (
-                  // 150 spm Curve: Aggressive transient impact spike (heel brake) followed by prolonged active push
-                  <g>
-                    {/* Severe Braking Transient Spike */}
-                    <path
-                      d="M 35 140 C 45 130, 60 40, 80 45 C 95 50, 110 85, 140 80 C 180 75, 230 40, 270 50 C 310 60, 345 125, 365 140"
-                      fill="none"
-                      stroke="#ef4444"
-                      strokeWidth="3.5"
-                      strokeLinecap="round"
-                    />
-                    <circle cx="80" cy="45" r="5" fill="#ef4444" stroke="#fff" strokeWidth="2" />
-                    <text x="90" y="38" fill="#ef4444" fontSize="9" fontWeight="bold" fontFamily="sans-serif">煞車衝擊尖峰 (膝蓋磨損)</text>
-                  </g>
-                ) : (
-                  // 180 spm Curve: Smooth, bell-shaped elastic wave under 200ms
-                  <g>
-                    <path
-                      d="M 35 140 C 65 135, 120 45, 180 45 C 240 45, 280 135, 305 140"
-                      fill="none"
-                      stroke="#10b981"
-                      strokeWidth="3.5"
-                      strokeLinecap="round"
-                    />
-                    <circle cx="180" cy="45" r="5" fill="#10b981" stroke="#fff" strokeWidth="2" />
-                    <text x="180" y="32" fill="#10b981" fontSize="9" fontWeight="bold" textAnchor="middle" fontFamily="sans-serif">平滑彈力波形 (跟腱吸收回彈)</text>
-                    <line x1="305" y1="20" x2="305" y2="140" stroke="#10b981" strokeDasharray="3 3" strokeWidth="1" />
-                    <text x="310" y="100" fill="#10b981" fontSize="8" fontFamily="monospace">&lt; 200ms 離地</text>
-                  </g>
-                )}
-              </svg>
+            <div className="h-3 rounded-full bg-slate-100 dark:bg-slate-800" aria-hidden="true">
+              <div className="h-3 rounded-full bg-amber-500 motion-safe:transition-all" style={{ width: `${stepLength / 1.2}%` }} />
             </div>
           </div>
 
           <ul className="space-y-1.5 text-xs text-slate-700 dark:text-slate-300">
-            {RUNNING_INFOGRAPHICS[0].core_takeaways_zh.map((item, i) => (
+            {(isChinese ? RUNNING_INFOGRAPHICS[0].core_takeaways_zh : RUNNING_INFOGRAPHICS[0].core_takeaways_en).map((item, i) => (
               <li key={i} className="flex items-start gap-1.5">
                 <CheckCircle2 className="w-3.5 h-3.5 text-amber-500 shrink-0 mt-0.5" />
                 <span>{item}</span>
@@ -264,7 +207,7 @@ export const RunningInfographics: React.FC = () => {
           </div>
 
           <ul className="space-y-1.5 text-xs text-slate-700 dark:text-slate-300">
-            {RUNNING_INFOGRAPHICS[1].core_takeaways_zh.map((item, i) => (
+            {(isChinese ? RUNNING_INFOGRAPHICS[1].core_takeaways_zh : RUNNING_INFOGRAPHICS[1].core_takeaways_en).map((item, i) => (
               <li key={i} className="flex items-start gap-1.5">
                 <CheckCircle2 className="w-3.5 h-3.5 text-nature-sky-500 shrink-0 mt-0.5" />
                 <span>{item}</span>
@@ -296,6 +239,8 @@ export const RunningInfographics: React.FC = () => {
             {sscPhases.map((phase, idx) => (
               <button
                 key={idx}
+                type="button"
+                aria-pressed={sscPhase === idx}
                 onClick={() => setSscPhase(idx)}
                 className={`py-1.5 rounded-lg transition-all text-center ${
                   sscPhase === idx
@@ -303,25 +248,14 @@ export const RunningInfographics: React.FC = () => {
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
-                階段 {idx + 1}
+                {isChinese ? phase.titleZh : phase.titleEn}
               </button>
             ))}
           </div>
 
-          {/* Phase Card */}
-          <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 space-y-1">
-            <div className="flex justify-between items-center">
-              <span className="font-bold text-emerald-800 dark:text-emerald-300 text-xs">
-                {sscPhases[sscPhase].titleZh}
-              </span>
-              <span className="text-[0.75rem] font-mono bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 px-2 py-0.5 rounded font-bold">
-                {sscPhases[sscPhase].energyZh}
-              </span>
-            </div>
-            <p className="text-xs text-slate-700 dark:text-slate-300">
-              {sscPhases[sscPhase].descZh}
-            </p>
-          </div>
+          <p aria-live="polite" className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3 text-sm text-slate-700 dark:text-slate-300">
+            {isChinese ? sscPhases[sscPhase].descZh : sscPhases[sscPhase].descEn}
+          </p>
 
           {/* SVG Biomechanical Model */}
           <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800">
@@ -334,39 +268,39 @@ export const RunningInfographics: React.FC = () => {
                 {/* Step 1: Touchdown */}
                 <g opacity={sscPhase === 0 ? 1 : 0.45}>
                   <rect x="40" y="30" width="80" height="35" rx="6" fill="#047857" />
-                  <text x="80" y="52" fill="#fff" fontSize="8" fontWeight="bold" textAnchor="middle">小腿肌腹</text>
+                  <text x="80" y="52" fill="#fff" fontSize="8" fontWeight="bold" textAnchor="middle">{isChinese ? '小腿肌' : 'Calf muscle'}</text>
                   {/* Stretched Spring */}
                   <path d="M 80 65 L 75 75 L 85 85 L 75 95 L 85 105 L 80 115" fill="none" stroke="#10b981" strokeWidth="3" />
                   <circle cx="80" cy="135" r="10" fill="#334155" />
-                  <text x="80" y="160" fill="#94a3b8" fontSize="8" textAnchor="middle">1. 離心拉伸儲能</text>
+                  <text x="80" y="160" fill="#94a3b8" fontSize="8" textAnchor="middle">{isChinese ? '1. 著地' : '1. Landing'}</text>
                 </g>
 
                 {/* Step 2: Amortization */}
                 <g opacity={sscPhase === 1 ? 1 : 0.45}>
                   <rect x="150" y="35" width="80" height="35" rx="6" fill="#059669" />
-                  <text x="190" y="57" fill="#fff" fontSize="8" fontWeight="bold" textAnchor="middle">等長肌腹鎖定</text>
+                  <text x="190" y="57" fill="#fff" fontSize="8" fontWeight="bold" textAnchor="middle">{isChinese ? '跟腱拉長' : 'Tendon stretch'}</text>
                   {/* Compressed Coil */}
                   <path d="M 190 70 L 180 77 L 200 84 L 180 91 L 200 98 L 190 105" fill="none" stroke="#34d399" strokeWidth="4" />
                   <circle cx="190" cy="130" r="12" fill="#38bdf8" />
-                  <text x="190" y="160" fill="#34d399" fontSize="8" fontWeight="bold" textAnchor="middle">2. 形變極限鎖死</text>
+                  <text x="190" y="160" fill="#34d399" fontSize="8" fontWeight="bold" textAnchor="middle">{isChinese ? '2. 支撐' : '2. Stance'}</text>
                 </g>
 
                 {/* Step 3: Recoil Propulsion */}
                 <g opacity={sscPhase === 2 ? 1 : 0.45}>
                   <rect x="260" y="15" width="80" height="35" rx="6" fill="#10b981" />
-                  <text x="300" y="37" fill="#fff" fontSize="8" fontWeight="bold" textAnchor="middle">50% 能量回彈</text>
+                  <text x="300" y="37" fill="#fff" fontSize="8" fontWeight="bold" textAnchor="middle">{isChinese ? '跟腱回彈' : 'Tendon recoil'}</text>
                   {/* Extended Spring pushing off */}
                   <path d="M 300 50 L 295 65 L 305 80 L 295 95 L 305 110 L 300 125" fill="none" stroke="#6ee7b7" strokeWidth="3" />
-                  <line x1="300" y1="125" x2="330" y2="90" stroke="#f59e0b" strokeWidth="3" markerEnd="url(#arrow)" />
+                  <line x1="300" y1="125" x2="330" y2="90" stroke="#f59e0b" strokeWidth="3" />
                   <circle cx="300" cy="135" r="8" fill="#f59e0b" />
-                  <text x="300" y="160" fill="#10b981" fontSize="8" fontWeight="bold" textAnchor="middle">3. 爆發推進離地</text>
+                  <text x="300" y="160" fill="#10b981" fontSize="8" fontWeight="bold" textAnchor="middle">{isChinese ? '3. 蹬地' : '3. Push-off'}</text>
                 </g>
               </svg>
             </div>
           </div>
 
           <ul className="space-y-1.5 text-xs text-slate-700 dark:text-slate-300">
-            {RUNNING_INFOGRAPHICS[2].core_takeaways_zh.map((item, i) => (
+            {(isChinese ? RUNNING_INFOGRAPHICS[2].core_takeaways_zh : RUNNING_INFOGRAPHICS[2].core_takeaways_en).map((item, i) => (
               <li key={i} className="flex items-start gap-1.5">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0 mt-0.5" />
                 <span>{item}</span>
@@ -481,7 +415,7 @@ export const RunningInfographics: React.FC = () => {
           </div>
 
           <ul className="space-y-1.5 text-xs text-slate-700 dark:text-slate-300">
-            {RUNNING_INFOGRAPHICS[3].core_takeaways_zh.map((item, i) => (
+            {(isChinese ? RUNNING_INFOGRAPHICS[3].core_takeaways_zh : RUNNING_INFOGRAPHICS[3].core_takeaways_en).map((item, i) => (
               <li key={i} className="flex items-start gap-1.5">
                 <CheckCircle2 className="w-3.5 h-3.5 text-nature-green-500 shrink-0 mt-0.5" />
                 <span>{item}</span>

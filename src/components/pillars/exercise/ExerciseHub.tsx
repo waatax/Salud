@@ -182,7 +182,7 @@ export const ExerciseHub: React.FC<Props> = ({ initialSubTab = 'PHYSIOLOGY' }) =
       <DisciplineTabBar activeTab={activeTab} onSelectTab={handleSelectTab} />
 
       {/* Plain-Language Sport Primer Card for the Active Discipline */}
-      <section
+      {activeTab !== 'RUNNING' && <section
         aria-label={`${activePrimer.title_zh}白話導讀`}
         className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-salud-dark-card sm:p-7 space-y-5"
       >
@@ -253,7 +253,7 @@ export const ExerciseHub: React.FC<Props> = ({ initialSubTab = 'PHYSIOLOGY' }) =
             </p>
           </div>
         </div>
-      </section>
+      </section>}
 
       {/* Active Discipline Panel with Lazy Suspense */}
       <Suspense fallback={<PanelLoadingFallback />}>

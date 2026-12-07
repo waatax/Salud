@@ -3,6 +3,8 @@ import { RUNNING_TOPICS } from '../../../../data/sportsScienceData';
 import { SimRunningCalculator } from '../../../simulators/SimRunningCalculator';
 import { TopicAccordion, DetailSection } from '../shared/TopicAccordion';
 import { RunningInfographics } from '../../../sports/RunningInfographics';
+import { RunningFieldGuide } from './RunningFieldGuide';
+import { useLanguage } from '../../../../i18n';
 import { Zap } from 'lucide-react';
 
 /**
@@ -12,6 +14,8 @@ import { Zap } from 'lucide-react';
  * Covers Cadence Biomechanics, Lactate Pacing, Running Economy, Carbohydrate Periodization, and Injury Prevention.
  */
 export const RunningPanel: React.FC = () => {
+  const { language } = useLanguage();
+  const isChinese = language === 'zh-TW';
   const getDetailSections = (topic: typeof RUNNING_TOPICS[number]): DetailSection[] => [
     {
       items_zh: topic.key_principles_zh,
@@ -48,7 +52,11 @@ export const RunningPanel: React.FC = () => {
 
   return (
     <div className="space-y-8 animate-fade-in">
-      <section className="space-y-3">
+      <RunningFieldGuide />
+      <section aria-labelledby="run-science-tools" className="space-y-3">
+        <h3 id="run-science-tools" tabIndex={-1} className="scroll-mt-28 font-display text-xl font-extrabold text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-600 dark:text-white sm:text-2xl">
+          {isChinese ? '配速工具與跑步科學' : 'Pace calculator and running science'}
+        </h3>
         <SimRunningCalculator />
       </section>
 
@@ -56,10 +64,10 @@ export const RunningPanel: React.FC = () => {
         <div className="border-b border-salud-light-border/60 dark:border-salud-dark-border/60 pb-2">
           <h3 className="text-base font-display font-bold text-salud-light-text dark:text-salud-dark-text flex items-center gap-2">
             <Zap className="w-4 h-4 text-salud-amber" />
-            跑步運動科學五大關鍵維度 (Running Science Pillars)
+            {isChinese ? '跑步科學進階閱讀' : 'Explore running science'}
           </h3>
           <p className="text-xs font-mono text-slate-500">
-            生物力學步頻減震、乳酸門檻配速、跑步經濟性、雙通道果膠補給與運動傷害防護
+            {isChinese ? '步頻、乳酸門檻、跑步經濟性、長跑補給與常見傷害' : 'Cadence, lactate threshold, running economy, fueling and common injuries'}
           </p>
         </div>
 
