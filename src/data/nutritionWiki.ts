@@ -1,6 +1,7 @@
 import { DEEP_SUPPLEMENTS } from './supplementsDeepData';
 import { WL_HEALTH_TOPICS } from './wlHealthTopics';
 import { HEALTH_CLAIM_CHECKS } from './healthClaimChecks';
+import { HEALTH_TAKEAWAYS } from './healthTakeaways';
 import { NUTRITION_WIKI_CATEGORIES, wikiEntryLink, type NutritionWikiCategory, type NutritionWikiEntry } from './nutritionWikiTypes';
 import type { SupplementCategory } from '../types';
 
@@ -166,11 +167,11 @@ const supplementEntries: NutritionWikiEntry[] = DEEP_SUPPLEMENTS.map((item) => {
   };
 });
 
-export const NUTRITION_WIKI_ENTRIES: NutritionWikiEntry[] = [...guides, ...WL_HEALTH_TOPICS, ...supplementEntries, ...HEALTH_CLAIM_CHECKS];
+export const NUTRITION_WIKI_ENTRIES: NutritionWikiEntry[] = [...guides, ...WL_HEALTH_TOPICS, ...supplementEntries, ...HEALTH_TAKEAWAYS, ...HEALTH_CLAIM_CHECKS];
 
 export const NUTRITION_WIKI_FEATURED = [
   'health-food-label', 'supplement-safety', 'protein-foods', 'creatine', 'b-vitamins', 'psyllium',
-  'coffee', 'phytate', 'glutamine', 'kudzu', 'milk-thistle', 'kombucha', 'claim-check-guide',
+  'coffee', 'phytate', 'glutamine', 'kudzu', 'milk-thistle', 'kombucha', 'claim-check-guide', 'sarcopenia-screen',
 ];
 
 const normalize = (value: string) => value.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');

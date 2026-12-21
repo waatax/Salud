@@ -13,6 +13,8 @@ import { SUPPLEMENT_COUNT } from '../../config/version';
 import { filterNutritionWiki, NUTRITION_WIKI_ENTRIES, NUTRITION_WIKI_FEATURED } from '../../data/nutritionWiki';
 import { nutritionWikiHash } from '../../data/nutritionWikiTypes';
 import { WL_HEALTH_SLIDE_INDEX } from '../../data/wlHealthTopics';
+import { CLAIM_SECTIONS } from '../../data/healthClaimChecks';
+import { HEALTH_TAKEAWAYS } from '../../data/healthTakeaways';
 
 test('supplements (v7.1): database covers all 4 flagship pillars with unique IDs and rigorous citations', () => {
   assert.equal(DEEP_SUPPLEMENTS.length, SUPPLEMENT_COUNT, 'SUPPLEMENT_COUNT in version.ts must equal DEEP_SUPPLEMENTS.length');
@@ -150,17 +152,32 @@ test('nutrition wiki: ingredient aliases resolve locally and in site search', ()
   assert.deepEqual(filterNutritionWiki('水飛薊', 'performance'), []);
 });
 
-test('nutrition wiki: health claim checks carry verifiable sources and are searchable', () => {
+test('nutrition wiki: health claim checks share one layout, cite sources and are searchable', () => {
   const claims = NUTRITION_WIKI_ENTRIES.filter((entry) => entry.category === 'claims');
-  assert.ok(claims.length >= 12, `expected >=12 claim checks, got ${claims.length}`);
+  assert.equal(claims.length, 13);
+  const allowed = new Set<string>(CLAIM_SECTIONS);
   for (const entry of claims) {
     assert.match(entry.status, /^查核/, entry.id + ' status names the verdict');
     assert.ok(entry.sources.length >= 2, entry.id + ' needs >=2 sources');
-    for (const source of entry.sources) assert.match(source.href, /^https:\/\//, entry.id + ' ' + source.href);
-    assert.ok(entry.related?.some((link) => link.href === '#' + nutritionWikiHash('claim-check-guide')) || entry.id === 'claim-check-guide', entry.id);
+    for (const source of entry.sources) {
+      assert.match(source.href, /^https:\/\//, entry.id + ' ' + source.href);
+      assert.doesNotMatch(source.href, /[?&]term=/, entry.id + ' cites a search page instead of a source');
+    }
+    if (entry.id === 'claim-check-guide') continue;
+    const headings = entry.sections.map((section) => section.heading);
+    assert.equal(headings[0], '轉傳說法', entry.id);
+    assert.equal(headings[1], '證據怎麼說', entry.id);
+    assert.ok(headings.every((heading) => allowed.has(heading)), entry.id + ' ' + headings.join('/'));
+    assert.ok(entry.related?.some((link) => link.href === '#' + nutritionWikiHash('claim-check-guide')), entry.id);
   }
   const guide = claims.find((entry) => entry.id === 'claim-check-guide');
+  assert.equal(guide?.table?.rows.length, 20);
   assert.ok(guide?.table?.rows.every((row) => row.length === guide.table?.columns.length));
+  for (const takeaway of HEALTH_TAKEAWAYS) {
+    assert.notEqual(takeaway.category, 'claims');
+    assert.ok(takeaway.sources.length >= 2, takeaway.id);
+    assert.ok(guide?.related?.some((link) => link.href === '#' + nutritionWikiHash(takeaway.id)), takeaway.id);
+  }
 
   const docs = buildSearchIndex();
   for (const [query, id] of [
@@ -168,9 +185,11 @@ test('nutrition wiki: health claim checks carry verifiable sources and are searc
     ['年年春', 'glyphosate'],
     ['巴拉刈', 'diquat'],
     ['紅棕櫚油', 'cooking-oils'],
-    ['肌少症', 'collagen-sarcopenia'],
+    ['小腿圍', 'sarcopenia-screen'],
+    ['塑膠微粒', 'microplastics'],
+    ['過度醫療', 'ask-your-doctor'],
   ]) {
-    assert.ok(filterNutritionWiki(query, 'claims').some((entry) => entry.id === id), query);
+    assert.ok(filterNutritionWiki(query, 'all').some((entry) => entry.id === id), query);
     assert.ok(searchDocs(docs, query, 8).some((doc) => doc.target === nutritionWikiHash(id)), query);
   }
 });
