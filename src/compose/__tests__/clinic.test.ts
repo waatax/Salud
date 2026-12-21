@@ -20,7 +20,7 @@ import type { HealthPillar } from '../../types';
 test('clinic routes parse, including overview views', () => {
   assert.deepEqual(parseHash('clinic'), { kind: 'pillar', pillar: 'clinic', sub: undefined });
   assert.deepEqual(parseHash('clinic/cardiology/x'), { kind: 'pillar', pillar: 'clinic', sub: ['cardiology', 'x'] });
-  assert.ok(PILLAR_NAV.some((p) => p.id === 'clinic' && p.group === 'clinic'));
+  assert.ok(PILLAR_NAV.some((p) => p.id === 'clinic' && p.group === 'care'));
   assert.deepEqual(parseClinicPath('#clinic/by/symptom/chest_pain'), { view: 'symptom', viewId: 'chest_pain' });
   assert.deepEqual(parseClinicPath('#clinic/gastro/gerd'), { deptId: 'gastro', condId: 'gerd' });
   assert.deepEqual(parseClinicPath('#clinic/by/nonsense'), { view: 'dept', viewId: undefined });

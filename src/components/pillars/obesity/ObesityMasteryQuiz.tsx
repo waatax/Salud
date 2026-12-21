@@ -79,7 +79,7 @@ export const ObesityMasteryQuiz: React.FC<Props> = ({ onNavigateToTab }) => {
             增肌減脂與體組成精熟情境評量 (Mastery Quiz)
           </h3>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-            由 EC-19 學習體驗架構師與專科醫師設計，以實戰臨床情境測驗檢視你的知識抗體，答對釋放多巴胺煙火！
+            透過臨床與生活實戰情境題檢視觀念掌握度，找出最容易踩坑的減脂與增肌迷思。
           </p>
         </div>
 

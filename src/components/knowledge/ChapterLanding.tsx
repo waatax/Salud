@@ -232,8 +232,8 @@ export const ChapterLanding: React.FC<Props> = ({
             </div>
           ) : (
             <div className="pt-3 flex flex-wrap items-center gap-3">
-              <span className="px-3.5 py-2 rounded-xl bg-nature-amber-100 dark:bg-nature-amber-950/60 text-nature-amber-800 dark:text-nature-amber-300 border border-nature-amber-200 dark:border-nature-amber-800/60 font-mono text-xs font-bold">
-                ⏳ 課綱審定完成 · 原子化 KP 排版中
+              <span className="px-3.5 py-2 rounded-xl bg-nature-amber-100 dark:bg-nature-amber-950/60 text-nature-amber-800 dark:text-nature-amber-300 border border-nature-amber-200 dark:border-nature-amber-800/60 text-xs font-semibold">
+                章節綱要已規劃 · 專章內容整理中
               </span>
             </div>
           )}
@@ -268,18 +268,17 @@ export const ChapterLanding: React.FC<Props> = ({
               <BookOpen className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
               <span>Chapter {chapter.id} 醫學標準課綱藍圖</span>
             </h3>
-            <span className="text-xs font-mono text-emerald-600 dark:text-emerald-400 font-bold">實證審定完成</span>
+            <span className="text-xs text-emerald-700 dark:text-emerald-400 font-semibold">專章規劃完成</span>
           </div>
 
-          <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed font-sans">
-            本專章隸屬 Salud 醫學標準課綱，全章規劃包含 <strong>{chapter.page_count} 篇知識頁</strong>、<strong>{chapter.kp_count} 個原子化生化知識點</strong> 與 <strong>{chapter.figure_count} 張臨床實證圖解</strong>，遵循 Oxford CEBM Level 1a 實證醫學等級建構。
+          <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed font-sans">
+            本專章規劃包含 <strong>{chapter.page_count} 篇知識頁</strong>、<strong>{chapter.kp_count} 個核心知識點</strong> 與 <strong>{chapter.figure_count} 張機轉圖解</strong>，彙整同儕審查文獻與國際臨床指引編撰。
           </p>
 
           <div className="p-3.5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/60 dark:border-emerald-900/40 flex items-center gap-3">
-            <span className="text-xl">🧬</span>
-            <div className="text-xs space-y-0.5">
-              <strong className="text-emerald-900 dark:text-emerald-200 block font-bold">原子化生化知識點排版中</strong>
-              <span className="text-slate-600 dark:text-slate-400">課綱體系架構與安全閘已完成驗證，知識頁內容將陸續上架發布。</span>
+            <div className="text-sm space-y-0.5">
+              <strong className="text-emerald-900 dark:text-emerald-200 block font-bold">內容整理與校對中</strong>
+              <span className="text-slate-600 dark:text-slate-400">專章架構與安全邊界已完成規劃，各知識頁將陸續上架發布。</span>
             </div>
           </div>
         </section>

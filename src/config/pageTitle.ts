@@ -16,7 +16,7 @@ const SUFFIX = '｜Salud 健康學習';
 const META_TITLES: Record<string, string> = {
   about: '關於 Salud 與實證原則',
   evidence: '實證來源與分級',
-  explore: '知識點資料庫',
+  explore: '實證知識點索引',
 };
 
 export interface PageTitleInput {

@@ -17,15 +17,11 @@ export interface NavigationContextProps {
   setViewMode: (mode: 'landing' | 'page') => void;
   activePageId: string;
   setActivePageId: (id: string) => void;
-  isCouncilEvidenceView: boolean;
-  setIsCouncilEvidenceView: (isCouncil: boolean) => void;
   isSynergyView: boolean;
   setIsSynergyView: (isSynergy: boolean) => void;
-  /** Secondary, non-health pages (project governance & evidence method). Null = a health pillar is showing. */
+  /** Secondary reference pages (about, evidence library, knowledge index). Null = a health pillar is showing. */
   metaView: MetaView;
   setMetaView: (view: MetaView) => void;
-  selectedCouncilExpertId: string;
-  setSelectedCouncilExpertId: (id: string) => void;
   exerciseSubTab: SportsDiscipline;
   setExerciseSubTab: (tab: SportsDiscipline) => void;
   isMobileSidebarOpen: boolean;
@@ -37,7 +33,6 @@ export interface NavigationContextProps {
   selectPillar: (pillar: HealthPillar) => void;
   selectChapter: (chapterId: string) => void;
   selectPage: (pageId: string) => void;
-  openCouncilEvidence: (expertId?: string) => void;
   openSynergy: () => void;
   openMeta: (view: Exclude<MetaView, null>) => void;
   backToPatterns: () => void;
@@ -67,10 +62,8 @@ export const NavigationProvider: React.FC<{ children: ReactNode }> = ({ children
   const [currentChapterId, setCurrentChapterId] = useState<string>('W');
   const [viewMode, setViewMode] = useState<'landing' | 'page'>('landing');
   const [activePageId, setActivePageId] = useState<string>('PAGE-W-01');
-  const [isCouncilEvidenceView, setIsCouncilEvidenceView] = useState<boolean>(false);
   const [isSynergyView, setIsSynergyView] = useState<boolean>(false);
   const [metaView, setMetaView] = useState<MetaView>(null);
-  const [selectedCouncilExpertId, setSelectedCouncilExpertId] = useState<string>('EC-03');
   const [exerciseSubTab, setExerciseSubTab] = useState<SportsDiscipline>('PHYSIOLOGY');
   const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState<boolean>(false);
   const [learnTrackId, setLearnTrackId] = useState<string | undefined>();
@@ -100,18 +93,13 @@ export const NavigationProvider: React.FC<{ children: ReactNode }> = ({ children
     if (route.kind === 'meta') {
       setMetaView(route.view);
       setIsSynergyView(false);
-      setIsCouncilEvidenceView(false);
       return;
     }
 
     setMetaView(null);
     setIsSynergyView(route.kind === 'synergy');
-    setIsCouncilEvidenceView(route.kind === 'council');
 
     switch (route.kind) {
-      case 'council':
-        if (route.expertId) setSelectedCouncilExpertId(route.expertId);
-        return;
       case 'synergy':
         return;
       case 'learn':
@@ -160,10 +148,6 @@ export const NavigationProvider: React.FC<{ children: ReactNode }> = ({ children
     }
   };
 
-  const openCouncilEvidence = () => {
-    go('evidence');
-  };
-
   const openMeta = (view: Exclude<MetaView, null>) => go(view);
 
   const openSynergy = () => go('synergy');
@@ -195,7 +179,7 @@ export const NavigationProvider: React.FC<{ children: ReactNode }> = ({ children
   };
 
   const highlightedPillar: HealthPillar | null =
-    metaView || isSynergyView || isCouncilEvidenceView ? null : activePillar;
+    metaView || isSynergyView ? null : activePillar;
 
   const currentChapter = CHAPTER_CATALOG.find((c) => c.id === currentChapterId) || CHAPTER_CATALOG[0];
   const loadedChapterPages = getLoadedChapterPages(currentChapterId);
@@ -213,14 +197,10 @@ export const NavigationProvider: React.FC<{ children: ReactNode }> = ({ children
     setViewMode,
     activePageId,
     setActivePageId,
-    isCouncilEvidenceView,
-    setIsCouncilEvidenceView,
     isSynergyView,
     setIsSynergyView,
     metaView,
     setMetaView,
-    selectedCouncilExpertId,
-    setSelectedCouncilExpertId,
     exerciseSubTab,
     setExerciseSubTab,
     isMobileSidebarOpen,
@@ -231,7 +211,6 @@ export const NavigationProvider: React.FC<{ children: ReactNode }> = ({ children
     selectPillar,
     selectChapter,
     selectPage,
-    openCouncilEvidence,
     openSynergy,
     openMeta,
     backToPatterns,

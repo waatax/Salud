@@ -286,7 +286,7 @@ const WorkedExamplesSection: React.FC = () => {
     <section aria-labelledby="worked-examples-heading" className="space-y-6">
       <div>
         <h2 id="worked-examples-heading" className="text-xl font-bold text-slate-900 dark:text-white">
-          看範例學拆解：把專家腦中的判斷步驟攤開來看
+          看範例學拆解：把臨床判斷的思考步驟攤開來看
         </h2>
         <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
           研究顯示，新手先看「完整拆解範例」再自己練習，比直接盲目摸索更快建立正確心智模型，也更不會被專有名詞淹沒。

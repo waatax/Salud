@@ -39,7 +39,7 @@ export const DrugInteractionMatrix: React.FC = () => {
             抗肥胖處方試驗全景檢索與用藥防火牆
           </h3>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-            由 EC-28 肥胖專科醫師與 EC-01 醫療總監核准，收錄 STEP 1-8、SURMOUNT、SELECT 等指標 RCT 數據及藥物交互禁忌。
+            整理 STEP 1-8、SURMOUNT、SELECT 等指標隨機對照試驗數據，以及常用處方藥交互作用與禁忌提醒。
           </p>
         </div>
 

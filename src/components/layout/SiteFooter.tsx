@@ -31,8 +31,9 @@ const groups = [
     links: [
       ['#about', '內容與實證原則', 'Editorial principles'],
       ['#evidence', '實證來源庫', 'Evidence library'],
-      ['#updates', '實證摘要', 'Evidence updates'],
-      ['#synergy', '跨主題健康知識', 'Connections across topics'],
+      ['#explore', '實證知識點索引', 'Knowledge index'],
+      ['#updates', '最新實證摘要', 'Evidence updates'],
+      ['#synergy', '跨主題健康關聯', 'Connections across topics'],
     ],
   },
 ] as const;

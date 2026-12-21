@@ -19,11 +19,11 @@ export interface ThemeOption {
 }
 
 export const THEME_OPTIONS: ThemeOption[] = [
-  { id: 'light', label: '若葉綠', hint: '預設主題・和紙白底、抹茶綠，清新護眼', swatch: ['#F8F7F2', '#FFFFFE', '#46966E'], meta: '#F8F7F2' },
-  { id: 'dark', label: '暗色', hint: '夜間閱讀、減少眩光', swatch: ['#0A110E', '#15231C', '#34D399'], meta: '#090E0C' },
+  { id: 'light', label: '靜葉綠', hint: '預設主題・溫潤紙白配深翡翠綠，久讀護眼', swatch: ['#F7F6F1', '#FFFFFF', '#1F6B50'], meta: '#F7F6F1' },
+  { id: 'dark', label: '森夜暗色', hint: '深松墨底配柔霧薄荷，夜間低眩光', swatch: ['#0B120F', '#16241D', '#4ADEA5'], meta: '#0B120F' },
   { id: 'ocean', label: '藍青', hint: '冷靜專注的海洋色調', swatch: ['#EEF6F9', '#FFFFFF', '#0D7D99'], meta: '#e6f2f7' },
-  { id: 'earth', label: '棕色', hint: '溫暖紙本的大地色調', swatch: ['#F6F0E6', '#FFFDF9', '#8B552C'], meta: '#f3ebdf' },
-  { id: 'blossom', label: '粉色', hint: '柔和溫馨的櫻花色調', swatch: ['#FDF5F8', '#FFFFFF', '#C42F72'], meta: '#fbeef3' },
+  { id: 'earth', label: '大地棕', hint: '溫暖書頁感的檜木色調', swatch: ['#F6F0E6', '#FFFDF9', '#8B552C'], meta: '#f3ebdf' },
+  { id: 'blossom', label: '櫻花粉', hint: '柔和沉靜的櫻花色調', swatch: ['#FDF5F8', '#FFFFFF', '#C42F72'], meta: '#fbeef3' },
 ];
 
 const IDS = THEME_OPTIONS.map((t) => t.id) as string[];

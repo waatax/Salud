@@ -58,8 +58,8 @@ export const SbxALDH2: React.FC = () => {
             Biochemical Sandbox · Pharmacogenomics of rs671 & Acetaldehyde Exposure
           </p>
         </div>
-        <span className="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-cyan-950/60 border border-cyan-800 text-cyan-300">
-          EC-24 藥物基因體學專責
+        <span className="px-2.5 py-1 rounded-full text-xs font-medium bg-cyan-950/60 border border-cyan-800 text-cyan-300">
+          藥物基因體學互動沙盒
         </span>
       </div>
 

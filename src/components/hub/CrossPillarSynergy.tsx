@@ -398,48 +398,48 @@ export const CrossPillarSynergy: React.FC = () => {
     SYNERGY_GOALS.find((g) => g.id === selectedGoalId) || SYNERGY_GOALS[0];
 
   return (
-    <div className="space-y-6 font-sans text-xs">
+    <div className="max-w-5xl mx-auto space-y-6 font-sans text-sm pb-12">
       {/* ── Section Title & Philosophy ── */}
-      <div className="p-6 rounded-3xl border border-salud-cyan/40 bg-gradient-to-br from-salud-cyan/10 via-white to-nature-amber-50/40 dark:from-slate-900 dark:via-salud-dark-card dark:to-slate-950 space-y-3 shadow-sm">
+      <div className="p-6 sm:p-8 rounded-3xl border border-emerald-200/80 dark:border-emerald-900/60 bg-gradient-to-br from-emerald-50/75 via-white to-teal-50/40 dark:from-emerald-950/35 dark:via-[#111C17] dark:to-[#111C17] space-y-3.5 shadow-sm">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="px-2.5 py-1 rounded-full font-mono text-xs font-bold border border-salud-cyan bg-salud-cyan/20 text-salud-cyan-800 dark:text-salud-cyan-300">
-            Holistic Synergy · 全人多支柱跨領域臨床綜效
+          <span className="px-3 py-1 rounded-full text-xs font-semibold border border-emerald-200 dark:border-emerald-800 bg-emerald-100/80 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300">
+            跨主題整合視角 · 飲食 × 運動 × 睡眠 × 壓力
           </span>
-          <span className="text-[0.75rem] font-mono text-slate-500 dark:text-slate-400">
-            信達雅 · 整全資訊 · 深入淺出
+          <span className="text-xs text-slate-500 dark:text-slate-400">
+            5 大健康目標對照
           </span>
         </div>
 
-        <h2 className="text-xl sm:text-2xl font-display font-extrabold text-slate-900 dark:text-white tracking-tight">
-          全人多靶點健康處方協同引擎 (Holistic Lifestyle Medicine Engine)
+        <h2 className="text-2xl sm:text-3xl font-editorial font-bold text-slate-900 dark:text-white tracking-tight">
+          跨主題健康關聯與多面向實踐
         </h2>
 
-        <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-          健康不是單一面向的孤立操作。飲食決定了代謝基質與燃料結構，運動提供了誘導細胞重塑的機械與代謝張力，睡眠負責大腦排毒與神經內分泌修復，實證保健品構築精準防火牆，而實證呼吸法則是最迅速重啟自律神經與心率變異度（HRV）的生理槓桿。
-          選擇下方五大健康目標，檢視各支柱如何交織發揮加成效果：
+        <p className="text-sm sm:text-[15px] text-slate-600 dark:text-slate-300 leading-7 max-w-3xl">
+          健康很少靠單一習慣獨立決定。飲食提供代謝基質，運動帶來肌肉與心血管適應，睡眠負責神經與荷爾蒙修復，呼吸與壓力調節穩定自律神經。選擇下方健康目標，對照各面向如何協作：
         </p>
 
         {/* Goal Switcher Tabs */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2 pt-2">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 pt-2">
           {SYNERGY_GOALS.map((goal) => {
             const isSelected = goal.id === selectedGoalId;
             return (
               <button
                 key={goal.id}
+                type="button"
                 onClick={() => setSelectedGoalId(goal.id)}
-                className={`btn-tactile p-3 rounded-2xl border text-left transition-all flex flex-col gap-1.5 ${
+                className={`btn-tactile p-3.5 rounded-2xl border text-left transition-all flex flex-col gap-1.5 ${
                   isSelected
-                    ? 'border-salud-cyan bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-cyan-glow font-bold scale-102'
-                    : 'border-slate-200 dark:border-slate-800 bg-white/60 dark:bg-slate-950/40 text-slate-600 dark:text-slate-400 hover:border-slate-300 dark:hover:border-slate-700'
+                    ? 'border-emerald-500 bg-emerald-50/75 dark:bg-emerald-950/40 text-slate-900 dark:text-white shadow-sm font-semibold'
+                    : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 text-slate-600 dark:text-slate-400 hover:border-emerald-300 dark:hover:border-emerald-700'
                 }`}
               >
                 <div className="flex items-center justify-between">
                   <span className="text-lg">{goal.icon}</span>
-                  <span className="px-1.5 py-0.2 rounded font-mono text-[0.6875rem] font-bold border border-salud-cyan/40 text-salud-cyan">
-                    GRADE {goal.evidenceGrade}
+                  <span className="px-2 py-0.5 rounded-full font-mono text-[0.7rem] font-semibold bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300">
+                    實證 {goal.evidenceGrade}
                   </span>
                 </div>
-                <strong className="text-xs leading-tight line-clamp-2">
+                <strong className="text-xs sm:text-sm leading-snug line-clamp-2">
                   {language === 'zh-TW' ? goal.title_zh.split('協同處方')[0] : goal.title_en}
                 </strong>
               </button>
@@ -449,60 +449,60 @@ export const CrossPillarSynergy: React.FC = () => {
       </div>
 
       {/* ── Active Goal Deep-Dive Card ── */}
-      <div className="p-6 sm:p-7 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 shadow-sm space-y-6">
+      <div className="p-6 sm:p-8 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 shadow-sm space-y-6">
         {/* Header Badge & Title */}
-        <div className="space-y-2 border-b border-slate-100 dark:border-slate-800 pb-4">
+        <div className="space-y-2.5 border-b border-slate-200 dark:border-slate-800 pb-5">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-full font-mono text-[0.75rem] font-bold bg-salud-cyan/20 text-salud-cyan-800 dark:text-salud-cyan-300 border border-salud-cyan/40">
+            <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
               {activeGoal.badge}
             </span>
-            <span className="text-slate-400 font-mono text-xs">·</span>
-            <span className="text-xs font-mono text-slate-500 dark:text-slate-400">
-              適用族群：{language === 'zh-TW' ? activeGoal.targetPopulation_zh : activeGoal.targetPopulation_en}
+            <span className="text-slate-300 dark:text-slate-700">·</span>
+            <span className="text-xs text-slate-600 dark:text-slate-400">
+              適用對象：{language === 'zh-TW' ? activeGoal.targetPopulation_zh : activeGoal.targetPopulation_en}
             </span>
           </div>
 
-          <h3 className="text-lg sm:text-xl font-display font-bold text-slate-900 dark:text-white flex items-center gap-2">
+          <h3 className="text-xl sm:text-2xl font-editorial font-bold text-slate-900 dark:text-white flex items-center gap-2">
             <span>{activeGoal.icon}</span>
             <span>{language === 'zh-TW' ? activeGoal.title_zh : activeGoal.title_en}</span>
           </h3>
 
-          <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed font-sans pt-1">
-            <strong>核心生化與生理機制：</strong>
+          <p className="text-sm sm:text-[15px] text-slate-700 dark:text-slate-300 leading-7 pt-1">
+            <strong>核心生理機轉：</strong>
             {language === 'zh-TW' ? activeGoal.coreMechanism_zh : activeGoal.coreMechanism_en}
           </p>
         </div>
 
         {/* ── Multi-Pillars Action Matrix ── */}
-        <div className="space-y-3">
-          <h4 className="font-display font-bold text-sm text-slate-900 dark:text-white flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-salud-cyan" />
-            <span>全人支柱多靶點執行清單 (Multi-Pillar Action Prescriptions)</span>
+        <div className="space-y-3.5">
+          <h4 className="font-display font-bold text-base text-slate-900 dark:text-white flex items-center gap-2">
+            <Sparkles className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
+            <span>跨主題多面向實踐策略</span>
           </h4>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {/* 1. Diet Action */}
-            <div className="p-4 rounded-2xl border border-nature-amber-200/80 dark:border-nature-amber-800/40 bg-nature-amber-50/50 dark:bg-nature-amber-950/20 space-y-2">
-              <div className="flex items-center gap-2 text-nature-amber-900 dark:text-nature-amber-300 font-bold font-mono text-xs">
-                <span className="w-6 h-6 rounded-lg bg-nature-amber-100 dark:bg-nature-amber-900/60 flex items-center justify-center text-sm">
+            <div className="p-4 sm:p-5 rounded-2xl border border-amber-200/80 dark:border-amber-900/50 bg-amber-50/50 dark:bg-amber-950/20 space-y-2">
+              <div className="flex items-center gap-2 text-amber-900 dark:text-amber-300 font-semibold text-sm">
+                <span className="w-7 h-7 rounded-lg bg-amber-100 dark:bg-amber-900/60 flex items-center justify-center text-sm">
                   🥗
                 </span>
-                <span>Pillar 01 · 飲食模式與代謝基質</span>
+                <span>飲食模式與營養素</span>
               </div>
-              <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+              <p className="text-sm text-slate-700 dark:text-slate-300 leading-7">
                 {language === 'zh-TW' ? activeGoal.pillarActions.diet_zh : activeGoal.pillarActions.diet_en}
               </p>
             </div>
 
             {/* 2. Exercise Action */}
-            <div className="p-4 rounded-2xl border border-nature-sky-200/80 dark:border-nature-sky-800/40 bg-nature-sky-50/50 dark:bg-nature-sky-950/20 space-y-2">
-              <div className="flex items-center gap-2 text-nature-sky-900 dark:text-nature-sky-300 font-bold font-mono text-xs">
-                <span className="w-6 h-6 rounded-lg bg-nature-sky-100 dark:bg-nature-sky-900/60 flex items-center justify-center text-sm">
+            <div className="p-4 sm:p-5 rounded-2xl border border-sky-200/80 dark:border-sky-900/50 bg-sky-50/50 dark:bg-sky-950/20 space-y-2">
+              <div className="flex items-center gap-2 text-sky-900 dark:text-sky-300 font-semibold text-sm">
+                <span className="w-7 h-7 rounded-lg bg-sky-100 dark:bg-sky-900/60 flex items-center justify-center text-sm">
                   🏃
                 </span>
-                <span>Pillar 02 · 運動生理與代謝張力</span>
+                <span>運動與肌力處方</span>
               </div>
-              <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+              <p className="text-sm text-slate-700 dark:text-slate-300 leading-7">
                 {language === 'zh-TW'
                   ? activeGoal.pillarActions.exercise_zh
                   : activeGoal.pillarActions.exercise_en}
@@ -510,14 +510,14 @@ export const CrossPillarSynergy: React.FC = () => {
             </div>
 
             {/* 3. Sleep Action */}
-            <div className="p-4 rounded-2xl border border-purple-200/80 dark:border-purple-800/40 bg-purple-50/50 dark:bg-purple-950/20 space-y-2">
-              <div className="flex items-center gap-2 text-purple-900 dark:text-purple-300 font-bold font-mono text-xs">
-                <span className="w-6 h-6 rounded-lg bg-purple-100 dark:bg-purple-900/60 flex items-center justify-center text-sm">
+            <div className="p-4 sm:p-5 rounded-2xl border border-indigo-200/80 dark:border-indigo-900/50 bg-indigo-50/50 dark:bg-indigo-950/20 space-y-2">
+              <div className="flex items-center gap-2 text-indigo-900 dark:text-indigo-300 font-semibold text-sm">
+                <span className="w-7 h-7 rounded-lg bg-indigo-100 dark:bg-indigo-900/60 flex items-center justify-center text-sm">
                   🌙
                 </span>
-                <span>Pillar 03 · 睡眠神經修復與大腦排毒</span>
+                <span>睡眠與夜間修復</span>
               </div>
-              <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+              <p className="text-sm text-slate-700 dark:text-slate-300 leading-7">
                 {language === 'zh-TW'
                   ? activeGoal.pillarActions.sleep_zh
                   : activeGoal.pillarActions.sleep_en}
@@ -525,14 +525,14 @@ export const CrossPillarSynergy: React.FC = () => {
             </div>
 
             {/* 4. Supplements Action */}
-            <div className="p-4 rounded-2xl border border-nature-green-200/80 dark:border-nature-green-800/40 bg-nature-green-50/50 dark:bg-nature-green-950/20 space-y-2">
-              <div className="flex items-center gap-2 text-nature-green-900 dark:text-nature-green-300 font-bold font-mono text-xs">
-                <span className="w-6 h-6 rounded-lg bg-nature-green-100 dark:bg-nature-green-900/60 flex items-center justify-center text-sm">
+            <div className="p-4 sm:p-5 rounded-2xl border border-emerald-200/80 dark:border-emerald-900/50 bg-emerald-50/50 dark:bg-emerald-950/20 space-y-2">
+              <div className="flex items-center gap-2 text-emerald-900 dark:text-emerald-300 font-semibold text-sm">
+                <span className="w-7 h-7 rounded-lg bg-emerald-100 dark:bg-emerald-900/60 flex items-center justify-center text-sm">
                   💊
                 </span>
-                <span>Pillar 04 · 實證保健品精準防護</span>
+                <span>實證營養補給參考</span>
               </div>
-              <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+              <p className="text-sm text-slate-700 dark:text-slate-300 leading-7">
                 {language === 'zh-TW'
                   ? activeGoal.pillarActions.supplements_zh
                   : activeGoal.pillarActions.supplements_en}
@@ -541,14 +541,14 @@ export const CrossPillarSynergy: React.FC = () => {
 
             {/* 5. Breathwork Action */}
             {activeGoal.pillarActions.breathwork_zh && (
-              <div className="p-4 rounded-2xl border border-teal-200/80 dark:border-teal-800/40 bg-teal-50/50 dark:bg-teal-950/20 space-y-2 md:col-span-2">
-                <div className="flex items-center gap-2 text-teal-900 dark:text-teal-300 font-bold font-mono text-xs">
-                  <span className="w-6 h-6 rounded-lg bg-teal-100 dark:bg-teal-900/60 flex items-center justify-center text-sm">
-                    <Wind className="w-3.5 h-3.5 text-teal-600 dark:text-teal-300" />
+              <div className="p-4 sm:p-5 rounded-2xl border border-teal-200/80 dark:border-teal-900/50 bg-teal-50/50 dark:bg-teal-950/20 space-y-2 md:col-span-2">
+                <div className="flex items-center gap-2 text-teal-900 dark:text-teal-300 font-semibold text-sm">
+                  <span className="w-7 h-7 rounded-lg bg-teal-100 dark:bg-teal-900/60 flex items-center justify-center">
+                    <Wind className="w-4 h-4 text-teal-700 dark:text-teal-300" />
                   </span>
-                  <span>Pillar 05 · 心理健康與自主神經呼吸調節</span>
+                  <span>壓力調適與自主神經呼吸</span>
                 </div>
-                <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+                <p className="text-sm text-slate-700 dark:text-slate-300 leading-7">
                   {language === 'zh-TW'
                     ? activeGoal.pillarActions.breathwork_zh
                     : activeGoal.pillarActions.breathwork_en}
@@ -559,38 +559,38 @@ export const CrossPillarSynergy: React.FC = () => {
         </div>
 
         {/* ── Expected Clinical Endpoints & Biomarkers ── */}
-        <div className="pt-4 border-t border-slate-100 dark:border-slate-800 grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs font-mono">
-          <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 space-y-2">
-            <strong className="text-slate-900 dark:text-white flex items-center gap-2 font-bold font-display">
-              <ShieldCheck className="w-4 h-4 text-emerald-500" />
-              <span>實證臨床終點預期改善 (Expected Clinical Endpoints)</span>
+        <div className="pt-5 border-t border-slate-200 dark:border-slate-800 grid grid-cols-1 lg:grid-cols-2 gap-4 text-sm">
+          <div className="p-4 sm:p-5 rounded-2xl bg-slate-50/80 dark:bg-slate-950/50 border border-slate-200 dark:border-slate-800 space-y-2.5">
+            <strong className="text-slate-900 dark:text-white flex items-center gap-2 font-semibold">
+              <ShieldCheck className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
+              <span>研究文獻觀察之改善範圍</span>
             </strong>
-            <ul className="space-y-1.5 text-slate-700 dark:text-slate-300">
+            <ul className="space-y-2 text-slate-700 dark:text-slate-300 leading-6">
               {(language === 'zh-TW'
                 ? activeGoal.clinicalEndpoints_zh
                 : activeGoal.clinicalEndpoints_en
               ).map((endpoint, i) => (
                 <li key={i} className="flex items-start gap-2">
-                  <span className="text-emerald-500 font-bold">✓</span>
+                  <span className="text-emerald-700 dark:text-emerald-400 font-bold">✓</span>
                   <span>{endpoint}</span>
                 </li>
               ))}
             </ul>
           </div>
 
-          <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 space-y-2">
-            <strong className="text-slate-900 dark:text-white flex items-center gap-2 font-bold font-display">
-              <Activity className="w-4 h-4 text-salud-cyan" />
-              <span>核心追蹤生理標記 (Key Biological Markers)</span>
+          <div className="p-4 sm:p-5 rounded-2xl bg-slate-50/80 dark:bg-slate-950/50 border border-slate-200 dark:border-slate-800 space-y-2.5">
+            <strong className="text-slate-900 dark:text-white flex items-center gap-2 font-semibold">
+              <Activity className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
+              <span>建議於健檢追蹤之指標</span>
             </strong>
-            <p className="text-[0.75rem] text-slate-500 leading-relaxed font-sans">
-              定期於健檢中追蹤以下數值變化，驗證跨支柱干預的客觀生理反饋：
+            <p className="text-xs text-slate-600 dark:text-slate-400 leading-6">
+              透過定期健檢數值變化，與醫師一起客觀追蹤生活調整帶來的長期成效：
             </p>
             <div className="flex flex-wrap gap-2 pt-1">
               {activeGoal.keyBiomarkers.map((marker, i) => (
                 <span
                   key={i}
-                  className="px-2.5 py-1 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-salud-cyan font-bold text-xs shadow-sm"
+                  className="px-3 py-1 rounded-full bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-800/60 text-emerald-800 dark:text-emerald-300 font-semibold text-xs"
                 >
                   {marker}
                 </span>

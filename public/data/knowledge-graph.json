@@ -1,6 +1,6 @@
 {
   "version": "8.0.0",
-  "generated_at": "2026-12-21T00:21:09.373Z",
+  "generated_at": "2026-12-21T02:19:24.757Z",
   "nodes_count": 305,
   "edges_count": 253,
   "nodes": [
@@ -1566,7 +1566,7 @@
           "icd11_code": "5C54.1",
           "snomed_ct": "25380004"
         },
-        "misuse_guard": "這是跨量測方法的生理區間，非固定常數；既有文案之「不到10%」或「固定10-20%」為點值偏誤。（修 DEFECT-01）",
+        "misuse_guard": "這是跨量測方法的生理區間，非固定常數；單寫「不到 10%」或「固定 10–20%」皆屬點值簡化偏誤。",
         "status": "published",
         "last_reviewed": "2026-09-20",
         "clinical_mastery": {
@@ -1660,7 +1660,7 @@
           }
         ],
         "derived_certainty": "moderate",
-        "misuse_guard": "禁止任何未經驗證的酒精棉花自測與虛假機率宣稱（徹底移除 chapterA.ts:496 之酒精棉貼 15 分鐘 70% 機率，修 DEFECT-04）。",
+        "misuse_guard": "酒精棉貼皮膚自測缺乏臨床準確度驗證，不可用來取代正規基因檢測或作為安全飲酒依據。",
         "status": "published",
         "last_reviewed": "2026-09-20",
         "clinical_mastery": {
@@ -1722,7 +1722,7 @@
           }
         ],
         "derived_certainty": "moderate",
-        "misuse_guard": "「50倍」「數十倍」不可作為無基準之一般性描述；任何倍數必須帶 comparator 與暴露劑量。（修 DEFECT-06/07）",
+        "misuse_guard": "「50 倍」或「數十倍」不可作為無基準的一般性描述；引用風險倍數時必須同時標註對照組與暴露劑量。",
         "status": "published",
         "last_reviewed": "2026-09-20",
         "clinical_mastery": {
@@ -1766,7 +1766,7 @@
           }
         ],
         "derived_certainty": "high",
-        "misuse_guard": "正確建議為症狀導向：吞嚥困難、胸骨後疼痛或體重驟降應就醫；高風險族群是否進行內視鏡由專科臨床判定。（修 DEFECT-05）",
+        "misuse_guard": "正確建議為症狀導向：出現吞嚥困難、胸骨後疼痛或體重驟降應儘速就醫；高風險族群是否進行內視鏡由專科醫師評估。",
         "status": "published",
         "last_reviewed": "2026-09-20",
         "clinical_mastery": {
@@ -2667,7 +2667,7 @@
           }
         ],
         "derived_certainty": "high",
-        "misuse_guard": "LDCT 為高危險群的篩檢，不能取代戒菸；無家族史、未達吸菸門檻者自費 LDCT 前應與醫師討論偽陽性與輻射暴露。本條目原因年齡下限來源衝突被 VAL-016 攔阻，已於 2026-09-28 比對官方公告原文後解除。",
+        "misuse_guard": "LDCT 為高危險群的篩檢，不能取代戒菸；無家族史、未達吸菸門檻者自費 LDCT 前應與醫師討論偽陽性與輻射暴露。",
         "status": "published",
         "last_reviewed": "2026-09-28",
         "clinical_mastery": {

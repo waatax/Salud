@@ -35,7 +35,6 @@ export type ChapterId = 'W' | 'O' | 'A' | 'E' | 'P' | 'C' | 'S' | 'N' | 'M' | 'D
 export type Route =
   | { kind: 'meta'; view: MetaRoute }
   | { kind: 'synergy' }
-  | { kind: 'council'; expertId?: string }
   | { kind: 'pillar'; pillar: HealthPillar; sub?: string[] }
   | { kind: 'exercise'; discipline: SportsDiscipline }
   | { kind: 'chapter'; chapterId: ChapterId; pageId?: string }
@@ -177,9 +176,8 @@ export function parseHash(rawHash: string): Route | null {
 
   if (head === 'explore' || head === 'knowledge') return { kind: 'meta', view: 'explore' };
   if (head === 'about' || head === 'governance' || head === 'council') return { kind: 'meta', view: 'about' };
-  if (head === 'evidence' || head === 'sources') return { kind: 'meta', view: 'evidence' };
+  if (head === 'evidence' || head === 'sources' || head === 'council-evidence') return { kind: 'meta', view: 'evidence' };
   if (head === 'synergy') return { kind: 'synergy' };
-  if (head === 'council-evidence' || head === 'council') return { kind: 'meta', view: 'evidence' };
 
   if (head === 'learn') return { kind: 'learn', trackId: rest[0], lessonId: rest[1] };
 

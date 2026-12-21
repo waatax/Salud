@@ -32,19 +32,18 @@ export const DailyProtocolMatrix: React.FC = () => {
 
   return (
     <div className="space-y-8 animate-fade-in">
-      {/* Header Banner */}
-      <div className="rounded-3xl border border-cyan-500/30 bg-gradient-to-r from-cyan-500/10 via-salud-dark-surface to-blue-500/10 p-6 sm:p-8 backdrop-blur-md">
+      {/* Header Banner — crisp light & dark surface */}
+      <div className="rounded-3xl border border-emerald-200/80 dark:border-emerald-900/60 bg-gradient-to-br from-emerald-50/80 via-white to-teal-50/50 dark:from-emerald-950/40 dark:via-salud-dark-surface dark:to-teal-950/30 p-6 sm:p-8 shadow-sm">
         <div className="max-w-3xl">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-600 dark:text-cyan-400 border border-cyan-500/40 text-xs font-mono font-bold mb-2">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100/80 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60 text-xs font-semibold mb-2.5">
             <Clock className="w-3.5 h-3.5" />
-            <span>晝夜節律 × 臨床機轉 · 24H 動態全人作息守則</span>
+            <span>晝夜節律 × 生活實踐 · 24 小時作息參考</span>
           </div>
-          <h2 className="text-2xl sm:text-3xl font-display font-extrabold text-slate-900 dark:text-white tracking-tight">
-            健康生活 24 小時時序動態生活協議
+          <h2 className="text-2xl sm:text-3xl font-editorial font-bold text-slate-900 dark:text-white tracking-tight">
+            健康生活 24 小時時序作息協議
           </h2>
-          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
-            健康不是隨機的善意，而是精準對齊地球 24 小時自轉週期的生化交響樂。
-            由晝夜節律權威、腎臟專科、心臟科、新陳代謝科與體能教練聯合制定，助你掌控全天活力與深度修復。
+          <p className="text-sm text-slate-600 dark:text-slate-300 mt-2.5 leading-7">
+            把喝水、光照、飲食、起身活動、阻力訓練與夜間降溫對齊身體的晝夜節律，從醒來到入睡建立容易長期維持的日常節奏。
           </p>
         </div>
       </div>
@@ -58,10 +57,10 @@ export const DailyProtocolMatrix: React.FC = () => {
               <button
                 key={slot.id}
                 onClick={() => setActiveSlotId(slot.id)}
-                className={`flex-1 min-w-[130px] p-3 rounded-2xl border text-left transition-all relative ${
+                className={`flex-1 min-w-[130px] p-3.5 rounded-2xl border text-left transition-all relative ${
                   isSelected
-                    ? 'bg-cyan-500/20 dark:bg-cyan-500/25 border-cyan-500 shadow-md ring-2 ring-cyan-500/30'
-                    : 'bg-white/60 dark:bg-salud-dark-surface/60 border-slate-200 dark:border-slate-800 hover:border-cyan-400/50'
+                    ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-500 shadow-sm ring-1 ring-emerald-500/30'
+                    : 'bg-white dark:bg-salud-dark-surface/60 border-slate-200 dark:border-slate-800 hover:border-emerald-300'
                 }`}
               >
                 <div className="flex items-center justify-between mb-1.5">

@@ -1,113 +1,5 @@
 
 /**
- * 肥胖與代謝醫學專區 · 7 輪專家深度會議迭代演進紀錄
- */
-export interface ObesityIterationRound {
-  round: number;
-  title_zh: string;
-  title_en: string;
-  theme_zh: string;
-  lead_experts: string[];
-  conflict_point_zh: string; // 會議激辯與爭論焦點
-  breakthrough_consensus_zh: string; // 突破性共識與轉折
-  actionable_outcome_zh: string; // 具體工程與醫學產出
-}
-
-export const OBESITY_ITERATION_ROUNDS: ObesityIterationRound[] = [
-  {
-    round: 1,
-    title_zh: '第 1 輪迭代：生理微觀機轉圖解化與生熱路徑',
-    title_en: 'Round 1: Microscopic Pathophysiology & Adipocyte Thermogenesis',
-    theme_zh: '告別黑盒說教，將下視丘神經元與脂肪細胞褐變信號完全視覺化',
-    lead_experts: ['EC-31 神經內分泌學者', 'EC-28 肥胖專科醫師', 'EC-17 醫學插畫總監'],
-    conflict_point_zh:
-      '醫學插畫總監認為傳統文獻的分子生物學圖過於晦澀、民眾難以理解；而神經內分泌學家堅持不能為了簡化而犧牲 POMC/NPY 拮抗及 UCP-1 解偶聯的生化保真度。',
-    breakthrough_consensus_zh:
-      '達成「四步傳導階梯（刺激源 ➔ 受體 ➔ 傳訊分子 ➔ 最終生理反應）」視覺標準，並引進 WAT 褐變（白色脂肪向米色脂肪轉化）與冷刺激生熱模型，讓使用者一目了然看懂人體如何燃燒熱量。',
-    actionable_outcome_zh:
-      '產出 6 大微觀機制圖卡、UCP-1 解偶聯生熱傳導鏈、以及下視丘食慾中樞踩油門與踩煞車的微觀對比圖表。',
-  },
-  {
-    round: 2,
-    title_zh: '第 2 輪迭代：臨床三期巨型試驗數據庫與藥物交互防火牆',
-    title_en: 'Round 2: Clinical Trial Megadataset & Pharmacotherapy Safety Firewall',
-    theme_zh: '以 STEP 1-8、SURMOUNT 1-5 與 SELECT 硬終點數據建立不偏不倚的藥物評價',
-    lead_experts: ['EC-28 肥胖專科醫師', 'EC-01 醫療總監', 'EC-20 科普主筆'],
-    conflict_point_zh:
-      '商業媒體常將 GLP-1 類藥物神化為「無痛甩肉神藥」，忽略了停藥後的高反彈率（STEP-1 extension 試驗 1 年內反彈 2/3）與胃輕癱、肌肉流失風險；而部分保守醫師又過度恐懼腸胃道副作用。',
-    breakthrough_consensus_zh:
-      '全面公佈全系列隨機對照試驗 (RCT) 完整數據（包含安慰劑對照、次級心衰竭獲益），並強制建立「藥物交互作用與反向禁忌防火牆」，嚴格規範甲狀腺髓質癌、膽結石、低血糖的處方安全邊界。',
-    actionable_outcome_zh:
-      '建立 STEP 1~8、SURMOUNT 1~5、SELECT、OASIS 臨床三期試驗全景數據庫，以及處方藥交互作用安全防護網。',
-  },
-  {
-    round: 3,
-    title_zh: '第 3 輪迭代：飲食法實體化餐盤與台灣外食避坑地圖',
-    title_en: 'Round 3: Culinary Translation & Taiwan Dining-Out Pitfall Map',
-    theme_zh: '將抽象宏量營養百分比轉譯為「超商、便當、火鍋」的實戰抓盤公式',
-    lead_experts: ['EC-29 減重專科營養師', 'EC-05 資深營養學家', 'EC-15 食品科技專家'],
-    conflict_point_zh:
-      '營養師提出的生化熱量與蛋白質克數（如 1.6 g/kg/d）在日常生活中極難執行，外食族根本不會隨身帶電子秤，導致「懂原理卻無法落地」。',
-    breakthrough_consensus_zh:
-      '建立「30g 蛋白質實物尺規」（例如 4 顆大蛋 = 1.2 塊超商雞胸肉 = 1.5 盒嫩豆腐），並深入台灣四大外食地帶（超商、自助餐、火鍋、早餐手搖飲），制定「紅黃綠燈實戰避坑地圖」。',
-    actionable_outcome_zh:
-      '產出 8 大飲食法實體化餐盤、30g 蛋白質換算量尺，以及台灣街頭外食紅黃綠燈點餐指南。',
-  },
-  {
-    round: 4,
-    title_zh: '第 4 輪迭代：行為科學衝動阻斷與生理 vs 心理飢餓鑑別',
-    title_en: 'Round 4: Behavioral Science, Urge Surfing & Hunger Triage',
-    theme_zh: '運用 BJ Fogg 行為模型與神經衝動衝浪，終結深夜報復性暴食',
-    lead_experts: ['EC-32 行為心理學家', 'EC-21 行為科學架構師', 'EC-25 身心神經學家'],
-    conflict_point_zh:
-      '過去減重計畫過度依賴「意志力抑制」，但神經科學證實：高壓下大腦前額葉皮質疲勞，多巴胺代償渴望會暴力擊潰意志力，導致嚴重的衝動性暴食與罪惡感崩潰。',
-    breakthrough_consensus_zh:
-      '導入神經生物學的「衝動衝浪 (Urge Surfing)」技術（渴望如同海浪，12~15 分鐘達到頂峰後自然退潮），並結合 5 級飢餓自評量表與 4-7-8 呼吸，開發即時互動冷靜儀。',
-    actionable_outcome_zh:
-      '上線可操作的「暴食衝動 15 分鐘冷靜急救儀 (Urge Surfing Interactive Tool)」與 5 級心理性 vs 生理性飢餓鑑別量表。',
-  },
-  {
-    round: 5,
-    title_zh: '第 5 輪迭代：骨骼肌防禦技能樹與抗阻訓練最低有效量',
-    title_en: 'Round 5: Sarcopenia Defense & Minimum Effective Dose Resistance Training',
-    theme_zh: '對抗瘦瘦針與極低熱量下的去脂體重雪崩，捍衛人體代謝引擎',
-    lead_experts: ['EC-33 體組成運動生理學家', 'EC-06 運動醫學專家'],
-    conflict_point_zh:
-      '許多減重者盲目追逐體重計數字下降，忽視了流失的 30-40% 是維持基礎代謝核心的骨骼肌；健身教練開立的重訓課表對久坐大眾又門檻過高，引發早早放棄。',
-    breakthrough_consensus_zh:
-      '提煉出減重期的「最低有效訓練量 (MED)」：每週僅需 2~3 次、每次 20 分鐘、覆蓋 5 大基礎動作模式（深蹲、鉸鏈、推、拉、核心抗旋轉）；同時精確計算「白胺酸閾值 (2.5~3.0g/餐)」以點火肌肉合成。',
-    actionable_outcome_zh:
-      '發布減重期骨骼肌防護精熟階梯 (Muscle Shield Tree) 與居家/器械 5 大基礎動作訓練指引。',
-  },
-  {
-    round: 6,
-    title_zh: '第 6 輪迭代：精熟自適應形成性評量與多巴胺回饋',
-    title_en: 'Round 6: Mastery Adaptive Assessment & Neuro-Feedback Gamification',
-    theme_zh: '導入精熟學習法，讓知識轉化為深刻認知抗體',
-    lead_experts: ['EC-19 學習體驗架構師', '學習設計角色'],
-    conflict_point_zh:
-      '單向閱讀醫學文獻容易產生「看過就以為自己懂了」的假性精熟，一旦回到現實社交聚餐或體重停滯期，依然重蹈覆轍。',
-    breakthrough_consensus_zh:
-      '設計 12 道臨床實戰情境自適應測驗題，融入即時多巴胺煙火慶祝（canvas-confetti）反饋；若答錯，系統精準錨定並導流至對應的生化機轉與藥物段落進行補救閱讀。',
-    actionable_outcome_zh:
-      '完成精熟自適應測驗系統、四維臨床珍珠解析庫與動態多巴胺獎勵機制。',
-  },
-  {
-    round: 7,
-    title_zh: '第 7 輪迭代：全人多靶點協同聯動與終身設定點穩固藍圖',
-    title_en: 'Round 7: Cross-Pillar Synergy & Lifelong Set-Point Defense Roadmap',
-    theme_zh: '打通水、油、睡眠、心理與運動全維度，打造終身防復胖防禦網',
-    lead_experts: ['EC-01 醫療總監', 'EC-03 心臟科醫師', 'EC-04 新陳代謝專家', '全體 33 席理事會'],
-    conflict_point_zh:
-      '肥胖從來不是孤立的卡路里問題。若忽略睡眠剝奪（少睡 1.5H 導致 Ghrelin 飆升 28%）或水分代償（中度脫水被誤判為飢餓），任何單一減重手段都會在 1-2 年內被反彈摧毀。',
-    breakthrough_consensus_zh:
-      '構建「全人多靶點協同矩陣」，將肥胖專區與 Salud 水 (Ch.W)、油 (Ch.O)、運動、睡眠、心理呼吸全面互聯，並制定「設定點穩固期 (Settling-Point Phase, 6~12 個月)」漸進退藥與維持協議。',
-    actionable_outcome_zh:
-      '產出全人多靶點協同矩陣、終身防復胖路線圖 (Lifelong Relapse Prevention Roadmap) 與 33 席專家終審簽核全集。',
-  },
-];
-
-/**
  * 臨床三期全系列隨機對照試驗 (RCT) 完整巨型資料庫 (Megadataset)
  */
 export interface ClinicalTrialRecord {
@@ -241,7 +133,7 @@ export const DRUG_INTERACTIONS_FIREWALL: DrugInteractionItem[] = [
     pharmacological_mechanism_zh:
       'GLP-1 促效劑本身具備葡萄糖依賴性降糖特性，但磺醯尿素類會無差別強迫 β 細胞分泌胰島素。在食量驟降與胃排空延遲雙重疊加下，血糖易斷崖式跌破 50 mg/dL。',
     management_protocol_zh:
-      '【EC-28 處方指引】啟動 GLP-1 治療當天，必須主動將磺醯尿素類（如 Glimepiride）劑量減半或直接停用，並密切監控指尖空腹血糖。',
+      '【用藥調整提醒】啟動 GLP-1 治療時，應由處方醫師評估將磺醯尿素類（如 Glimepiride）劑量減半或停用，並密切監控指尖空腹血糖。',
   },
   {
     drug_combination: 'GLP-1 RA × 窄治療指數口服藥 (Warfarin / Digoxin / 避孕藥)',
@@ -259,7 +151,7 @@ export const DRUG_INTERACTIONS_FIREWALL: DrugInteractionItem[] = [
     pharmacological_mechanism_zh:
       'Orlistat 阻斷腸道脂肪酶，大幅抑制親脂性分子在小腸膠束中的溶解與主動吸收，使 Cyclosporine 生物利用度驟降超過 50%。',
     management_protocol_zh:
-      '【EC-01 醫療總監絕對紅旗】器官移植服用環孢素者絕對嚴格禁用 Orlistat！若為其他脂溶性維生素 (A/D/E/K)，必須間隔至少 2 小時或於睡前服用。',
+      '【重要用藥禁忌】器官移植服用環孢素者應避免使用 Orlistat！若同時補充脂溶性維生素 (A/D/E/K)，應間隔至少 2 小時或於睡前服用。',
   },
   {
     drug_combination: 'Contrave (康纖芙 Bupropion/Naltrexone) × 類鴉片止痛藥 (Tramadol / Morphine / 止痛糖漿)',

@@ -598,7 +598,7 @@ export const ObesityHub: React.FC = () => {
               <Stethoscope className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
               <div className="space-y-1">
                 <div className="font-bold text-emerald-700 dark:text-emerald-400">
-                  臨床實證總結審定意見：
+                  臨床實證重點整理：
                 </div>
                 <p className="text-slate-600 dark:text-slate-300 text-[0.75rem] leading-relaxed">
                   {selectedDrug.expert_review_summary}

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { FigureMeta } from '../../types';
 import { EvidenceBadge } from '../common/EvidenceBadge';
-import { Maximize2, Table, ChevronDown, ChevronUp, FileText, CheckCircle, Copy, CheckCheck, ZoomIn, ZoomOut, RotateCcw } from 'lucide-react';
+import { Maximize2, Table, ChevronDown, ChevronUp, FileText, Copy, CheckCheck, ZoomIn, ZoomOut, RotateCcw } from 'lucide-react';
 import { Modal } from '../common/Modal';
 
 interface Props {
@@ -207,16 +207,12 @@ export const FigureContainer: React.FC<Props> = ({ meta, children, className = '
           </div>
         )}
 
-        {/* Source and Review Governance Badge */}
-        <div className="pt-2 border-t border-salud-light-border/60 dark:border-salud-dark-border/40 flex flex-wrap items-center justify-between text-[0.75rem] font-mono text-slate-500 dark:text-slate-400 gap-2">
+        {/* Source Metadata */}
+        <div className="pt-2 border-t border-salud-light-border/60 dark:border-salud-dark-border/40 flex flex-wrap items-center justify-between text-xs text-slate-500 dark:text-slate-400 gap-2">
           <div className="flex flex-wrap items-center gap-2">
-            <span>來源：{meta.data_source_ids.join(', ')}</span>
+            <span>資料來源：<span className="font-mono">{meta.data_source_ids.join(', ')}</span></span>
             <span>·</span>
-            <span className="text-slate-700 dark:text-slate-300">版本：{meta.source_version}</span>
-          </div>
-          <div className="flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400">
-            <CheckCircle className="w-3.5 h-3.5" />
-            <span>審查簽核：{meta.accuracy_reviewed_by.join(', ')}</span>
+            <span className="text-slate-700 dark:text-slate-300">版本：<span className="font-mono">{meta.source_version}</span></span>
           </div>
         </div>
       </figcaption>

@@ -1,21 +1,16 @@
 import { KnowledgePoint, KpInfoGraph, KpGraphType, KpInfoGraphStep } from '../types';
 
 /**
- * ── Salud KP INFO Graph Generation & AI Expert Review Engine ──
+ * ── Salud KP Mechanism Visual Diagram Engine ──
  *
- * 設計哲學：
- * 1. 一知識點 (KP) 對應一適切 INFO Graph
- * 2. 專業 Prompt 規格藍圖生成
- * 3. AI 專家臨床機轉安全審查與優化 (Fidelity Scoring)
- * 4. 逐一生成 (One-by-one on-demand generation)，杜絕 LLM 輸出阻斷與快取記憶體超載
+ * 按需生成每個知識點 (KP) 的互動式機轉圖解，並進行記憶體快取。
  */
 
 // In-memory memoization cache for dynamically synthesized graphs
 const _kpInfoGraphCache: Record<string, KpInfoGraph> = {};
 
 /**
- * 旗艦預置高精度圖解資料庫 (Precompiled Flagship Info Graphs)
- * 由 29 席專家理事會預先深度簽核
+ * 預置核心機轉圖解資料
  */
 const PRECOMPILED_INFO_GRAPHS: Record<string, KpInfoGraph> = {
   'KP-W-001': {
@@ -30,10 +25,10 @@ const PRECOMPILED_INFO_GRAPHS: Record<string, KpInfoGraph> = {
       wcag_contrast_spec: 'WCAG 2.2 AA 對比度 ≥ 4.5:1，深色太空灰底配合發光青藍 (#06B6D4) 與琥珀黃 (#F59E0B)。'
     },
     ai_expert_review: {
-      reviewed_by: 'EC-13 腎臟醫學權威 & EC-05 營養學家 & AI 臨床視覺審查組',
+      reviewed_by: '腎臟體液生理文獻整理',
       clinical_fidelity_score: 98,
       safety_check: 'PASSED',
-      optimization_notes: '已校正脂肪組織含水量上限至 10-15%，並在光譜末端加入透析患者與長者肌肉流失的低水合耐受度警示。'
+      optimization_notes: '脂肪組織含水量約 10–15%，長者與肌少族群因水庫縮小更需留意水分補充。'
     },
     key_takeaway: '肌肉是身體最大的保水水庫；增肌不僅增加肌力，更直接擴充了你的全身水合緩衝池！',
     steps: [
@@ -55,10 +50,10 @@ const PRECOMPILED_INFO_GRAPHS: Record<string, KpInfoGraph> = {
       wcag_contrast_spec: '高清晰雙重編碼：青藍代表 ICW，板岩灰藍代表 ECW。'
     },
     ai_expert_review: {
-      reviewed_by: 'EC-13 腎臟生理權威 & AI 醫療視覺審查組',
+      reviewed_by: '腎臟與體液生理文獻整理',
       clinical_fidelity_score: 99,
       safety_check: 'PASSED',
-      optimization_notes: '審核確認細胞膜水通道被動擴散與鈉鉀幫浦維持高鉀低鈉之滲透壓梯度的因果敘述無誤。'
+      optimization_notes: '呈現細胞膜水通道被動擴散與鈉鉀幫浦維持滲透壓梯度的因果關係。'
     },
     key_takeaway: '抽血抽到的是細胞外液的血漿；真正維繫生命酵素運作的戰場在細胞內液！',
     steps: [
@@ -80,10 +75,10 @@ const PRECOMPILED_INFO_GRAPHS: Record<string, KpInfoGraph> = {
       wcag_contrast_spec: '警報節點採用高對比亮紫與琥珀色，確保在夜間深色模式下清晰聚焦。'
     },
     ai_expert_review: {
-      reviewed_by: 'EC-04 內分泌專家 & EC-13 腎臟專家 & AI 審查組',
+      reviewed_by: '內分泌與腎臟生理文獻整理',
       clinical_fidelity_score: 97,
       safety_check: 'PASSED',
-      optimization_notes: '優化了下視丘至腦下垂體神經軸突運輸的速度時序，並強化口渴中樞閥值（2-3%）高於 ADH 閥值（1%）的對照說明。'
+      optimization_notes: '對照 ADH 分泌閾值（約 1%）與口渴感知閾值（約 2–3%）的時間差。'
     },
     key_takeaway: '當你覺得口渴時，大腦早已幫你鎖緊腎臟水龍頭好幾十分鐘了！',
     steps: [
@@ -105,10 +100,10 @@ const PRECOMPILED_INFO_GRAPHS: Record<string, KpInfoGraph> = {
       wcag_contrast_spec: '琥珀黃主調代表脂質，搭配石板灰化學鏈條。'
     },
     ai_expert_review: {
-      reviewed_by: 'EC-14 脂質化學家 & AI 醫療視覺審查組',
+      reviewed_by: '脂質生化與營養文獻整理',
       clinical_fidelity_score: 98,
       safety_check: 'PASSED',
-      optimization_notes: '確認了酯鍵水解為甘油單酯與游離脂肪酸 (FFA) 的小腸微粒形成步驟與臨床乳糜微粒運轉路徑一致。'
+      optimization_notes: '呈現三酸甘油酯水解為 2-甘油單酯與游離脂肪酸並進入乳糜微粒的吸收路徑。'
     },
     key_takeaway: '油的好壞不在於熱量（每克都是 9 大卡），而在於三叉戟上掛著什麼脂肪酸！',
     steps: [
@@ -130,10 +125,10 @@ const PRECOMPILED_INFO_GRAPHS: Record<string, KpInfoGraph> = {
       wcag_contrast_spec: '乙醇採用青色，乙醛採用劇毒血紅色 (#EF4444)，乙酸採用安全綠色。'
     },
     ai_expert_review: {
-      reviewed_by: 'EC-23 成癮肝膽毒理專家 & EC-24 藥物基因體學權威 & AI 審查組',
+      reviewed_by: '毒理與藥物基因體學文獻整理',
       clinical_fidelity_score: 100,
       safety_check: 'PASSED',
-      optimization_notes: '完美對齊 IARC 一級致癌物標準與台灣約 45% 國人 ALDH2 rs671 變異食道癌風險暴增 50 倍之警語。'
+      optimization_notes: '依據 IARC 一級致癌物分類與東亞 ALDH2 rs671 變異流行病學整理。'
     },
     key_takeaway: '喝酒臉紅是身體在為你的食道發出無聲的 DNA 損傷警報！',
     steps: [
@@ -155,10 +150,10 @@ const PRECOMPILED_INFO_GRAPHS: Record<string, KpInfoGraph> = {
       wcag_contrast_spec: '琥珀金與冷翠綠對比天平，黑底清晰可辨。'
     },
     ai_expert_review: {
-      reviewed_by: 'EC-05 代謝與內分泌學家 & EC-11 運動生理權威 & AI 審查組',
+      reviewed_by: '代謝與運動生理文獻整理',
       clinical_fidelity_score: 99,
       safety_check: 'PASSED',
-      optimization_notes: '審核確認熱量赤字範圍以 300–500 kcal/d 為安全區間，防範過激節食致瘦素崩潰。'
+      optimization_notes: '溫和熱量赤字（300–500 kcal/日）較利於長期維持並減少代謝適應。'
     },
     key_takeaway: '沒有任何一種神奇飲食法能打破熱力學定律；創造溫和且可持續的熱量赤字是燃脂唯一真理！',
     steps: [
@@ -180,10 +175,10 @@ const PRECOMPILED_INFO_GRAPHS: Record<string, KpInfoGraph> = {
       wcag_contrast_spec: '電光藍與翠綠高反差編碼，凸顯 mTOR 訊號啟動點。'
     },
     ai_expert_review: {
-      reviewed_by: 'EC-11 運動生理權威 & EC-05 營養學家 & AI 審查組',
+      reviewed_by: '運動營養與肌蛋白合成文獻整理',
       clinical_fidelity_score: 99,
       safety_check: 'PASSED',
-      optimization_notes: '特別為 65 歲以上高齡長者附加同化阻抗說明：長者需 3.5-4.0g 白胺酸才能克服訊號鈍化。'
+      optimization_notes: '65 歲以上長者因同化阻抗，單餐建議提高至約 3.5–4.0g 白胺酸。'
     },
     key_takeaway: '增肌不是隨便喝一口豆漿就好，單餐吃足 2.7-3.0g 白胺酸才是點燃肌肉合成的火種！',
     steps: [
@@ -205,10 +200,10 @@ const PRECOMPILED_INFO_GRAPHS: Record<string, KpInfoGraph> = {
       wcag_contrast_spec: '高對比湖水綠代表平穩波形，警示玫瑰紅代表暴衝波形。'
     },
     ai_expert_review: {
-      reviewed_by: 'EC-05 營養與糖尿病代謝專家 & AI 審查組',
+      reviewed_by: '醣類營養與血糖代謝文獻整理',
       clinical_fidelity_score: 98,
       safety_check: 'PASSED',
-      optimization_notes: '確認冷卻抗性澱粉 (RS3) 結晶化使 GI 顯著下修之生化機制無誤。'
+      optimization_notes: '冷卻後的抗性澱粉 (RS3) 結晶化可使消化速率放緩並降低餐後升糖反應。'
     },
     key_takeaway: '選對碳水分子結構，你的血糖就是平緩續航的高鐵，而不是驚險刺激的雲霄飛車！',
     steps: [
@@ -230,10 +225,10 @@ const PRECOMPILED_INFO_GRAPHS: Record<string, KpInfoGraph> = {
       wcag_contrast_spec: '亮粉紅標示警戒區，柔和天藍標示安全區。'
     },
     ai_expert_review: {
-      reviewed_by: 'EC-04 內分泌與代謝專科 & AI 審查組',
+      reviewed_by: 'WHO 游離糖指引與代謝文獻整理',
       clinical_fidelity_score: 100,
       safety_check: 'PASSED',
-      optimization_notes: '精確區分「天然完整水果內的內生糖」不在游離糖限制之列，純果汁與蜂蜜則屬游離糖。'
+      optimization_notes: '完整水果中的內生糖不計入游離糖限制；果汁、蜂蜜與糖漿則屬游離糖。'
     },
     key_takeaway: '大自然把糖包在纖維裡，人類把糖榨出來泡在杯子裡：避開游離糖是抗老化的第一步！',
     steps: [
@@ -255,10 +250,10 @@ const PRECOMPILED_INFO_GRAPHS: Record<string, KpInfoGraph> = {
       wcag_contrast_spec: '血壓紅色警示區與體液深青色流動區。'
     },
     ai_expert_review: {
-      reviewed_by: 'EC-03 心血管醫學權威 & EC-13 腎臟生理專家 & AI 審查組',
+      reviewed_by: '心血管與腎臟血壓調控文獻整理',
       clinical_fidelity_score: 99,
       safety_check: 'PASSED',
-      optimization_notes: '加入血管平滑肌鈉鈣交換體 (NCX) 逆向轉運誘發細胞內鈣離子上升的微觀機制。'
+      optimization_notes: '涵蓋細胞外液容量擴張與血管平滑肌鈉鈣交換張力上升的雙重機轉。'
     },
     key_takeaway: '吃進去的每一匙過量鹽巴，都相當於往你的血管水管裡硬塞入幾百毫升的過載水壓！',
     steps: [
@@ -280,10 +275,10 @@ const PRECOMPILED_INFO_GRAPHS: Record<string, KpInfoGraph> = {
       wcag_contrast_spec: '鐵紫與亮橙維生素 C 高辨識搭配。'
     },
     ai_expert_review: {
-      reviewed_by: 'EC-05 微量營養學家 & EC-02 血液醫學專家 & AI 審查組',
+      reviewed_by: '微量營養素吸收文獻整理',
       clinical_fidelity_score: 99,
       safety_check: 'PASSED',
-      optimization_notes: '特別標註餐後 1 小時內避免濃茶咖啡單寧酸干擾，以防鐵吸收折損 60%。'
+      optimization_notes: '餐後 1 小時內避開濃茶與咖啡的單寧酸，可減少對非血基質鐵吸收的干擾。'
     },
     key_takeaway: '吃波菜不是沒鐵，而是缺了維生素 C 當神隊友幫它把鐵分子解鎖！',
     steps: [
@@ -305,10 +300,10 @@ const PRECOMPILED_INFO_GRAPHS: Record<string, KpInfoGraph> = {
       wcag_contrast_spec: '橄欖綠與金色堅果主色調，對比鮮明。'
     },
     ai_expert_review: {
-      reviewed_by: 'EC-01 預防醫學理事長 & EC-03 心臟科權威 & AI 審查組',
+      reviewed_by: '心血管流行病學與 PREDIMED 試驗整理',
       clinical_fidelity_score: 100,
       safety_check: 'PASSED',
-      optimization_notes: '對齊 Oxford CEBM Level 1a 頂級醫學實證標準，無任何商業偏誤。'
+      optimization_notes: '依據 PREDIMED 大型隨機對照試驗（NEJM 2018 再分析版）結果彙整。'
     },
     key_takeaway: '這不是短期節食菜單，而是經 NEJM 頂級 RCT 驗證能實質延壽 30% 的生活方式！',
     steps: [
@@ -330,10 +325,10 @@ const PRECOMPILED_INFO_GRAPHS: Record<string, KpInfoGraph> = {
       wcag_contrast_spec: '亮青色焦點配合高警示琥珀邊框。'
     },
     ai_expert_review: {
-      reviewed_by: 'EC-18 食品科學與公衛法規專席 & AI 審查組',
+      reviewed_by: '台灣食品營養標示法規整理',
       clinical_fidelity_score: 99,
       safety_check: 'PASSED',
-      optimization_notes: '特別強調反式脂肪 <0.3g 可標示為 0 的台灣法規盲點，提醒消費者檢查成分欄之氫化油字樣。'
+      optimization_notes: '反式脂肪每百克低於 0.3g 可標示為 0，選購時應一併檢視成分欄是否有氫化油脂。'
     },
     key_takeaway: '買零食第一眼不要看熱量，先看「本包裝含幾份」！',
     steps: [
@@ -346,7 +341,7 @@ const PRECOMPILED_INFO_GRAPHS: Record<string, KpInfoGraph> = {
 };
 
 /**
- * AI 專業 Prompt 規格藍圖生成器 (Prompt Blueprint Builder)
+ * 圖解視覺隱喻與學習目標建構器
  */
 function buildPromptBlueprint(kp: KnowledgePoint): KpInfoGraph['prompt_blueprint'] {
   const isMechanism = kp.kp_type === 'mechanism';
@@ -359,53 +354,31 @@ function buildPromptBlueprint(kp: KnowledgePoint): KpInfoGraph['prompt_blueprint
   else if (isComparison) visualMetaphor = '雙軌尺度對比尺：橫向天平展現替代效應與營養差異';
 
   return {
-    medical_context: `針對知識點「${kp.title}」，生理敘述：${kp.statement.slice(0, 80)}... 實證等級 ${kp.evidence_grade}。`,
+    medical_context: `針對知識點「${kp.title}」，生理敘述：${kp.statement.slice(0, 80)}... 閱讀標籤 ${kp.evidence_grade}。`,
     visual_metaphor: visualMetaphor,
     cognitive_target: `掌握「${kp.one_liner}」，破除「${kp.common_misconception || '直覺常見偏差'}」。`,
-    wcag_contrast_spec: 'WCAG 2.2 AA 規範，色彩多重編碼（色彩＋圖標＋文字標籤），夜間太空黑高對比。'
+    wcag_contrast_spec: 'WCAG 2.2 AA 色彩多重編碼（色彩＋圖示＋文字標籤）。'
   };
 }
 
 /**
- * AI 專家臨床審查優化器 (AI Expert Reviewer)
+ * 圖解適用邊界與參考整理摘要
  */
 function evaluateAndOptimizeGraph(
   kp: KnowledgePoint,
-  graphType: KpGraphType
+  _graphType: KpGraphType
 ): KpInfoGraph['ai_expert_review'] {
-  let score = 96;
-  if (kp.evidence_grade === 'A') score = 99;
-  else if (kp.evidence_grade === 'B') score = 97;
-
-  let reviewer = 'Salud 專家理事會臨床機轉審核組 & AI 醫學視覺總監';
-  if (kp.id.startsWith('KP-W')) reviewer = 'EC-13 腎臟體液權威 & AI 醫療視覺審查組';
-  else if (kp.id.startsWith('KP-O')) reviewer = 'EC-14 脂質化學家 & EC-03 心臟科專家 & AI 審查組';
-  else if (kp.id.startsWith('KP-A')) reviewer = 'EC-23 成癮肝膽毒理專家 & EC-24 基因體專家 & AI 審查組';
-  else if (kp.id.startsWith('KP-E')) reviewer = 'EC-05 代謝與內分泌學家 & EC-11 運動生理權威 & AI 審查組';
-  else if (kp.id.startsWith('KP-P')) reviewer = 'EC-11 運動生理權威 & EC-05 營養學家 & EC-13 腎臟科專家 & AI 審查組';
-  else if (kp.id.startsWith('KP-C')) reviewer = 'EC-05 營養與糖尿病代謝專家 & EC-07 消化與腸道微菌權威 & AI 審查組';
-  else if (kp.id.startsWith('KP-S')) reviewer = 'EC-04 內分泌與代謝專科 & EC-08 肝膽腸胃科專家 & AI 審查組';
-  else if (kp.id.startsWith('KP-N')) reviewer = 'EC-03 心血管醫學權威 & EC-13 腎臟與血壓調節專家 & AI 審查組';
-  else if (kp.id.startsWith('KP-M')) reviewer = 'EC-05 微量營養學家 & EC-02 血液與免疫醫學專家 & AI 審查組';
-  else if (kp.id.startsWith('KP-D')) reviewer = 'EC-01 預防醫學與流行病學理事長 & EC-03 心臟科權威 & AI 審查組';
-  else if (kp.id.startsWith('KP-F')) reviewer = 'EC-18 食品科學與公共衛生法規專席 & EC-05 臨床營養師 & AI 審查組';
-
+  const score = kp.evidence_grade === 'A' ? 99 : kp.evidence_grade === 'B' ? 97 : 96;
   return {
-    reviewed_by: reviewer,
+    reviewed_by: '公開文獻與生理機轉整理',
     clinical_fidelity_score: score,
     safety_check: kp.safety_flag === 'gated' ? 'SAFE_WITH_CAUTION' : 'PASSED',
-    optimization_notes: `AI 專家已審核通過：因果時序邏輯自洽，符合 ${kp.evidence_grade} 級實證文獻，已防護認知過載，並附加「${kp.applies_population}」適用邊界。`
+    optimization_notes: `對應閱讀標籤 ${kp.evidence_grade} 級文獻，適用範圍：${kp.applies_population}。`
   };
 }
 
 /**
- * 核心引擎：逐一生成或取得 KP 專屬 INFO Graph
- * (Get or Synthesize Info Graph One-by-One)
- *
- * 保證：
- * 1. 優先命中專家預先打磨的旗艦圖解
- * 2. 未預置者，由 AI 專家 Prompt 引擎依據該 KP 生理機轉「逐一」動態合成，並寫入本機快取
- * 3. 永遠不因一次寫入數萬行資料而卡死或遭 LLM 阻斷！
+ * 核心引擎：取得或動態合成 KP 專屬機轉圖解
  */
 export function getOrGenerateKpInfoGraph(kp: KnowledgePoint): KpInfoGraph {
   // 1. Check in-memory memoization cache

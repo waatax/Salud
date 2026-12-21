@@ -19,7 +19,6 @@ import { KpInfoGraphRenderer } from '../figures/KpInfoGraphRenderer';
 import confetti from 'canvas-confetti';
 import { CHAPTER_CATALOG } from '../../data/chapterCatalog';
 import { getLoadedChapterPages } from '../../data/chapterPages';
-import { EXPERT_COUNCIL } from '../../data/expertCouncil';
 import { useCanonicalAtoms } from '../../knowledge/useCanonicalAtoms';
 import { buildPaperUrls } from '../../utils/paperLinks';
 import { CanonicalBadge } from './CanonicalBadge';
@@ -75,8 +74,6 @@ import {
   Sparkles,
   ShieldAlert,
   Tag,
-  Award,
-  CheckCircle2,
   Check,
   Bookmark,
   BookmarkCheck,
@@ -86,6 +83,7 @@ import {
   CheckCheck,
   Plus,
   Share2,
+  Lightbulb,
 } from 'lucide-react';
 
 interface Props {
@@ -147,8 +145,6 @@ export const KnowledgePage: React.FC<Props> = ({ page, onNavigatePage }) => {
   const prevPageId = currentIndex > 1 ? `${prefix}-${String(currentIndex - 1).padStart(2, '0')}` : null;
   const nextPageId = currentIndex < maxPages ? `${prefix}-${String(currentIndex + 1).padStart(2, '0')}` : null;
 
-  const leadExpert = EXPERT_COUNCIL.find((e) => e.id === page.lead_expert_id);
-
   // 研讀狀態與書籤
   const { isBookmarked, toggleBookmark } = useBookmarks();
   const { inPlan, add: addAction, remove: removeAction } = useActionPlan();
@@ -198,16 +194,16 @@ export const KnowledgePage: React.FC<Props> = ({ page, onNavigatePage }) => {
   };
 
   const inPageSections = [
-    { id: 'sec-hook', label: '00 核心導讀' },
-    { id: 'sec-four-pillars', label: '✨ 四大維度處方 (飲食·運動·預防·治療)' },
-    { id: 'sec-kps', label: `01 知識點 (${page.kps.length})` },
-    ...(page.figure_ids && page.figure_ids.length > 0 ? [{ id: 'sec-figs', label: '02 實證圖解' }] : []),
-    ...(hasSimulator ? [{ id: 'sec-sim', label: '03 互動試算' }] : []),
-    { id: 'sec-tw', label: '05 台灣在地' },
-    ...(page.myths && page.myths.length > 0 ? [{ id: 'sec-myths', label: '06 闢謠迷思' }] : []),
-    { id: 'sec-dothis', label: '07 今日處方' },
-    { id: 'sec-quiz', label: '10 自檢測驗' },
-    { id: 'sec-gov', label: '11 實證校驗' },
+    { id: 'sec-hook', label: '核心導讀' },
+    { id: 'sec-four-pillars', label: '四大維度整理' },
+    { id: 'sec-kps', label: `知識點 (${page.kps.length})` },
+    ...(page.figure_ids && page.figure_ids.length > 0 ? [{ id: 'sec-figs', label: '實證圖解' }] : []),
+    ...(hasSimulator ? [{ id: 'sec-sim', label: '互動試算' }] : []),
+    { id: 'sec-tw', label: '台灣在地' },
+    ...(page.myths && page.myths.length > 0 ? [{ id: 'sec-myths', label: '迷思破解' }] : []),
+    { id: 'sec-dothis', label: '行動建議' },
+    { id: 'sec-quiz', label: '自檢測驗' },
+    { id: 'sec-gov', label: '資料說明' },
   ];
 
   const scrollToSection = (id: string) => {
@@ -218,46 +214,47 @@ export const KnowledgePage: React.FC<Props> = ({ page, onNavigatePage }) => {
   };
 
   return (
-    <article className="space-y-8 font-sans text-xs pb-16 max-w-4xl mx-auto transition-colors relative">
+    <article className="space-y-8 font-sans text-[15px] leading-7 pb-16 max-w-4xl mx-auto transition-colors relative">
       {/* ── Page Header & Depth Switcher ── */}
       <header className="space-y-4 border-b border-slate-200 dark:border-slate-800 pb-6">
-        {/* Medical Knowledge Base Breadcrumb & Action Toolbar */}
+        {/* Breadcrumb & Action Toolbar */}
         <div className="flex flex-wrap items-center justify-between gap-3 text-xs">
           <div className="flex items-center gap-2 flex-wrap">
-            <span className="font-display font-bold text-nature-sky-700 dark:text-salud-cyan flex items-center gap-1.5">
+            <span className="font-semibold text-emerald-800 dark:text-emerald-300 flex items-center gap-1.5">
               <BookOpen className="w-3.5 h-3.5" />
-              <span>醫學知識庫</span>
+              <span>營養與生理專章</span>
             </span>
             <span className="text-slate-300 dark:text-slate-700">/</span>
-            <span className="px-2 py-0.5 rounded-lg bg-sky-100 dark:bg-sky-950/60 text-sky-800 dark:text-sky-300 font-mono text-[0.75rem] font-bold border border-sky-200 dark:border-sky-800/60">
-              {page.category_zh || '臨床醫學專章'}
+            <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 text-xs font-semibold border border-emerald-200 dark:border-emerald-800/60">
+              {page.category_zh || '實證知識頁'}
             </span>
             {page.difficulty && (
-              <span className="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono text-[0.75rem] border border-slate-200 dark:border-slate-700">
+              <span className="px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs border border-slate-200 dark:border-slate-700">
                 {page.difficulty}
               </span>
             )}
             {page.safety_gated && (
-              <span className="px-2 py-0.5 rounded-lg bg-rose-100 dark:bg-rose-950/60 text-rose-800 dark:text-rose-300 font-mono text-[0.75rem] font-bold border border-rose-200 dark:border-rose-800 flex items-center gap-1">
+              <span className="px-2.5 py-0.5 rounded-full bg-rose-50 dark:bg-rose-950/60 text-rose-800 dark:text-rose-300 text-xs font-semibold border border-rose-200 dark:border-rose-800 flex items-center gap-1">
                 <AlertTriangle className="w-3 h-3 text-rose-600 dark:text-rose-400" />
-                SAFETY GATED
+                含安全限制族群
               </span>
             )}
           </div>
 
           {/* 研讀完成與書籤操作列 */}
-          <div className="flex items-center gap-2 font-mono text-[0.75rem]">
-            <span className="text-slate-500 dark:text-slate-400 hidden sm:inline flex items-center gap-1">
-              <Clock className="w-3 h-3 text-nature-sky-600 dark:text-nature-sky-400" /> {t('page.estimated_time', page.estimated_minutes)}
+          <div className="flex items-center gap-2 text-xs">
+            <span className="text-slate-500 dark:text-slate-400 hidden sm:inline-flex items-center gap-1 tabular-nums">
+              <Clock className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400" /> {t('page.estimated_time', page.estimated_minutes)}
             </span>
 
             {/* 書籤按鈕 */}
             <button
+              type="button"
               onClick={() => toggleBookmark(page.id)}
-              className={`btn-tactile px-2.5 py-1 rounded-xl border transition-all flex items-center gap-1 ${
+              className={`btn-tactile px-3 py-1.5 rounded-full border transition-all flex items-center gap-1.5 font-medium ${
                 bookmarked
-                  ? 'bg-amber-100 dark:bg-amber-950/70 border-amber-300 dark:border-amber-800 text-amber-800 dark:text-amber-300 font-bold'
-                  : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:text-slate-800'
+                  ? 'bg-amber-50 dark:bg-amber-950/70 border-amber-300 dark:border-amber-800 text-amber-900 dark:text-amber-300 font-semibold'
+                  : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-emerald-400'
               }`}
               title={bookmarked ? '取消學習書籤' : '加入學習書籤'}
             >
@@ -267,37 +264,39 @@ export const KnowledgePage: React.FC<Props> = ({ page, onNavigatePage }) => {
 
             {/* 標記已精讀按鈕 */}
             <button
+              type="button"
               onClick={togglePageComplete}
-              className={`btn-tactile px-3 py-1 rounded-xl border transition-all flex items-center gap-1.5 ${
+              className={`btn-tactile px-3.5 py-1.5 rounded-full border transition-all flex items-center gap-1.5 font-medium ${
                 isCompleted
-                  ? 'bg-emerald-500 border-emerald-600 text-white font-bold shadow-xs'
-                  : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-emerald-400'
+                  ? 'bg-emerald-700 border-emerald-700 text-white font-semibold'
+                  : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-emerald-400'
               }`}
             >
-              <Check className={`w-3.5 h-3.5 ${isCompleted ? 'text-white' : 'text-emerald-500'}`} />
-              <span>{isCompleted ? '已完成精讀' : '標記已讀'}</span>
+              <Check className={`w-3.5 h-3.5 ${isCompleted ? 'text-white' : 'text-emerald-600 dark:text-emerald-400'}`} />
+              <span>{isCompleted ? '已讀完' : '標記已讀'}</span>
             </button>
           </div>
         </div>
 
         {/* Depth Switcher L1 / L2 / L3 & Title */}
-        <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+        <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
           <div className="space-y-1">
-            <h1 className="text-2xl sm:text-3xl font-display font-extrabold text-slate-900 dark:text-salud-dark-text tracking-tight">
+            <h1 className="text-2xl sm:text-3xl font-editorial font-bold text-slate-900 dark:text-salud-dark-text tracking-tight leading-snug">
               {language === 'zh-TW' ? page.title_zh : page.title_en}
             </h1>
-            <div className="text-sm font-mono text-slate-500 dark:text-slate-400">
+            <div className="text-sm text-slate-500 dark:text-slate-400">
               {language === 'zh-TW' ? page.title_en : page.title_zh}
             </div>
           </div>
 
           {/* Depth Switcher L1 / L2 / L3 */}
-          <div className="flex items-center gap-1 p-1 rounded-2xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div className="flex items-center gap-1 p-1 rounded-full bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-medium">
             <button
+              type="button"
               onClick={() => setDepth('L1')}
-              className={`btn-tactile px-3 py-1 rounded-xl transition-all ${
+              className={`btn-tactile px-3 py-1.5 rounded-full transition-all ${
                 depth === 'L1'
-                  ? 'bg-nature-sky-500 text-white font-bold shadow-cyan-glow'
+                  ? 'bg-emerald-700 text-white font-semibold'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
               }`}
               title={t('page.depth_l1_tooltip')}
@@ -305,10 +304,11 @@ export const KnowledgePage: React.FC<Props> = ({ page, onNavigatePage }) => {
               {t('page.depth_l1')}
             </button>
             <button
+              type="button"
               onClick={() => setDepth('L2')}
-              className={`btn-tactile px-3 py-1 rounded-xl transition-all ${
+              className={`btn-tactile px-3 py-1.5 rounded-full transition-all ${
                 depth === 'L2'
-                  ? 'bg-nature-amber-500 text-white font-bold shadow-warm-glow'
+                  ? 'bg-emerald-700 text-white font-semibold'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
               }`}
               title={t('page.depth_l2_tooltip')}
@@ -316,10 +316,11 @@ export const KnowledgePage: React.FC<Props> = ({ page, onNavigatePage }) => {
               {t('page.depth_l2')}
             </button>
             <button
+              type="button"
               onClick={() => setDepth('L3')}
-              className={`btn-tactile px-3 py-1 rounded-xl transition-all ${
+              className={`btn-tactile px-3 py-1.5 rounded-full transition-all ${
                 depth === 'L3'
-                  ? 'bg-purple-600 text-white font-bold shadow-md'
+                  ? 'bg-emerald-700 text-white font-semibold'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
               }`}
               title={t('page.depth_l3_tooltip')}
@@ -329,17 +330,17 @@ export const KnowledgePage: React.FC<Props> = ({ page, onNavigatePage }) => {
           </div>
         </div>
 
-        {/* Medical TAGs list */}
+        {/* Tags list */}
         {page.tags && page.tags.length > 0 && (
           <div className="flex flex-wrap items-center gap-1.5 pt-1">
-            <span className="text-[0.75rem] font-mono text-slate-400 flex items-center gap-1">
-              <Tag className="w-3 h-3 text-nature-sky-600 dark:text-nature-sky-400" />
-              TAGs:
+            <span className="text-xs text-slate-500 flex items-center gap-1">
+              <Tag className="w-3 h-3 text-emerald-700 dark:text-emerald-400" />
+              關鍵字：
             </span>
             {page.tags.map((tag) => (
               <span
                 key={tag}
-                className="text-[0.75rem] font-mono px-2.5 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-nature-sky-400 transition-colors"
+                className="text-xs px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700"
               >
                 #{tag}
               </span>
@@ -348,77 +349,66 @@ export const KnowledgePage: React.FC<Props> = ({ page, onNavigatePage }) => {
         )}
       </header>
 
-      {/* ── 📌 章節快速跳轉導航列 (Sticky In-Page TOC Quick Jump Bar) ── */}
-      <div className="sticky top-16 z-30 -mx-2 px-3 py-2.5 bg-white/95 dark:bg-salud-dark-bg/95 backdrop-blur-md border-y border-slate-200/80 dark:border-slate-800/80 overflow-x-auto scrollbar-none flex items-center gap-1.5 text-[0.75rem] font-mono shadow-xs">
-        <span className="text-slate-400 font-sans text-[0.75rem] uppercase font-bold shrink-0 mr-1 hidden sm:inline">章節導航:</span>
+      {/* ── Sticky In-Page TOC Quick Jump Bar ── */}
+      <div className="sticky top-16 z-30 -mx-2 px-3 py-2.5 bg-white/95 dark:bg-salud-dark-bg/95 backdrop-blur-md border-y border-slate-200/80 dark:border-slate-800/80 overflow-x-auto scrollbar-none flex items-center gap-1.5 text-xs shadow-xs">
+        <span className="text-slate-500 text-xs font-semibold shrink-0 mr-1 hidden sm:inline">章節導覽：</span>
         {inPageSections.map((sec) => (
           <button
             key={sec.id}
+            type="button"
             onClick={() => scrollToSection(sec.id)}
-            className="btn-tactile px-2.5 py-1 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 text-slate-700 dark:text-slate-300 hover:text-emerald-800 dark:hover:text-emerald-300 border border-slate-200/80 dark:border-slate-700/80 shrink-0 whitespace-nowrap transition-colors"
+            className="btn-tactile px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 text-slate-700 dark:text-slate-300 hover:text-emerald-800 dark:hover:text-emerald-300 border border-slate-200/80 dark:border-slate-700/80 shrink-0 whitespace-nowrap transition-colors font-medium"
           >
             {sec.label}
           </button>
         ))}
         <button
+          type="button"
           onClick={handleCopySummary}
-          className="btn-tactile ml-auto px-2.5 py-1 rounded-xl bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800/80 shrink-0 whitespace-nowrap flex items-center gap-1 font-sans text-[0.75rem] font-semibold"
+          className="btn-tactile ml-auto px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/80 shrink-0 whitespace-nowrap flex items-center gap-1 text-xs font-semibold"
           title="複製本篇 30 秒重點摘要"
         >
-          {copiedToast ? <CheckCheck className="w-3.5 h-3.5 text-emerald-600" /> : <Share2 className="w-3.5 h-3.5 text-amber-600" />}
+          {copiedToast ? <CheckCheck className="w-3.5 h-3.5 text-emerald-600" /> : <Share2 className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400" />}
           <span>{copiedToast ? '已複製重點！' : '分享重點'}</span>
         </button>
       </div>
 
-      {/* ── Lead Clinical Reviewer & Clinical Pearl Banner ── */}
-      {(leadExpert || page.clinical_pearl) && (
-        <div className="p-4 sm:p-5 rounded-3xl border border-amber-200/80 dark:border-amber-900/50 bg-gradient-to-br from-amber-50/60 via-white to-sky-50/40 dark:from-slate-900 dark:via-salud-dark-card dark:to-slate-950 shadow-sm space-y-2.5">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-amber-100 dark:border-slate-800 pb-2">
-            <div className="flex items-center gap-2">
-              <div className="p-1 rounded-lg bg-amber-500 text-white shadow-warm-glow">
-                <Award className="w-3.5 h-3.5" />
-              </div>
-              <span className="font-display font-bold text-xs text-amber-900 dark:text-amber-300">
-                主審專席臨床指引 · 同儕審查核准 (Oxford CEBM Level 1a)
-              </span>
-            </div>
-            {leadExpert && (
-              <span className="text-[0.75rem] font-mono font-bold px-2.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 flex items-center gap-1">
-                <CheckCircle2 className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
-                <span>{leadExpert.id} · {language === 'zh-TW' ? leadExpert.title_zh : leadExpert.title_en}</span>
-              </span>
-            )}
+      {/* ── Key Practical Takeaway (formerly fake lead reviewer banner) ── */}
+      {page.clinical_pearl && (
+        <div className="p-4 sm:p-5 rounded-2xl border border-amber-200/90 dark:border-amber-900/50 bg-amber-50/60 dark:bg-amber-950/20 space-y-1.5">
+          <div className="flex items-center gap-2 text-xs font-semibold text-amber-900 dark:text-amber-300">
+            <Lightbulb className="w-4 h-4 text-amber-700 dark:text-amber-400 shrink-0" />
+            <span>{t('landing.clinical_pearl_title')}</span>
           </div>
-          {page.clinical_pearl && (
-            <p className="text-xs text-slate-800 dark:text-slate-200 leading-relaxed font-sans italic">
-              💡 {page.clinical_pearl}
-            </p>
-          )}
+          <p className="text-sm text-slate-800 dark:text-slate-200 leading-7">
+            {page.clinical_pearl}
+          </p>
         </div>
       )}
 
-      {/* ── ⚡ 30 秒快速掌握核心重點 (30-Second Fast Takeaways Card) ── */}
-      <div id="sec-hook" className="p-4 sm:p-5 rounded-3xl border border-emerald-200 dark:border-emerald-800/60 bg-gradient-to-br from-emerald-50/80 via-teal-50/30 to-white dark:from-emerald-950/30 dark:via-salud-dark-card dark:to-slate-900 shadow-xs space-y-3">
-        <div className="flex items-center justify-between gap-2 border-b border-emerald-100 dark:border-slate-800 pb-2">
-          <span className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-800 dark:text-emerald-300">
-            <Sparkles className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+      {/* ── 30-Second Fast Takeaways Card ── */}
+      <div id="sec-hook" className="p-5 sm:p-6 rounded-2xl border border-emerald-200/90 dark:border-emerald-800/60 bg-emerald-50/55 dark:bg-emerald-950/25 space-y-3">
+        <div className="flex items-center justify-between gap-2 border-b border-emerald-200/70 dark:border-slate-800 pb-2">
+          <span className="inline-flex items-center gap-1.5 text-sm font-bold text-emerald-900 dark:text-emerald-300">
+            <Sparkles className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
             <span>30 秒掌握本頁</span>
           </span>
-          <span className="text-[0.75rem] font-mono text-slate-500">
-            臨床精華 · 實踐導向
+          <span className="text-xs text-slate-500 dark:text-slate-400">
+            核心結論 · 實踐導向
           </span>
         </div>
-        <p className="text-xs sm:text-sm text-slate-800 dark:text-slate-200 leading-relaxed font-medium">
+        <p className="text-[15px] text-slate-800 dark:text-slate-100 leading-7 font-medium">
           {page.hook}
         </p>
-        <div className="pt-1 flex flex-wrap items-center justify-between gap-2 text-xs">
-          <div className="flex items-center gap-2">
-            <span className="font-bold text-emerald-700 dark:text-emerald-400 text-xs shrink-0">可以先做</span>
+        <div className="pt-1 flex flex-wrap items-center justify-between gap-2 text-sm">
+          <div className="flex items-baseline gap-2">
+            <span className="font-semibold text-emerald-800 dark:text-emerald-300 text-xs px-2 py-0.5 rounded-full bg-white dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 shrink-0">可以先做</span>
             <span className="text-slate-700 dark:text-slate-300">{page.do_this.tier1}</span>
           </div>
           <button
+            type="button"
             onClick={handleCopySummary}
-            className="inline-flex items-center gap-1 text-[0.75rem] font-semibold text-emerald-700 dark:text-emerald-400 hover:underline"
+            className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-800 dark:text-emerald-300 hover:underline"
           >
             {copiedToast ? <CheckCheck className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
             <span>{copiedToast ? '已複製重點！' : '複製精華卡片'}</span>
@@ -457,24 +447,26 @@ export const KnowledgePage: React.FC<Props> = ({ page, onNavigatePage }) => {
               {page.kps.length} 個原子化知識點
             </span>
             <button
+              type="button"
               onClick={toggleAllGraphs}
-              className="btn-tactile px-2.5 py-1 rounded-xl border border-salud-cyan/40 bg-salud-cyan/10 hover:bg-salud-cyan/20 text-salud-cyan-800 dark:text-salud-cyan-300 text-xs font-mono font-bold flex items-center gap-1.5 transition-all shadow-xs"
-              title="一鍵展開或收合所有知識點專屬 INFO Graph"
+              className="btn-tactile px-3 py-1.5 rounded-full border border-emerald-300/80 dark:border-emerald-800 bg-emerald-50/80 dark:bg-emerald-950/40 hover:bg-emerald-100 dark:hover:bg-emerald-900/40 text-emerald-800 dark:text-emerald-300 text-xs font-semibold flex items-center gap-1.5 transition-all"
+              title="一鍵展開或收合本頁所有互動機轉圖解"
             >
-              <Sparkles className="w-3.5 h-3.5 text-salud-cyan" />
-              <span>{expandAllGraphs ? '收合全部 INFO Graph' : '展開全部 INFO Graph'}</span>
+              <Sparkles className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400" />
+              <span>{expandAllGraphs ? '收合全部機轉圖解' : '展開全部機轉圖解'}</span>
             </button>
           </div>
         </div>
 
-        <div className="space-y-3.5">
+        <div className="space-y-4">
           {page.kps.map((kp) => {
             const isExpanded = expandedKPs[kp.id] !== undefined ? expandedKPs[kp.id] : depth !== 'L1';
 
             return (
               <div
                 key={kp.id}
-                className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 shadow-sm transition-all hover:border-nature-sky-300 dark:hover:border-nature-sky-700 space-y-3"
+                id={`kp-${kp.id}`}
+                className="scroll-mt-28 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 shadow-sm transition-all hover:border-emerald-300 dark:hover:border-emerald-700 space-y-3.5"
               >
                 {/* KP Header */}
                 <div className="flex items-start justify-between gap-3">
@@ -514,33 +506,33 @@ export const KnowledgePage: React.FC<Props> = ({ page, onNavigatePage }) => {
                   </button>
                 </div>
 
-                {/* Core One-Liner (Nature Sky Tint in light mode) */}
-                <div className="p-3 rounded-xl bg-nature-sky-50/90 dark:bg-nature-sky-950/30 border border-nature-sky-200/90 dark:border-nature-sky-800/60 text-xs font-medium text-nature-sky-950 dark:text-nature-sky-200 leading-relaxed font-sans">
-                  💡 {kp.one_liner}
+                {/* Core One-Liner */}
+                <div className="p-3.5 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/25 border border-emerald-200/80 dark:border-emerald-800/60 text-sm font-medium text-emerald-950 dark:text-emerald-100 leading-relaxed">
+                  {kp.one_liner}
                 </div>
 
                 {/* Progressive Disclosure (L2 / L3 details) */}
                 {isExpanded && (
-                  <div className="space-y-3 pt-1 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-700 dark:text-slate-300">
-                    <p className="leading-relaxed">
+                  <div className="space-y-3.5 pt-2 border-t border-slate-100 dark:border-slate-800 text-sm text-slate-700 dark:text-slate-300">
+                    <p className="leading-7">
                       {kp.statement}
                     </p>
 
-                    <div className="p-3.5 rounded-xl bg-nature-green-50/90 dark:bg-nature-green-950/20 border border-nature-green-200 dark:border-nature-green-800/60 text-xs space-y-1">
-                      <strong className="text-nature-green-800 dark:text-nature-green-300 font-bold block">
-                        Why It Matters 為什麼這很重要：
+                    <div className="p-3.5 rounded-xl bg-emerald-50/60 dark:bg-emerald-950/20 border border-emerald-200/70 dark:border-emerald-800/50 text-sm space-y-1">
+                      <strong className="text-emerald-900 dark:text-emerald-300 font-semibold block text-xs">
+                        為什麼這很重要
                       </strong>
-                      <p className="text-slate-800 dark:text-slate-200 leading-relaxed">
+                      <p className="text-slate-800 dark:text-slate-200 leading-7">
                         {kp.why_it_matters}
                       </p>
                     </div>
 
                     {kp.common_misconception && (
-                      <div className="p-3.5 rounded-xl bg-amber-50/90 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800/60 text-xs space-y-1">
-                        <strong className="text-amber-800 dark:text-amber-300 font-bold block">
-                          常見誤解澄清：
+                      <div className="p-3.5 rounded-xl bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-800/60 text-sm space-y-1">
+                        <strong className="text-amber-900 dark:text-amber-300 font-semibold block text-xs">
+                          常見誤解澄清
                         </strong>
-                        <p className="text-slate-800 dark:text-slate-200 leading-relaxed">
+                        <p className="text-slate-800 dark:text-slate-200 leading-7">
                           {kp.common_misconception}
                         </p>
                       </div>
@@ -644,8 +636,8 @@ export const KnowledgePage: React.FC<Props> = ({ page, onNavigatePage }) => {
                               })}
                             </div>
                           ) : (
-                            <div className="text-[0.75rem] text-slate-500 font-mono">
-                              <span>登錄實證出處：{kp.claim_ids.join(', ') || '經專門小組定審'}</span>
+                            <div className="text-xs text-slate-500">
+                              <span>參考文獻代碼：<span className="font-mono">{kp.claim_ids.join(', ') || '詳見實證來源庫'}</span></span>
                             </div>
                           )}
                         </div>
@@ -740,24 +732,25 @@ export const KnowledgePage: React.FC<Props> = ({ page, onNavigatePage }) => {
                   </div>
                 )}
 
-                {/* Embedded KP Info Graph (1 KP : 1 Info Graph) */}
+                {/* Embedded KP Interactive Diagram */}
                 <div className="pt-2.5 border-t border-slate-100 dark:border-slate-800/80 space-y-2">
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-center justify-between gap-2">
                     <button
+                      type="button"
                       onClick={() => toggleGraph(kp.id)}
-                      className={`btn-tactile px-3 py-1.5 rounded-xl border text-xs font-mono font-bold flex items-center gap-2 transition-all ${
+                      className={`btn-tactile px-3.5 py-1.5 rounded-full border text-xs font-semibold flex items-center gap-2 transition-all ${
                         expandedGraphs[kp.id]
-                          ? 'bg-salud-cyan/20 border-salud-cyan text-salud-cyan-800 dark:text-salud-cyan-200 shadow-xs'
-                          : 'bg-slate-50 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-salud-cyan/60'
+                          ? 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-400 text-emerald-900 dark:text-emerald-200'
+                          : 'bg-slate-50 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-emerald-400'
                       }`}
                     >
-                      <Sparkles className="w-3.5 h-3.5 text-salud-cyan animate-pulse" />
-                      <span>{expandedGraphs[kp.id] ? '收合專屬 INFO Graph' : '檢視專屬 INFO Graph (AI 審查優化版)'}</span>
+                      <Sparkles className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400" />
+                      <span>{expandedGraphs[kp.id] ? '收合互動機轉圖解' : '展開互動機轉圖解'}</span>
                       {expandedGraphs[kp.id] ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
                     </button>
 
-                    <span className="hidden sm:inline-block text-[0.75rem] font-mono text-emerald-600 dark:text-emerald-400 font-semibold">
-                      ✓ 臨床機轉文獻實證核實
+                    <span className="hidden sm:inline-block text-xs text-slate-500 dark:text-slate-400">
+                      附文字對照表與步驟說明
                     </span>
                   </div>
 
@@ -1030,32 +1023,26 @@ export const KnowledgePage: React.FC<Props> = ({ page, onNavigatePage }) => {
         );
       })()}
 
-      {/* ── 11 Evidence Freshness & Governance Footer ── */}
-      <footer id="sec-gov" className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/40 space-y-3 font-mono text-[0.75rem] text-slate-600 dark:text-slate-400">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-2">
-          <span className="font-bold text-slate-800 dark:text-slate-300">{t('page.sec_11_gov')}</span>
-          <span className="text-nature-green-700 dark:text-nature-green-400 font-semibold">
-            {t('page.freshness')}：{page.evidence_freshness}
+      {/* ── 11 Editorial Notes & Disclaimer Footer ── */}
+      <footer id="sec-gov" className="p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-900/40 space-y-3 text-sm text-slate-600 dark:text-slate-400">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-2.5">
+          <span className="font-semibold text-slate-800 dark:text-slate-200">{t('page.sec_11_gov')}</span>
+          <span className="text-xs text-emerald-800 dark:text-emerald-300 font-medium">
+            {t('page.freshness')}：{page.evidence_freshness} · 更新：<span className="font-mono tabular-nums">{page.last_reviewed}</span>
           </span>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-          <div>
-            <span className="text-slate-500 block">{t('page.last_reviewed')}：</span>
-            <span className="text-slate-800 dark:text-slate-300 font-bold">{page.last_reviewed}</span>
-          </div>
-          <div>
-            <span className="text-slate-500 block">{t('page.next_review')}：</span>
-            <span className="text-slate-800 dark:text-slate-300">{page.next_review}</span>
-          </div>
-          <div>
-            <span className="text-slate-500 block">{t('page.reviewed_by')}：</span>
-            <span className="text-nature-amber-700 dark:text-nature-amber-400 font-bold">{page.reviewed_by.join(', ')}</span>
-          </div>
-        </div>
-
-        <div className="pt-2 border-t border-slate-200 dark:border-slate-800 text-[0.75rem] text-slate-500 leading-relaxed">
+        <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-400">
           {t('page.disclaimer')}
+        </p>
+
+        <div className="flex flex-wrap items-center gap-4 pt-1 text-xs font-semibold">
+          <a href="#evidence" className="text-emerald-800 dark:text-emerald-300 hover:underline underline-offset-4">
+            查看實證來源庫 →
+          </a>
+          <a href="#about" className="text-emerald-800 dark:text-emerald-300 hover:underline underline-offset-4">
+            了解本站編寫原則 →
+          </a>
         </div>
       </footer>
     </article>

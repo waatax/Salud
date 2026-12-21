@@ -3,18 +3,15 @@ import type { StrengthTab } from '../config/routes';
 export type { StrengthTab };
 
 /**
- * strengthCoachData.ts — 肌力訓練專區 (v6.7)
+ * strengthCoachData.ts — 肌力訓練專區 (v11.0)
  *
  * Section 1: TSCA 丙級肌力及體能教練證照研究。
  *
- * The outline the reader supplied is kept verbatim (module → sub-topic → bullet), then every
- * module carries (a) the evidence tables an examinee needs, (b) the module's「AI 深度研究提示」
- * and (c) a worked, source-checked answer to that prompt. Numbers follow the NSCA Essentials
- * of Strength Training and Conditioning (4th ed.) unless another source is cited, because that
- * text is the shared reference of Taiwanese strength & conditioning courses. Where the outline
- * disagreed with the reference, the correction is listed in OUTLINE_REVIEW rather than silently
- * rewritten. Course hours, fees and eligibility change per cohort, so they are phrased as
- * 「以當期簡章為準」.
+ * Every module carries the study outline, evidence tables, and source-checked practical
+ * deliverables (scenario questions, 4-week transition plan, deadlift handout, error-correction
+ * comparison table, and 15-question mock exam). Numbers follow the NSCA Essentials of Strength
+ * Training and Conditioning (4th ed.) unless another source is cited. Course hours, fees and
+ * eligibility change per cohort, so they are phrased as「以當期簡章為準」.
  */
 
 export interface StrengthSource {
@@ -67,7 +64,7 @@ export const STRENGTH_CHAPTERS: StrengthChapter[] = [
     takeaways_zh: [
       '丙級考核分「學科」（運動科學、課表設計的理解與應用）與「術科」（自己做得標準＋能教、能修正、能保護）兩部分；課程時數、費用與報考資格以當期簡章為準。',
       '五大模組的順序就是學習順序：先懂身體（模組一）→會開課表（模組二）→做得標準（模組三）→教得會、改得好（模組四）→營養與考場總體檢（模組五）。',
-      '本大綱經逐條比對 NSCA 教科書與國際立場聲明後，校正了週期化分期、糖解系統用語、爆發上膊譯名等 10 處細節；答題時建議中英文術語並列。',
+      '本大綱經逐條比對 NSCA 教科書與國際立場聲明後，校正了週期化分期、糖解系統用語、爆發上膊譯名等 9 處細節；答題時建議中英文術語並列。',
     ],
   },
   {
@@ -158,9 +155,6 @@ export interface ModuleOutline {
   title: string;
   kind: string;
   topics: OutlineTopic[];
-  prompt: string;
-  /** Set when the prompt text was repaired or reconstructed during review. */
-  promptNote?: string;
 }
 
 export const MODULE_OUTLINES: Record<Exclude<StrengthTab, 'OVERVIEW'>, ModuleOutline> = {
@@ -173,7 +167,6 @@ export const MODULE_OUTLINES: Record<Exclude<StrengthTab, 'OVERVIEW'>, ModuleOut
       { code: '1.3', title: '人體三大能量系統與代謝生理', items: ['磷酸原系統（ATP-PC）、糖解系統（乳酸系統）、有氧系統的供能特質、限制因子與恢復時間。', '不同運動專項（如：100 米短跑 vs. 籃球 vs. 馬拉松）的能量系統需求分析。'] },
       { code: '1.4', title: '阻力訓練的生理適應機制', items: ['神經系統適應（運動單位徵召、發射頻率、同步化）。', '肌肉組織適應（肌肥大、肌纖維型態轉變）與骨骼結締組織適應。'] },
     ],
-    prompt: '請扮演運動生理學教授，針對『模組一』中的『1.3 三大能量系統』進行深度專題研究。請詳細說明每個系統的生化機轉、代表運動、運動與休息比例（W:R ratio），並為 TSCA 丙級考試設計 3 題高難度的情境模擬選擇題。',
   },
   M2_PROGRAM: {
     title: '模組二：課表設計與週期化理論',
@@ -183,7 +176,6 @@ export const MODULE_OUTLINES: Record<Exclude<StrengthTab, 'OVERVIEW'>, ModuleOut
       { code: '2.2', title: '阻力訓練變數編排', items: ['訓練目標分類：肌肥大（Hypertrophy）、最大肌力（Maximum Strength）、爆發力（Power）、肌耐力（Muscular Endurance）。', '變數精確設定：強度（%1RM / RPE）、組數、次數、組間休息時間、每週頻率。'] },
       { code: '2.3', title: '基礎週期化理論與編排', items: ['傳統週期化（線性週期化）模型：準備期、第一轉換期、比賽期、第二轉換期（各期內容見下方校正版表格）。', '單次訓練課（Session）的黃金結構與動作編排順序（爆發力 → 多關節主項 → 單關節輔助 → 核心／體能）。'] },
     ],
-    prompt: '請扮演資深肌力教練，針對『模組二』中的『2.2 與 2.3』，為一名大專籃球校隊球員，設計一份為期 4 週的『第一轉換期（最大肌力轉換至爆發力）』阻力訓練課表。需包含動作名稱、組數次數（%1RM）、組間休息，並說明編排邏輯。',
   },
   M3_TECHNIQUE: {
     title: '模組三：術科技術操作與動作教學',
@@ -193,8 +185,6 @@ export const MODULE_OUTLINES: Record<Exclude<StrengthTab, 'OVERVIEW'>, ModuleOut
       { code: '3.2', title: '自由重量核心動作技術（三大項與多關節）', items: ['下肢推（Squat Pattern）：背蹲舉、前蹲舉、分腿蹲的標準技術與呼吸。', '下肢拉（Hinge Pattern）：傳統硬舉、相撲硬舉、羅馬尼亞硬舉（RDL）。', '上肢推拉（Push / Pull Pattern）：臥推、軍事推舉、槓鈴划船、引體向上。'] },
       { code: '3.3', title: '基礎爆發力訓練技術', items: ['奧林匹克舉重延伸動作：Power Clean（爆發上膊）、Hang Clean（懸垂上膊）的動作拆解與發力點（Triple Extension）。', '彈力繩、藥球與跳躍訓練（Plyometrics）的實務應用。'] },
     ],
-    prompt: '請扮演術科總考官，針對『模組三』中的『3.2 傳統硬舉（Conventional Deadlift）』，撰寫一份完美的教學講義。內容需包含：1. 起始設定（Setup）黃金標準、2. 拉起與鎖定（Lockout）的發力要領、3. 呼吸與腹壓（Valsalva maneuver）控制。',
-    promptNote: '原文「方針對」已更正為「針對」。',
   },
   M4_COACHING: {
     title: '模組四：教練執教技巧與錯誤修正',
@@ -205,7 +195,6 @@ export const MODULE_OUTLINES: Record<Exclude<StrengthTab, 'OVERVIEW'>, ModuleOut
       { code: '4.3', title: '技術退階與進階（Progression & Regression）', items: ['當運動員無法完成標準動作時，如何立刻給出合理的退階動作（如：傳統硬舉 → 架高硬舉／六角槓硬舉 → 壺鈴硬舉）。'] },
       { code: '4.4', title: '安全維護與保護技巧（Spotting）', items: ['臥推、深蹲、過頭推舉的正確保護位置、手勢與介入時機。', '爆發力動作（如 Clean）不進行人工保護的釋能（Bailing）安全觀念。'] },
     ],
-    prompt: '請扮演精準的術科指導教練，針對『模組四』中的『4.2 與 4.3 錯誤修正』，列出一個對比表格。針對：深蹲膝蓋內夾、硬舉圓背、臥推聳肩這三個常見錯誤，分別給出：1. 錯誤原因分析、2. 修正的外部口令（External Cue）、3. 兩步驟的退階（Regression）訓練方法。',
   },
   M5_EXAM: {
     title: '模組五：特殊學科主題與考試衝刺',
@@ -214,8 +203,6 @@ export const MODULE_OUTLINES: Record<Exclude<StrengthTab, 'OVERVIEW'>, ModuleOut
       { code: '5.1', title: '運動營養與體重管理', items: ['三大營養素（醣類、蛋白質、脂肪）在訓練前後的補充時機與比例。', '水分補充與電解質平衡、常見運動補給品（肌酸、咖啡因、乳清蛋白）的科學實證。'] },
       { code: '5.2', title: '術科口條與情境模擬檢定（教練 vs. 運動員）', items: ['如何有自信、條理清晰地主持一場 10 分鐘的術科測驗。', '應對考官隨機指定動作時的心理調適與標準化流程。'] },
     ],
-    prompt: '請扮演 TSCA 丙級學科命題委員，依據模組一至模組五的範圍，設計一份 15 題的單選模擬考卷（難度由易到難，包含情境題與計算題），並在考卷最後附上詳細的答案解析。',
-    promptNote: '原大綱此段提示只剩「…設計，並在考卷最後附上詳細的答案解析。」，前半段遺失；此處依上下文補完為「模擬考卷」提示，題數與題型可自行調整。5.2「標準流程流程化」已更正為「標準化流程」。',
   },
 };
 
@@ -241,12 +228,11 @@ export const OUTLINE_REVIEW = [
   { where: '1.3', original: '各系統「恢復時間」', revised: '補上數值：磷酸肌酸約 3–5 分鐘接近完全回補（最長約 8 分鐘）；血乳酸約 30–60 分鐘回到基準（主動恢復較快）；肌肝醣完全回補需 24 小時以上。', source: 'NSCA4' },
   { where: '1.2', original: '一、二、三級槓桿', revised: '補充考點：人體大多數肌肉以第三類槓桿作用（力學效益 <1），換取速度與活動範圍；提踵常被歸為第二類槓桿。', source: 'NSCA4' },
   { where: '2.2', original: '強度（%1RM / RPE）', revised: '補上 NSCA 各目標的負荷、次數、組數與休息數值，以及 RPE 與保留次數（RIR）對照（RPE 10 = RIR 0、RPE 8 = RIR 2）。', source: 'NSCA4' },
-  { where: '2.3', original: '準備期（解剖適應、肌肥大）、第一轉換期（最大肌力）、比賽期（爆發力／專項體能）', revised: 'NSCA 傳統模型：準備期＝肌肥大／肌耐力期 → 基礎肌力期；第一轉換期＝肌力／爆發力期（75–95%、2–5 次）；比賽期＝巔峰或維持；第二轉換期＝主動休息。「解剖適應」是 Bompa 模型用語，可視為準備期最前段。（模組二的 AI 提示寫「最大肌力轉換至爆發力」與此一致。）', source: 'NSCA4' },
+  { where: '2.3', original: '準備期（解剖適應、肌肥大）、第一轉換期（最大肌力）、比賽期（爆發力／專項體能）', revised: 'NSCA 傳統模型：準備期＝肌肥大／肌耐力期 → 基礎肌力期；第一轉換期＝肌力／爆發力期（75–95%、2–5 次）；比賽期＝巔峰或維持；第二轉換期＝主動休息。「解剖適應」是 Bompa 模型用語，可視為準備期最前段。', source: 'NSCA4' },
   { where: '2.2', original: '肌肥大休息時間', revised: 'NSCA 考試答案為 30 秒–1.5 分；但近年研究顯示多關節動作休息 ≥2 分鐘、維持訓練量時，肌肥大效果不輸短休息。考試依教科書，實務可彈性。', source: 'SCHOENFELD2016REST' },
   { where: '3.3', original: 'Power Clean（威力上舉）', revised: '國內教科書與教練圈多譯為「爆發上膊」（或力量上膊），Hang Clean 為「懸垂上膊」；答題時中英文並列最保險。', source: 'NSCA4' },
   { where: '3.2', original: '呼吸與腹壓（Valsalva）', revised: '補上安全限制：有訓練經驗者在結構性動作中短暫閉氣可提高軀幹剛性，但重訓時動脈壓可短暫超過 300 mmHg；高血壓未控制、心血管疾病、青光眼、疝氣、懷孕者應避免長時間閉氣。', source: 'MACDOUGALL1985' },
   { where: '4.4', original: '爆發力動作不進行人工保護', revised: '正確（NSCA）。補充：需在舉重台上使用包膠槓片、周圍淨空，並先教會運動員安全棄槓（Bailing）。', source: 'NSCA4' },
-  { where: '模組三／五 提示', original: '「方針對」、「標準流程流程化」、模組五提示前半段遺失', revised: '已分別更正為「針對」「標準化流程」，模組五提示依上下文補完為 15 題模擬考卷（見模組五）。', source: 'NSCA4' },
 ];
 
 export const STUDY_PLAN = [

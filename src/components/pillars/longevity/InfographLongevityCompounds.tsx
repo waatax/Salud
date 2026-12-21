@@ -73,7 +73,6 @@ export const InfographLongevityCompounds: React.FC = () => {
                 {selectedCompound.compound_class}
               </span>
               <EvidenceBadge grade={selectedCompound.evidence_grade} />
-              <span className="text-emerald-700 dark:text-emerald-400 font-bold">實證醫學審定 Grade A</span>
             </div>
 
             <h4 className="text-2xl font-display font-extrabold text-slate-900 dark:text-white">

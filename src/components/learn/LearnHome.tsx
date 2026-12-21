@@ -193,7 +193,7 @@ export function LearnHome() {
                   <span>健康學習工作坊</span>
                   {dueCount > 0 && <span className="home-badge is-warm">{dueCount} 堂待複習</span>}
                 </strong>
-                <span>看專家怎麼拆解生活案例，跨主題回想複習，用自己的話寫下重點</span>
+                <span>一步步拆解真實生活案例，跨主題回想複習，用自己的話整理重點</span>
               </span>
             </a>
             <a href="#learn/practice" className="home-entry">

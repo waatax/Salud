@@ -264,9 +264,9 @@ export const PersonalHealthBlueprint: React.FC = () => {
       <div className="rounded-3xl border border-amber-500/30 bg-white/80 dark:bg-slate-900/80 p-6 sm:p-8 shadow-lg backdrop-blur-md space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-5">
           <div className="space-y-1">
-            <div className="inline-flex items-center gap-2 text-xs font-mono font-bold text-amber-500 uppercase tracking-wider">
-              <Compass className="w-4 h-4 text-amber-500 animate-spin" style={{ animationDuration: '8s' }} />
-              <span>Personal Healthy Living Blueprint Assessment</span>
+            <div className="inline-flex items-center gap-2 text-xs font-semibold text-emerald-700 dark:text-emerald-400 tracking-wide">
+              <Compass className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
+              <span>個人化作息與微習慣藍圖</span>
             </div>
             <h2 className="text-xl sm:text-2xl font-display font-extrabold text-slate-900 dark:text-white">
               健康生活客製藍圖與表型評估診斷
@@ -455,15 +455,15 @@ export const PersonalHealthBlueprint: React.FC = () => {
         </div>
 
         {/* Section 1: Custom Circadian Timeline Card */}
-        <div className="rounded-3xl border border-cyan-500/30 bg-gradient-to-br from-cyan-500/10 via-slate-900/40 to-transparent p-6 sm:p-8 shadow-md">
-          <div className="flex items-center justify-between mb-4 pb-3 border-b border-slate-200 dark:border-slate-800">
+        <div className="rounded-3xl border border-teal-200/80 dark:border-teal-900/60 bg-gradient-to-br from-teal-50/70 via-white to-white dark:from-teal-950/30 dark:via-slate-900/80 dark:to-slate-900/80 p-6 sm:p-8 shadow-sm">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-200 dark:border-slate-800">
             <div className="flex items-center gap-2">
-              <Clock className="w-5 h-5 text-cyan-400" />
+              <Clock className="w-5 h-5 text-teal-700 dark:text-teal-400" />
               <h3 className="text-lg font-bold text-slate-900 dark:text-white">
-                個人專屬 24H 晝夜作息時序 (Circadian Timing Protocol)
+                個人專屬 24 小時晝夜作息時序
               </h3>
             </div>
-            <span className="text-[0.75rem] font-mono px-2.5 py-1 rounded-full bg-cyan-500/20 text-cyan-700 dark:text-cyan-300 font-bold">
+            <span className="text-xs font-mono tabular-nums px-3 py-1 rounded-full bg-teal-50 dark:bg-teal-950/60 border border-teal-200 dark:border-teal-800 text-teal-800 dark:text-teal-300 font-semibold">
               目標起床：{schedule.wakeTime} ｜ 入睡：{schedule.sleepTime}
             </span>
           </div>
@@ -532,16 +532,16 @@ export const PersonalHealthBlueprint: React.FC = () => {
         </div>
 
         {/* Section 2: Top 3 Tailored Micro-Habits Card */}
-        <div className="rounded-3xl border border-emerald-500/30 bg-gradient-to-br from-emerald-500/10 via-slate-900/40 to-transparent p-6 sm:p-8 shadow-md">
-          <div className="flex items-center justify-between mb-4 pb-3 border-b border-slate-200 dark:border-slate-800">
+        <div className="rounded-3xl border border-emerald-200/80 dark:border-emerald-900/60 bg-gradient-to-br from-emerald-50/70 via-white to-white dark:from-emerald-950/30 dark:via-slate-900/80 dark:to-slate-900/80 p-6 sm:p-8 shadow-sm">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-200 dark:border-slate-800">
             <div className="flex items-center gap-2">
-              <Zap className="w-5 h-5 text-emerald-400" />
+              <Zap className="w-5 h-5 text-emerald-700 dark:text-emerald-400" />
               <h3 className="text-lg font-bold text-slate-900 dark:text-white">
-                個人專屬 3 大高槓桿原子微習慣 (Habit Stacking Matrix)
+                個人專屬 3 大高槓桿原子微習慣
               </h3>
             </div>
-            <span className="text-[0.75rem] font-mono text-emerald-600 dark:text-emerald-400 font-bold">
-              無痛阻力 · 立即堆疊
+            <span className="text-xs text-emerald-800 dark:text-emerald-300 font-semibold">
+              低啟動阻力 · 立即堆疊
             </span>
           </div>
 
@@ -579,16 +579,16 @@ export const PersonalHealthBlueprint: React.FC = () => {
         </div>
 
         {/* Section 3: Kinetic Chain Physio Rx Card */}
-        <div className="rounded-3xl border border-rose-500/30 bg-gradient-to-br from-rose-500/10 via-slate-900/40 to-transparent p-6 sm:p-8 shadow-md">
-          <div className="flex items-center justify-between mb-4 pb-3 border-b border-slate-200 dark:border-slate-800">
+        <div className="rounded-3xl border border-rose-200/80 dark:border-rose-900/60 bg-gradient-to-br from-rose-50/60 via-white to-white dark:from-rose-950/25 dark:via-slate-900/80 dark:to-slate-900/80 p-6 sm:p-8 shadow-sm">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-200 dark:border-slate-800">
             <div className="flex items-center gap-2">
-              <Activity className="w-5 h-5 text-rose-400" />
+              <Activity className="w-5 h-5 text-rose-600 dark:text-rose-400" />
               <h3 className="text-lg font-bold text-slate-900 dark:text-white">
-                物理治療動力鏈弱點急救處方箋 (Kinetic Chain Rehabilitation)
+                物理治療動力鏈弱點重置處方
               </h3>
             </div>
-            <span className="text-[0.75rem] font-mono text-rose-600 dark:text-rose-400 font-bold">
-              EC-02 / EC-05 審定
+            <span className="text-xs text-rose-700 dark:text-rose-300 font-semibold">
+              居家安全練習
             </span>
           </div>
 
@@ -620,20 +620,20 @@ export const PersonalHealthBlueprint: React.FC = () => {
         </div>
 
         {/* Section 4: Cross-Pillar Synergy Link Card */}
-        <div className="rounded-3xl border border-purple-500/30 bg-gradient-to-br from-purple-500/10 via-slate-900/40 to-transparent p-6 sm:p-8 shadow-md">
-          <div className="flex items-center justify-between mb-3">
+        <div className="rounded-3xl border border-indigo-200/80 dark:border-indigo-900/60 bg-gradient-to-br from-indigo-50/60 via-white to-white dark:from-indigo-950/25 dark:via-slate-900/80 dark:to-slate-900/80 p-6 sm:p-8 shadow-sm">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
             <div className="flex items-center gap-2">
-              <Sparkles className="w-5 h-5 text-purple-400" />
+              <Sparkles className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
               <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
-                跨專區協同連結指引：{crossPillar.pillar}
+                跨專區延伸連結：{crossPillar.pillar}
               </h3>
             </div>
-            <span className="text-xs font-mono font-bold px-2.5 py-1 rounded-full bg-purple-500/20 text-purple-700 dark:text-purple-300">
+            <span className="text-xs font-semibold px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 text-indigo-800 dark:text-indigo-300">
               {crossPillar.actionName}
             </span>
           </div>
 
-          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+          <p className="text-sm text-slate-600 dark:text-slate-300 leading-7">
             {crossPillar.recommendation}
           </p>
         </div>

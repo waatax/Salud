@@ -21,7 +21,6 @@ export function Breadcrumb() {
     exerciseSubTab,
     learnTrackId,
     learnLessonId,
-    isCouncilEvidenceView,
     isSynergyView,
     metaView,
     go,
@@ -33,9 +32,7 @@ export function Breadcrumb() {
   const crumbs: { label: string; onClick?: () => void }[] = [];
 
   if (isSynergyView) {
-    crumbs.push({ label: zh ? '跨主題交互作用' : 'Cross-topic interactions' });
-  } else if (isCouncilEvidenceView) {
-    crumbs.push({ label: zh ? '分科實證庫' : 'Specialty evidence library' });
+    crumbs.push({ label: zh ? '跨主題健康關聯' : 'Cross-topic interactions' });
   } else {
     const pillarKey = activePillar === 'supplements' ? 'diet' : activePillar;
     const item = getPillarNav(pillarKey);

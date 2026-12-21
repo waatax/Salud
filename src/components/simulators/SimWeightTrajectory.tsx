@@ -737,7 +737,7 @@ export const SimWeightTrajectory: React.FC = () => {
         <div className="p-3.5 rounded-xl bg-slate-900/80 border border-slate-700/80 text-xs text-slate-300 flex items-start gap-3">
           <Info className="w-4 h-4 text-salud-cyan shrink-0 mt-0.5" />
           <div className="space-y-1">
-            <div className="font-bold text-salud-cyan">EC-33 體組成運動生理學家 & EC-29 減重營養師 臨床備註：</div>
+            <div className="font-bold text-salud-cyan">體組成與營養備註：</div>
             <p className="text-slate-400 text-[0.75rem] leading-relaxed">
               在缺乏肌力抗阻刺激與低蛋白質飲食下，身體會優先水解骨骼肌供應胺基酸進行糖質新生，導致減重中高達 35-40% 都是肌肉！
               這會造成「基礎代謝率崩塌」，一旦停藥食慾恢復，熱量會以 2 倍速度以純脂肪型態反彈，形成體脂率比減重前更高的惡性循環。

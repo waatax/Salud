@@ -43,7 +43,7 @@ export const FloatingReadingDock: React.FC<Props> = () => {
   return (
     <div
       data-print-hide
-      className="fixed right-2.5 sm:right-6 bottom-[calc(4.5rem+env(safe-area-inset-bottom,0px))] sm:bottom-24 lg:bottom-8 z-30 flex flex-col items-center gap-2 animate-fade-in"
+      className="fixed right-3 sm:right-6 bottom-[calc(5.75rem+env(safe-area-inset-bottom,0px))] sm:bottom-24 lg:bottom-8 z-30 flex flex-col items-center gap-2 animate-fade-in"
       role="region"
       aria-label="快速閱讀工具"
     >
@@ -73,7 +73,7 @@ export const FloatingReadingDock: React.FC<Props> = () => {
       <button
         onClick={cycleTheme}
         className="hidden 2xl:flex w-11 h-11 rounded-full bg-white/95 dark:bg-slate-900/95 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 shadow-md items-center justify-center hover:text-emerald-700 dark:hover:text-emerald-400 backdrop-blur-md btn-tactile"
-        title={`切換配色主題（當前：${currentTheme.label}，點擊切換：暗色／藍青／棕色／粉色／若葉綠）`}
+        title={`切換配色主題（當前：${currentTheme.label}，點擊切換：森夜暗色／藍青／大地棕／櫻花粉／靜葉綠）`}
         aria-label={`切換配色主題，當前：${currentTheme.label}`}
       >
         <Palette className="w-4 h-4 sm:w-5 sm:h-5 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />

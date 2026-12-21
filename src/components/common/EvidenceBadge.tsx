@@ -30,7 +30,7 @@ const GRADE_CONFIG: Record<EvidenceGrade, { bg: string; text: string; label: str
     bg: 'bg-orange-50 border-orange-300 text-orange-800 dark:bg-orange-500/15 dark:border-orange-500/40 dark:text-orange-300',
     text: 'text-orange-300',
     label: '閱讀標籤 D',
-    desc: '專家委員會共識、動物或細胞機制研究，人體臨床資料尚不充分。',
+    desc: '臨床共識、動物或細胞機制研究，人體臨床資料尚不充分。',
   },
   E: {
     bg: 'bg-slate-100 border-slate-300 text-slate-700 dark:bg-slate-500/15 dark:border-slate-500/40 dark:text-slate-300',

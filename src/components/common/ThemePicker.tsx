@@ -75,7 +75,7 @@ export const ThemePicker: React.FC<{ className?: string }> = ({ className = '' }
           role="menu"
           aria-label="配色主題"
           onKeyDown={onMenuKey}
-          className="absolute right-0 mt-2 w-64 rounded-2xl border border-emerald-900/10 dark:border-slate-700 bg-white/95 dark:bg-salud-dark-card/95 backdrop-blur-xl shadow-xl p-1.5 z-50 animate-fade-in"
+          className="absolute right-0 mt-2 w-64 rounded-2xl border border-emerald-900/12 dark:border-emerald-800/70 bg-white dark:bg-[#14221B] shadow-2xl p-1.5 z-50 animate-fade-in"
         >
           <p className="px-2.5 pt-1.5 pb-1 text-[0.75rem] font-bold tracking-wide text-slate-500 dark:text-slate-400">配色主題</p>
           {THEME_OPTIONS.map((t) => {

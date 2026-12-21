@@ -81,7 +81,6 @@ export function AppShell() {
     viewMode,
     activePageId,
     currentChapterId,
-    isCouncilEvidenceView,
     isSynergyView,
     metaView,
     highlightedPillar,
@@ -109,7 +108,7 @@ export function AppShell() {
   // 「立即上手」tips for the section on screen, rendered after the hub content. Body systems
   // render their own card (it follows the selected system); learner pages place it inside
   // their layout.
-  const onHealthPage = !metaView && !isSynergyView && !isCouncilEvidenceView;
+  const onHealthPage = !metaView && !isSynergyView;
   const tipKey: string | null = !onHealthPage
     ? null
     : activePillar === 'diet'
@@ -126,7 +125,7 @@ export function AppShell() {
   // opens halfway down because the previous page was scrolled.
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
-  }, [activePillar, learnTrackId, learnLessonId, dietView, viewMode, activePageId, metaView, isSynergyView, isCouncilEvidenceView, exerciseSubTab]);
+  }, [activePillar, learnTrackId, learnLessonId, dietView, viewMode, activePageId, metaView, isSynergyView, exerciseSubTab]);
 
   // v6.4: each page names itself in the tab, history and bookmarks.
   const chapterReading = activePillar === 'diet' && dietView === 'chapter';
@@ -134,7 +133,6 @@ export function AppShell() {
     activePillar,
     metaView,
     isSynergyView,
-    isEvidenceView: isCouncilEvidenceView,
     learnTrackId,
     learnLessonId,
     exerciseSubTab,
@@ -241,10 +239,6 @@ export function AppShell() {
               <Suspense fallback={<Loading />}>
                 <CrossPillarSynergy />
               </Suspense>
-            ) : isCouncilEvidenceView ? (
-              <Suspense fallback={<Loading />}>
-                <EvidenceLibraryPage />
-              </Suspense>
             ) : (
               <Suspense fallback={<Loading />}>
                 {activePillar === 'home' && <LearnHome />}
@@ -313,9 +307,14 @@ export function AppShell() {
         </main>
 
         {/* Desktop Context Inspector */}
-        {!metaView && !isCouncilEvidenceView && !isSynergyView && activePillar === 'diet' && dietView === 'chapter' && viewMode === 'page' && currentPage && (
+        {!metaView && !isSynergyView && activePillar === 'diet' && dietView === 'chapter' && viewMode === 'page' && currentPage && (
           <div className="hidden xl:block">
-            <ContextInspector page={currentPage} onSelectKP={() => undefined} />
+            <ContextInspector
+              page={currentPage}
+              onSelectKP={(kpId) => {
+                document.getElementById(`kp-${kpId}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              }}
+            />
           </div>
         )}
       </div>

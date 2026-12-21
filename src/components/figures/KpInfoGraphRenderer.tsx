@@ -7,10 +7,6 @@ import {
   CheckCircle2,
   Flame,
   Zap,
-  ShieldCheck,
-  ChevronDown,
-  ChevronUp,
-  Code2,
   Lightbulb,
   Copy,
   CheckCheck,
@@ -31,7 +27,6 @@ export const KpInfoGraphRenderer: React.FC<Props> = ({ kp }) => {
   const graph = getOrGenerateKpInfoGraph(kp);
 
   const [activeStepIndex, setActiveStepIndex] = useState<number | null>(0);
-  const [showPromptBlueprint, setShowPromptBlueprint] = useState<boolean>(false);
   const [showA11yTable, setShowA11yTable] = useState<boolean>(false);
   const [copiedTakeaway, setCopiedTakeaway] = useState<boolean>(false);
   const [viewMode, setViewMode] = useState<'FLOW' | 'SPECTRUM' | 'METRICS'>('FLOW');
@@ -80,124 +75,81 @@ export const KpInfoGraphRenderer: React.FC<Props> = ({ kp }) => {
   };
 
   return (
-    <div className="rounded-3xl border border-salud-cyan/40 dark:border-salud-cyan/40 bg-gradient-to-br from-salud-cyan/10 via-white dark:via-salud-dark-surface to-amber-500/5 p-4 sm:p-6 space-y-4 shadow-sm animate-fade-in transition-all">
+    <div className="rounded-2xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-slate-900/80 p-4 sm:p-6 space-y-4 shadow-sm animate-fade-in transition-all">
       {/* Header Banner */}
       <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-200 dark:border-slate-800">
         <div className="flex items-center gap-2.5">
-          <div className="p-2 rounded-xl bg-gradient-to-br from-salud-cyan/25 to-sky-500/10 text-salud-cyan border border-salud-cyan/30 shadow-xs">
+          <div className="p-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60">
             <Activity className="w-4 h-4" />
           </div>
           <div>
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="font-mono text-[0.75rem] font-extrabold text-salud-cyan px-2 py-0.5 rounded-full bg-salud-cyan/15 border border-salud-cyan/30 flex items-center gap-1">
+              <span className="text-xs font-semibold text-emerald-800 dark:text-emerald-300 px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200/80 dark:border-emerald-800/60 flex items-center gap-1">
                 <Compass className="w-3 h-3" />
-                INFO GRAPH · {graph.graph_type}
+                互動機轉圖解
               </span>
-              <h5 className="font-display font-extrabold text-xs sm:text-sm text-slate-900 dark:text-white">
+              <h5 className="font-display font-bold text-sm sm:text-base text-slate-900 dark:text-white">
                 {graph.title_zh}
               </h5>
             </div>
-            <span className="text-[0.75rem] font-mono text-slate-500 dark:text-slate-400 block mt-0.5">
+            <span className="text-xs text-slate-500 dark:text-slate-400 block mt-0.5">
               {graph.title_en}
             </span>
           </div>
         </div>
 
-        {/* Action Controls & AI Review Badge */}
+        {/* View Controls */}
         <div className="flex items-center gap-2 flex-wrap">
           {/* Mode switch */}
-          <div className="flex items-center p-0.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-[0.75rem] font-mono font-bold">
+          <div className="flex items-center p-0.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-xs font-semibold">
             <button
+              type="button"
               onClick={() => setViewMode('FLOW')}
-              className={`px-2 py-1 rounded-lg transition-all ${
+              className={`px-2.5 py-1 rounded-lg transition-all ${
                 viewMode === 'FLOW'
-                  ? 'bg-salud-cyan text-slate-950 font-extrabold shadow-xs'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                  ? 'bg-emerald-700 text-white shadow-xs'
+                  : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
-              向量路徑
+              步驟路徑
             </button>
             <button
+              type="button"
               onClick={() => setViewMode('SPECTRUM')}
-              className={`px-2 py-1 rounded-lg transition-all ${
+              className={`px-2.5 py-1 rounded-lg transition-all ${
                 viewMode === 'SPECTRUM'
-                  ? 'bg-salud-cyan text-slate-950 font-extrabold shadow-xs'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                  ? 'bg-emerald-700 text-white shadow-xs'
+                  : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
-              生化光譜
+              漸進光譜
             </button>
             <button
+              type="button"
               onClick={() => setViewMode('METRICS')}
-              className={`px-2 py-1 rounded-lg transition-all ${
+              className={`px-2.5 py-1 rounded-lg transition-all ${
                 viewMode === 'METRICS'
-                  ? 'bg-salud-cyan text-slate-950 font-extrabold shadow-xs'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                  ? 'bg-emerald-700 text-white shadow-xs'
+                  : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
-              指標對比
+              核心對照
             </button>
-          </div>
-
-          {/* AI Expert Review Badge */}
-          <div
-            className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-700 dark:text-emerald-300 font-mono text-[0.75rem] font-bold shadow-xs"
-            title={graph.ai_expert_review.optimization_notes}
-          >
-            <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" />
-            <span>AI 審核 {graph.ai_expert_review.clinical_fidelity_score}% PASSED</span>
           </div>
 
           {/* A11y Table toggle */}
           <button
+            type="button"
             onClick={() => setShowA11yTable(!showA11yTable)}
-            className="btn-tactile p-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400 text-[0.75rem] font-mono flex items-center gap-1"
-            title="切換無障礙等價資料表 (WCAG 2.2 AA)"
+            aria-expanded={showA11yTable}
+            className="btn-tactile px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-medium flex items-center gap-1"
+            title="切換文字等價資料表"
           >
-            <FileCheck2 className="w-3.5 h-3.5 text-sky-500" />
+            <FileCheck2 className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400" />
             <span className="hidden sm:inline">資料表</span>
-          </button>
-
-          {/* Prompt blueprint toggle */}
-          <button
-            onClick={() => setShowPromptBlueprint(!showPromptBlueprint)}
-            className="btn-tactile p-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white text-[0.75rem] font-mono flex items-center gap-1"
-            title="查看專業 Prompt 規格與 AI 專家審核意見"
-          >
-            <Code2 className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">Prompt 藍圖</span>
-            {showPromptBlueprint ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
           </button>
         </div>
       </div>
-
-      {/* Expandable Prompt Blueprint Drawer */}
-      {showPromptBlueprint && (
-        <div className="p-4 rounded-2xl bg-slate-900 text-slate-200 font-mono text-xs space-y-2.5 border border-slate-800 animate-fade-in shadow-inner">
-          <div className="flex items-center justify-between text-amber-400 font-bold text-[0.75rem]">
-            <span>📋 專業 Prompt 規格藍圖 (Prompt Blueprint)</span>
-            <span className="text-slate-500">審核：{graph.ai_expert_review.reviewed_by}</span>
-          </div>
-          <div className="space-y-1.5 text-[0.75rem] text-slate-300">
-            <div>
-              <span className="text-cyan-400">Context: </span>
-              {graph.prompt_blueprint.medical_context}
-            </div>
-            <div>
-              <span className="text-emerald-400">Visual Metaphor: </span>
-              {graph.prompt_blueprint.visual_metaphor}
-            </div>
-            <div>
-              <span className="text-purple-400">Cognitive Target: </span>
-              {graph.prompt_blueprint.cognitive_target}
-            </div>
-            <div>
-              <span className="text-rose-400">AI Review Notes: </span>
-              {graph.ai_expert_review.optimization_notes}
-            </div>
-          </div>
-        </div>
-      )}
 
       {/* Expandable Accessible Data Table (WCAG 2.2 AA) */}
       {showA11yTable && (
@@ -415,8 +367,8 @@ export const KpInfoGraphRenderer: React.FC<Props> = ({ kp }) => {
               <Sliders className="w-4 h-4" />
               臨床量化指標與實證對照 (Clinical Metrics & Cutoffs)
             </span>
-            <span className="text-slate-500 font-mono text-[0.75rem]">
-              {kp.id} · CEBM Level 1a
+            <span className="text-slate-500 font-mono text-xs">
+              {kp.id} · 閱讀標籤 {kp.evidence_grade}
             </span>
           </div>
 
@@ -461,7 +413,7 @@ export const KpInfoGraphRenderer: React.FC<Props> = ({ kp }) => {
                   </span>
                   <div className="flex items-center gap-1">
                     {step.value_badge && (
-                      <span className="text-[0.6875rem] font-mono px-1.5 py-0.5 rounded-full bg-white/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold border border-slate-200 dark:border-slate-700">
+                      <span className="text-[0.6875rem] font-mono px-1.5 py-0.5 rounded-full bg-white/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold border border-slate-200 dark:border-slate-700 whitespace-nowrap shrink-0">
                         {step.value_badge}
                       </span>
                     )}

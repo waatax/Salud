@@ -23,7 +23,7 @@ import {
 import { QUICK_TIPS_BY_KEY } from '../../data/learning/quickTips';
 import { buildSearchIndex, searchDocs } from '../../data/learning/searchIndex';
 
-test('strength: 6 chapters in tab order, each with quiz, ≥2 sources and ≥3 takeaways; every module has an outline and prompt', () => {
+test('strength: 6 chapters in tab order, each with quiz, ≥2 sources and ≥3 takeaways; every module has a structured outline', () => {
   assert.deepEqual(STRENGTH_CHAPTERS.map((c) => c.id), [...STRENGTH_TABS]);
   assert.equal(PILLAR_TABS.strength, STRENGTH_TABS);
   assert.deepEqual(STRENGTH_UNITS.flatMap((u) => u.chapters), [...STRENGTH_TABS]);
@@ -38,11 +38,11 @@ test('strength: 6 chapters in tab order, each with quiz, ≥2 sources and ≥3 t
   }
   for (const tab of STRENGTH_TABS.filter((t) => t !== 'OVERVIEW') as Exclude<(typeof STRENGTH_TABS)[number], 'OVERVIEW'>[]) {
     const o = MODULE_OUTLINES[tab];
-    assert.ok(o.topics.length >= 2 && o.prompt.length > 40, tab);
+    assert.ok(o.topics.length >= 2 && o.title.length > 4, tab);
   }
 });
 
-test('strength: deep-research deliverables match what each prompt asked for', () => {
+test('strength: practical deliverables are complete across all five modules', () => {
   assert.equal(M1_PRACTICE.length, 3); // 3 題高難度情境題
   assert.ok(MOCK_EXAM.length >= 15);
   for (const q of [...M1_PRACTICE.map((m) => ({ options: m.options, answer: m.answer })), ...MOCK_EXAM]) {

@@ -1,5 +1,4 @@
 import {
-  ExpertRound,
   DailyProtocolSlot,
   UltraHealthAtomicHabit,
   PhysioExercise,
@@ -7,177 +6,9 @@ import {
 } from '../types';
 
 /**
- * ── 個人超健康 Project (Personal Ultra-Health Project) 核心資料庫 ──
- * 整合 29 席跨領域專家委員會：
- * - 學習設計角色 (技術長、知識長、平台規劃長、教育專家)
- * - 醫療專家群 (內科、心臟、新陳代謝、腎臟、成癮毒理、預防醫學)
- * - 醫療知識型網紅 (科普轉譯、白話神比喻、迷思粉碎)
- * - 頂級肌力與體能教練 (漸進超負荷、5大核心動作模式)
- * - 物理治療大師 (動力鏈代償修復、關節活動度、辦公久坐自救)
- * - 5 位戰略專家 (臨床營養師、行為習慣架構師、晝夜節律權威、生物數據工程師、遊戲化體驗設計師)
+ * ── 個人健康生活與習慣養成核心資料庫 ──
+ * 整合 24 小時晝夜節律作息、原子微習慣、物理治療與肌力基礎動作與精熟技能樹。
  */
-
-export const EXPERT_ROUNDS: ExpertRound[] = [
-  {
-    round: 1,
-    title_zh: 'Round 1：底層教育架構與知識圖譜拓撲重構',
-    title_en: 'Round 1: Educational Architecture & Knowledge Graph Topology',
-    theme_zh: '打破「衛教看了就忘」的詛咒，導入精熟學習 (Mastery Learning) 與原子化知識點 (Atomic KPs)',
-    lead_experts: ['學習設計角色', '學習設計角色', '學習設計角色', '教育設計角色'],
-    core_debates_zh: [
-      '傳統健康衛教為何大眾無法吸收？核心在於資訊一次拋出太多（認知超載），且缺乏先備知識鏈與診斷反饋。',
-      '如何確保使用者不跳級嘗試危險養生法？必須像學微積分前先學代數一樣，建立知識依賴拓撲（Prerequisite Graph）。',
-      '如何檢驗使用者「真的懂機轉」而不是死記硬背？必須配置自適應微型測驗（Formative Assessment）來驗證掌握度。'
-    ],
-    breakthrough_consensus_zh: [
-      '確立「原子化知識單元 (KP)」為核心基準，每單元閱讀時間 ≤ 2 分鐘，只講透 1 個關鍵生理機制。',
-      '架設「精熟學習技能樹 (Mastery Skill Tree)」，分層為 L1 基礎認知、L2 核心機轉、L3 生活實踐、SAFETY 臨床安全閘。',
-      '使用者每掌握一個模組，即時點亮技能節點並計算掌握度星星，打造教育科技等級的正向學習反饋閉環。'
-    ],
-    methodology_outputs_zh: [
-      '個人超健康技能樹拓撲架構（涵蓋水合、油脂、酒精、運動物治、睡眠晝夜 5 大分支）',
-      '雙向先備知識驗證機制（解鎖高階動作或斷食前，必須先掌握基礎能量與電解質平衡）',
-      '30 秒即時形成性自適應反饋引擎'
-    ]
-  },
-  {
-    round: 2,
-    title_zh: 'Round 2：全人醫學機轉深化與絕對安全防護閘',
-    title_en: 'Round 2: Clinical Mechanisms & Inviolable Safety Guardrails',
-    theme_zh: '杜絕偽科學與極端偏方，為全人超健康築起 4 大無懈可擊的臨床安全防線',
-    lead_experts: ['醫療總監', '心臟內科專家', '新陳代謝專家', '腎臟電解質權威', '成癮肝膽毒理專家'],
-    core_debates_zh: [
-      '坊間養生法常提倡「多喝水沒事」、「完全不吃油」、「喝紅酒護心」，這些盲點在臨床上造成嚴重傷害。',
-      '心衰竭與透析患者盲目補水會導致急性肺水腫；極端限油會引發脂溶性維生素缺乏與膽結石；紅酒白藜蘆醇劑量過低，酒精一級致癌物卻百分之百致癌。',
-      '如何將「臨床指引」轉化為「演算法安全閘」？'
-    ],
-    breakthrough_consensus_zh: [
-      '立下 4 大不可妥協臨床安全閘：限水族群紅旗警報閘、ASCVD 等熱量換油模型、ALDH2 亞洲臉紅基因致癌禁令、運動型低血鈉 (EAH) 警示。',
-      '全系統輸出徹底廢除「虛假身體年齡評分」，所有建議必須標註證據等級 (GRADE A–E) 與生理適用邊界。',
-      '多重慢性病（三高、肝腎）跨維度交互作用審核機制，防止單一建議衝突。'
-    ],
-    methodology_outputs_zh: [
-      'Salud 臨床安全防火牆標準（Red Flag Emergency Protocol）',
-      '等熱量替代框架與食用油脂肪酸真理光譜',
-      '酒精一滴不沾減害原則與 AUDIT-C 臨床篩檢標準流'
-    ]
-  },
-  {
-    round: 3,
-    title_zh: 'Round 3：肌力體能與關節物理治療實戰動作庫',
-    title_en: 'Round 3: Strength Conditioning & Physical Therapy Movement Prescriptions',
-    theme_zh: '消滅現代人最大早逝殺手「靜態久坐」與「肌少症」，打造無痛在家即可實踐的動力鏈重置法',
-    lead_experts: ['頂級肌力與體能教練', '物理治療大師', '運動生理學專家'],
-    core_debates_zh: [
-      '久坐 8 小時的人，即使下班去跑 30 分鐘步，心血管與腰椎風險依然顯著偏高（Active Couch Potato 效應）。',
-      '很多人想運動卻「越練越痛」，是因為胸椎受限、骨盆前傾、臀肌失憶，運動時動力鏈產生嚴重代償。',
-      '如何設計「零器械、辦公室隨時可做、絕不代償」的最高性價比動作？'
-    ],
-    breakthrough_consensus_zh: [
-      '制定「辦公室久坐拯救 3 大筋膜動態重置」：開胸擴背（解胸椎鎖死）、半跪姿髖屈肌伸展（解腰肌緊繃）、蚌殼式/橋式（喚醒死臀）。',
-      '確立「超健康人體 5 大基礎動作模式」：深蹲（膝主導）、硬舉/鉸鏈（髖主導）、俯臥撐/推（上肢推）、划船/引體（上肢拉）、抗旋轉核心支撐。',
-      '每個動作嚴格標註「常見代償錯誤」與「物理治療自檢口訣」，確保安全無傷。'
-    ],
-    methodology_outputs_zh: [
-      '辦公室久坐 3 分鐘重置 Protocol',
-      '超健康 5 大動作模式進階降階指引',
-      '關節活動度 (Mobility) 動態自評手冊'
-    ]
-  },
-  {
-    round: 4,
-    title_zh: 'Round 4：科普轉譯與直覺降維——醫療網紅的白話破局',
-    title_en: 'Round 4: Intuitive Translation, Street Analogies & Myth Busting',
-    theme_zh: '將晦澀的生化反應轉化為「3 秒直覺神比喻」，正面迎戰社群偽科學與假養生偽謠言',
-    lead_experts: ['醫療知識型網紅', '健康傳播科普主筆', '醫學插畫總監'],
-    core_debates_zh: [
-      '「滲透受器刺激下視丘釋放血管加壓素引導 AQP2 囊泡嵌合」——這句話普通人聽 3 秒就關掉網頁。',
-      '如果不能用大白話講清楚，再高深的醫學機轉都無法產生真實公衛影響力。',
-      '如何做到既讓國中生聽得懂，又讓醫學系教授挑不出毛病？'
-    ],
-    breakthrough_consensus_zh: [
-      '構建「白話神比喻資料庫」：水通道蛋白 AQP2 ＝ 腎臟海關加開綠色免驗通道；低密度脂蛋白 LDL-C ＝ 裝貨的小卡車，只有氧化破損才會在血管柏油路上起火。',
-      '設計「街頭實戰避坑 10 大原則」與「迷思粉碎機 (Myth Buster Cards)」：用紅綠強烈對比直擊假健康謊言。',
-      '落實「平視、共情、不說教」的語氣風格，將焦慮轉化為日常掌控感。'
-    ],
-    methodology_outputs_zh: [
-      '白話生活化解碼器 (Plain English Decoders)',
-      '街頭迷思對決卡陣列 (Myth vs Clinical Fact)',
-      '高對比等距剖面圖解視覺指引'
-    ]
-  },
-  {
-    round: 5,
-    title_zh: 'Round 5：行為科學微習慣落地與外食族超商實戰',
-    title_en: 'Round 5: Behavioral Micro-Habits & Real-World Dining Guide',
-    theme_zh: '跨越「知道卻做不到」的鴻溝，用福格行為模型 (B=MAP) 將健康降維至 2 分鐘微行動',
-    lead_experts: ['行為科學與微習慣架構大師', '臨床營養學家', '飲食行為顧問'],
-    core_debates_zh: [
-      '要求一個天天加班的外食族「每天自己備健康餐、天天睡滿8小時、去健身房2小時」，是注定失敗的烏托邦幻想。',
-      '意志力是極易耗盡的有限資源，凡是依賴強大意志力維持的健康計畫，95% 會在 3 週內崩潰。',
-      '如何利用「微習慣錨點 (Tiny Habit Anchors)」讓健康行為如刷牙般自然發生？'
-    ],
-    breakthrough_consensus_zh: [
-      '打造「14 天個人超健康原子微習慣養成器」：每個微習慣執行時間 ≤ 2 分鐘，必須綁定既有生活錨點（如：早上腳踏下床立刻喝 300ml 水）。',
-      '制定「外食族超商與便當實戰指南」：紅黃綠燈點餐法（照妖鏡：避開勾芡、高鈉醬汁、炸皮，選原型蛋白與彩虹纖維）。',
-      '結合多巴胺即時獎勵（即時打卡 Confetti 慶祝動畫與連勝記錄），降低啟動阻力至零。'
-    ],
-    methodology_outputs_zh: [
-      '14 天個人超健康原子微習慣矩陣 (Daily 2-Minute Micro-Habits)',
-      '便利超商 / 便當自助餐紅黃綠燈點餐攻略',
-      '環境重塑防護法（視覺線索暗示與零食隱藏術）'
-    ]
-  },
-  {
-    round: 6,
-    title_zh: 'Round 6：量化自我、晝夜節律與 24H 超健康生活協議',
-    title_en: 'Round 6: Quantified Self, Chronobiology & 24h Daily Protocol',
-    theme_zh: '將多維度醫學機轉編織進「地球自轉 24 小時晝夜作息時光軸」，打造終身可運行的動態協議',
-    lead_experts: ['晝夜節律與睡眠權威', '生物數據工程師', '環境生理學專家'],
-    core_debates_zh: [
-      '水、油、運動、睡眠不應是孤立分開的碎片，它們在人體內由生物時鐘（SCN 視交叉上核）同步指揮。',
-      '早晨喝水＋戶外光照決定了當晚褪黑激素的釋放時間；午餐碳水份量決定了下午大腦清醒度與傍晚重訓力量表現。',
-      '如何為現代人設計一份「隨時間自動切換」的 24 小時動態超健康 Protocol？'
-    ],
-    breakthrough_consensus_zh: [
-      '創立「個人超健康 24 小時動態生活作息協議 (24h Daily Protocol)」：分 5 大時段（晨曦甦醒、正午蓄能、午後運動、黃昏減速、深夜修復）。',
-      '串接穿戴裝置數據指標：心率變異度 (HRV)、深層睡眠比例、晨起靜止心率，作為反饋調整作息的指南。',
-      '精確規劃皮質醇峰值、光照照射度 (Lux)、咖啡因代謝半衰期禁令線與體溫下降入睡視窗。'
-    ],
-    methodology_outputs_zh: [
-      '24 小時動態時序作息互動矩陣 (Interactive 24h Timeline Protocol)',
-      '光照與皮質醇晨峰對齊指南 (Morning Sunlight Protocol)',
-      '夜間體溫下降與睡眠驅動力優化手冊'
-    ]
-  },
-  {
-    round: 7,
-    title_zh: 'Round 7：終審整合、遊戲化沉浸式體驗與平台全體發布',
-    title_en: 'Round 7: Final Synthesis, Gamified Immersion & Universal Launch',
-    theme_zh: '29 席專家全體終審簽核，將 7 次迭代精華全面落地至 Salud 頂層架構，發布上線',
-    lead_experts: ['學習設計角色', '遊戲化 UX 專家', '醫療總監', '全體 29 席專家委員會'],
-    core_debates_zh: [
-      '如何把以上 6 輪會議產生的大量方法論，無縫整合成一個流暢、美麗、不擁擠、高互動性的旗艦產品？',
-      '使用者進入 Salud 後，如何在一分鐘內找到專屬自己的超健康起步點？',
-      '如何確保代碼品質、無障礙 WCAG 2.2 AA、多語言 (zh-TW / en-US) 與 GitHub Pages 極速載入？'
-    ],
-    breakthrough_consensus_zh: [
-      '在 Salud 頂部導航設立全新旗艦專區「✨ 個人超健康 (Ultra-Health)」，並列於人體系統、飲食、運動、睡眠。',
-      '超健康旗艦頁面收斂為 5 大沉浸式互動核心視角：\n' +
-        '  1. 🧭 個人化客製健康藍圖評估 (Personal Health Blueprint & Phenotype Assessment)\n' +
-        '  2. ⏰ 24H 個人超健康日常作息協議 (Daily Protocol Matrix)\n' +
-        '  3. 🎯 14 天原子微習慣養成器 (Atomic Habit Tracker with Confetti)\n' +
-        '  4. 🧘 物理治療與肌力體能實戰動作庫 (Physio & Movement Guide)\n' +
-        '  5. 🌳 自適應精熟技能樹 (Mastery Skill Tree)',
-      '全體 29 位專家正式具名簽核，確立「實證嚴謹、直覺好懂、極致實用、有手就能做」為 Salud 不可動搖之產品靈魂！'
-    ],
-    methodology_outputs_zh: [
-      'Salud 個人超健康旗艦中樞模組 (UltraHealthHub)',
-      '完整全平台雙語國際化與無障礙相容認證',
-      '自動化構建與 GitHub Pages 官方部署上線'
-    ]
-  }
-];
 
 export const DAILY_PROTOCOL_SLOTS: DailyProtocolSlot[] = [
   {
@@ -193,7 +24,7 @@ export const DAILY_PROTOCOL_SLOTS: DailyProtocolSlot[] = [
       '走到戶外或陽台沐浴晨光 10–15 分鐘（陰天 20 分鐘），重設下視丘 SCN 生物時鐘。',
       '若有高血壓或心血管疾病，避免清晨立刻洗冷水澡或劇烈衝刺運動。'
     ],
-    expert_advice_zh: '「晨起的第一杯水不是解口渴，而是稀釋濃縮的血漿滲透壓；清晨的光不是照明，而是給大腦發送開機指令。」—— 晝夜節律權威 & 腎臟專科醫師',
+    expert_advice_zh: '晨起的第一杯水不只是解渴，而是稀釋夜間濃縮的血漿滲透壓；清晨的自然光也不是照明，而是給大腦發送開機訊號。',
     contraindication_warning_zh: '若為洗腎透析或心臟衰竭嚴重限水患者，晨間飲水量需納入全天限額計算，不得暴飲。',
     icon_name: 'Sun'
   },
@@ -210,7 +41,7 @@ export const DAILY_PROTOCOL_SLOTS: DailyProtocolSlot[] = [
       '拒絕含糖大冰奶、奶酥厚片、油條炸物等高飽和脂肪兼精緻糖地雷。',
       '咖啡因攝取延遲至起床後 60–90 分鐘，待體內累積的腺苷自然清除，避免午後斷崖式崩潰。'
     ],
-    expert_advice_zh: '「把高碳水精緻甜食當早餐，是在逼你的胰島細胞在清晨就跑百米衝刺。」—— 新陳代謝內分泌專家',
+    expert_advice_zh: '把高精緻糖甜食當早餐，容易讓胰島在清晨就大幅拉升胰島素，帶來 10 點後的反應性疲倦。',
     icon_name: 'Coffee'
   },
   {
@@ -226,7 +57,7 @@ export const DAILY_PROTOCOL_SLOTS: DailyProtocolSlot[] = [
       '執行「辦公室胸椎旋轉伸展」，解鎖鍵盤手與駝背造成的胸椎卡死。',
       '20-20-20 法則：每 20 分鐘遠眺 20 英尺（6公尺）外 20 秒，放鬆睫狀肌。'
     ],
-    expert_advice_zh: '「久坐不是放鬆，而是在對你的髖關節與腰椎進行慢速折彎疲勞測試。」—— 物理治療大師',
+    expert_advice_zh: '久坐並不是真正的放鬆，而是讓髖關節與腰椎長時間承受靜態負荷；每 45 分鐘起身兩分鐘就能顯著中斷久坐傷害。',
     icon_name: 'Activity'
   },
   {
@@ -242,7 +73,7 @@ export const DAILY_PROTOCOL_SLOTS: DailyProtocolSlot[] = [
       '避開勾芡羹湯、炸排骨外裹厚粉、過油炒青菜（可用熱清湯稍過油）。',
       '吃飽後切忌立刻趴睡！起立輕鬆散步 10–15 分鐘，抹平餐後血糖尖峰。'
     ],
-    expert_advice_zh: '「餐後散步 10 分鐘的控糖效果，堪比吃半顆初階降糖藥物，且完全無副作用。」—— 臨床營養學家',
+    expert_advice_zh: '餐後輕鬆散步 10 分鐘，下肢大肌群就能透過非胰島素依賴通道吸收血糖，是成本最低、副作用為零的穩糖習慣。',
     icon_name: 'Utensils'
   },
   {
@@ -258,7 +89,7 @@ export const DAILY_PROTOCOL_SLOTS: DailyProtocolSlot[] = [
       '下午 14:00 起實施「咖啡因門禁」，停止飲用咖啡、濃茶與能量飲料，改喝麥茶、洋甘菊或白開水。',
       '若感睏倦，進行 15–20 分鐘閉目養神（Power Nap），勿超過 30 分鐘以免進入深睡出現睡眠慣性。'
     ],
-    expert_advice_zh: '「下午兩點後的那杯冰美式，不是借未來的精神，而是預支今晚的黃金睡眠期。」—— 睡眠醫學權威',
+    expert_advice_zh: '下午兩點後的那杯冰美式，常在數小時後悄悄壓縮今晚的深層睡眠比例。',
     icon_name: 'Clock'
   },
   {
@@ -274,7 +105,7 @@ export const DAILY_PROTOCOL_SLOTS: DailyProtocolSlot[] = [
       '運動前後補足水分，高出汗量環境下每公斤體重流失補水 1.25–1.5L，並適度補充鈉電解質。',
       '運動後 45 分鐘內補充優質蛋白質（20–30g）與適量碳水，促進肌蛋白合成 (MPS)。'
     ],
-    expert_advice_zh: '「肌肉是人體最大的血糖海綿與自帶的抗衰老裝甲，每週兩次全身阻力訓練是超健康的基石。」—— 頂級肌力與體能教練',
+    expert_advice_zh: '骨骼肌是人體最大的葡萄糖緩衝池與防跌支架，每週兩次全身阻力訓練是長期健康的基石。',
     icon_name: 'Dumbbell'
   },
   {
@@ -290,7 +121,7 @@ export const DAILY_PROTOCOL_SLOTS: DailyProtocolSlot[] = [
       '距預計入睡時間至少預留 3 小時消化空窗，嚴禁睡前重口味宵夜或高鈉泡麵。',
       '徹底貫徹「零酒精政策」：酒精雖具鎮靜催眠假象，但會摧毀後半夜 REM 快速動眼期並加劇打鼾與睡眠呼吸中止。'
     ],
-    expert_advice_zh: '「睡前的宵夜和酒精不是犒賞，是把你正在自我修復的器官拉去值夜班。」—— 成癮與肝膽毒理專家',
+    expert_advice_zh: '睡前大份量宵夜與酒精，會讓消化道與肝臟在夜間持續高負荷運作，直接干擾深睡與荷爾蒙修復。',
     icon_name: 'Moon'
   },
   {
@@ -307,7 +138,7 @@ export const DAILY_PROTOCOL_SLOTS: DailyProtocolSlot[] = [
       '睡前 1 小時停止大量灌水，僅在口乾時小口潤喉，防止夜間膀胱膨脹頻尿中斷睡眠週期。',
       '臥室室溫調至 19–22°C 涼爽舒適環境，全黑遮光簾營造絕對安靜修復空間。'
     ],
-    expert_advice_zh: '「深層睡眠是全宇宙最強大、且完全免費的抗衰老洗腦排毒療程。」—— 睡眠醫學與神經學家',
+    expert_advice_zh: '規律且充足的深層睡眠，是最自然且高效率的神經與代謝修復節律。',
     icon_name: 'Bed'
   }
 ];

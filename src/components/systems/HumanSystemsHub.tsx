@@ -164,32 +164,34 @@ export const HumanSystemsHub: React.FC<Props> = ({ initialSystemId = 'digestive'
       )}
 
       {/* ── Action Footprint: Link into Diet, Exercise & Synergy ── */}
-      <div className="p-6 rounded-3xl border border-slate-200 dark:border-slate-800 bg-gradient-to-r from-slate-100 via-white to-salud-cyan/10 dark:from-slate-900 dark:via-slate-900 dark:to-slate-950 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-        <div className="space-y-1 max-w-xl">
-          <span className="font-mono text-[0.75rem] uppercase tracking-wider text-salud-cyan font-bold block">
-            Integrated Lifestyle Medicine
+      <div className="p-6 sm:p-7 rounded-3xl border border-emerald-200/80 dark:border-emerald-900/60 bg-gradient-to-br from-emerald-50/70 via-white to-teal-50/40 dark:from-emerald-950/30 dark:via-slate-900 dark:to-slate-900 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm">
+        <div className="space-y-1.5 max-w-xl">
+          <span className="text-xs font-semibold tracking-wider text-emerald-800 dark:text-emerald-300 block">
+            延伸閱讀與生活實踐
           </span>
-          <h4 className="font-display font-bold text-sm sm:text-base text-slate-900 dark:text-white">
-            透過四大健康支柱為這套系統提供生活型態處方？
+          <h4 className="font-editorial font-bold text-base sm:text-lg text-slate-900 dark:text-white">
+            把這套系統的生理認識，延伸到日常飲食與跨主題策略
           </h4>
-          <p className="text-xs text-slate-600 dark:text-slate-400 font-sans">
-            前往【飲食營養】深入探討各營養素與營養保健，或啟動【全人跨領域處方協同引擎】查看多靶點聯動。
+          <p className="text-sm text-slate-600 dark:text-slate-400 leading-6">
+            前往「健康飲食與營養」認識關鍵營養素，或透過「跨主題健康關聯」對照飲食、運動、睡眠與壓力的整體協作。
           </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2.5 shrink-0">
           <button
+            type="button"
             onClick={() => nav.selectPillar('diet')}
-            className="btn-tactile px-4 py-2.5 rounded-2xl bg-nature-amber-500 hover:bg-nature-amber-600 text-black font-bold font-mono text-xs shadow-sm flex items-center gap-1.5"
+            className="discovery-primary"
           >
-            <Utensils className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>探索飲食營養</span>
+            <Utensils className="w-4 h-4" aria-hidden="true" />
+            <span>探索健康飲食</span>
           </button>
           <button
+            type="button"
             onClick={() => nav.openSynergy()}
-            className="btn-tactile px-4 py-2.5 rounded-2xl bg-salud-cyan hover:bg-salud-cyan/90 text-black font-bold font-mono text-xs shadow-sm flex items-center gap-1.5"
+            className="discovery-secondary"
           >
-            <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>跨領域處方協同</span>
+            <Sparkles className="w-4 h-4" aria-hidden="true" />
+            <span>跨主題健康關聯</span>
           </button>
         </div>
       </div>

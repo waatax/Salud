@@ -25,7 +25,7 @@ export const TaiwanDiningGuide: React.FC = () => {
           台灣實戰外食外送避坑紅黃綠燈指南
         </h3>
         <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-          不必餐餐自煮水煮餐！由 EC-29 減重營養師實測拆解台灣 4 大外食場景，用紅黃綠燈點餐密碼守護熱量與蛋白質。
+          不必餐餐自煮水煮餐！拆解台灣 4 大常見外食場景，用紅黃綠燈點餐原則兼顧熱量控制與蛋白質達標。
         </p>
       </div>
 
@@ -141,7 +141,7 @@ export const TaiwanDiningGuide: React.FC = () => {
       <div className="p-4 rounded-2xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs text-slate-800 dark:text-slate-200 flex items-start gap-3">
         <Lightbulb className="w-5 h-5 text-amber-500 shrink-0 mt-0.5 animate-bounce" />
         <div className="space-y-1">
-          <div className="font-bold text-slate-900 dark:text-white">EC-29 減重專科營養師 街頭避雷秘訣：</div>
+          <div className="font-bold text-slate-900 dark:text-white">外食點餐實戰秘訣：</div>
           <p className="text-slate-600 dark:text-slate-300 text-[0.75rem] leading-relaxed">
             {activeCat.dietitian_tactics_zh}
           </p>

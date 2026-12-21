@@ -43,10 +43,21 @@ import {
   Bookmark,
 } from 'lucide-react';
 
-const CHAPTER_IDS = [
+const CORE_CHAPTERS = [
   { id: 'W', label_zh: '水分與水合', label_en: 'Water & hydration', icon: Droplets, tone: 'text-sky-600 dark:text-sky-400' },
   { id: 'O', label_zh: '油脂與烹調', label_en: 'Fats & cooking', icon: Flame, tone: 'text-amber-600 dark:text-amber-400' },
   { id: 'A', label_zh: '酒精與代謝', label_en: 'Alcohol & metabolism', icon: Wine, tone: 'text-rose-600 dark:text-rose-400' },
+];
+
+const MORE_CHAPTERS = [
+  { id: 'E', label_zh: '能量與熱量', label_en: 'Energy balance' },
+  { id: 'P', label_zh: '蛋白質與肌肉', label_en: 'Protein & muscle' },
+  { id: 'C', label_zh: '碳水與纖維', label_en: 'Carbs & fiber' },
+  { id: 'S', label_zh: '糖與游離糖', label_en: 'Free sugars' },
+  { id: 'N', label_zh: '鈉鉀與血壓', label_en: 'Sodium & BP' },
+  { id: 'M', label_zh: '微量營養素', label_en: 'Micronutrients' },
+  { id: 'D', label_zh: '健康飲食模式', label_en: 'Diet patterns' },
+  { id: 'F', label_zh: '食安與標示', label_en: 'Food labels' },
 ];
 
 const DIET_SUB_ICONS: Record<string, any> = {
@@ -83,6 +94,7 @@ export const Sidebar: React.FC<{ variant?: 'desktop' | 'drawer' }> = ({ variant 
 
   const [isCollapsed, setIsCollapsed] = useState(false);
   const [expandedPillar, setExpandedPillar] = useState<HealthPillar | null>(null);
+  const [showMoreChapters, setShowMoreChapters] = useState(false);
   const [completedPages, setCompletedPages] = useState<string[]>(() => {
     try {
       const saved = localStorage.getItem('salud_completed_pages');
@@ -108,7 +120,10 @@ export const Sidebar: React.FC<{ variant?: 'desktop' | 'drawer' }> = ({ variant 
   // Auto-expand the pillar the reader is in, so its sub-pages are visible.
   useEffect(() => {
     if (nav.activePillar === 'diet' || nav.activePillar === 'exercise' || nav.activePillar === 'clinic') setExpandedPillar(nav.activePillar);
-  }, [nav.activePillar]);
+    if (nav.activePillar === 'diet' && nav.dietView === 'chapter' && MORE_CHAPTERS.some((c) => c.id === nav.currentChapterId)) {
+      setShowMoreChapters(true);
+    }
+  }, [nav.activePillar, nav.dietView, nav.currentChapterId]);
 
   const collapsed = isCollapsed && !inDrawer;
   const activePillar = nav.highlightedPillar;
@@ -199,7 +214,7 @@ export const Sidebar: React.FC<{ variant?: 'desktop' | 'drawer' }> = ({ variant 
                 </li>
               );
             })}
-            {CHAPTER_IDS.map((ch) => {
+            {CORE_CHAPTERS.map((ch) => {
               const ChIcon = ch.icon;
               const isActive = nav.activePillar === 'diet' && nav.dietView === 'chapter' && nav.currentChapterId === ch.id;
               return (
@@ -210,6 +225,31 @@ export const Sidebar: React.FC<{ variant?: 'desktop' | 'drawer' }> = ({ variant 
                   >
                     <ChIcon className={`w-3.5 h-3.5 shrink-0 ${ch.tone}`} aria-hidden="true" />
                     <span className="font-semibold text-emerald-700 dark:text-emerald-400 w-3">{ch.id}</span>
+                    <span className="truncate">{zh ? ch.label_zh : ch.label_en}</span>
+                  </button>
+                </li>
+              );
+            })}
+            <li>
+              <button
+                type="button"
+                onClick={() => setShowMoreChapters((v) => !v)}
+                aria-expanded={showMoreChapters}
+                className="w-full px-2 py-1.5 rounded-lg text-left text-[12px] font-medium text-slate-500 dark:text-slate-400 hover:text-emerald-700 dark:hover:text-emerald-300 flex items-center gap-1.5 transition-colors"
+              >
+                {showMoreChapters ? <ChevronDown className="w-3.5 h-3.5 shrink-0" aria-hidden="true" /> : <ChevronRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />}
+                <span>{zh ? `更多營養專章 (${MORE_CHAPTERS.length})` : `More chapters (${MORE_CHAPTERS.length})`}</span>
+              </button>
+            </li>
+            {showMoreChapters && MORE_CHAPTERS.map((ch) => {
+              const isActive = nav.activePillar === 'diet' && nav.dietView === 'chapter' && nav.currentChapterId === ch.id;
+              return (
+                <li key={ch.id}>
+                  <button
+                    onClick={() => nav.selectChapter(ch.id)}
+                    aria-current={isActive ? 'page' : undefined} className={subLink(isActive)}
+                  >
+                    <span className="font-mono font-semibold text-xs text-emerald-700 dark:text-emerald-400 w-4 text-center">{ch.id}</span>
                     <span className="truncate">{zh ? ch.label_zh : ch.label_en}</span>
                   </button>
                 </li>

@@ -92,68 +92,68 @@ main p { text-wrap: pretty; }
   }
 
   :root {
-    /* v9.0 default「若葉 Wakaba」: washi-paper white, matcha green ink, sora-blue and sakura
-       accents — a calm Japanese-fresh palette. Theme id stays 'light' for saved preferences. */
-    --bg: #F8F7F2;
-    --surface: #FFFFFE;
-    --card: #F1F4EE;
-    --card-subtle: #ECF4EE;
-    --border: #E2E4DA;
-    --border-hover: #96CAAA;
-    --text: #1E2621;
-    --muted: #545C54;
-    --accent: #26684D; /* Matcha ink */
-    --accent-glow: rgba(70, 150, 110, 0.18);
-    --pastel-green: #DFEFE4;
-    --pastel-green-bg: #F1F8F3;
-    --pastel-green-border: #C0E0CB;
-    --sakura: #F4C7CF;
-    --sakura-soft: #FCEEF0;
-    --sora: #BFDDEA;
-    --sora-soft: #EEF6FA;
-    --yuzu: #F6E3A6;
-    --yuzu-soft: #FDF7E3;
-    --info: #0284C7;   /* Sky Blue */
-    --warning: #D97706;
-    --danger: #DC2626;
+    /* v11.0「靜葉 Seiyō」Botanical Editorial: warm mineral washi paper, pure crisp white cards,
+       deep jade-cypress ink, and calm slate-sage neutrals. Theme id stays 'light' for saved prefs. */
+    --bg: #F7F6F1;
+    --surface: #FFFFFF;
+    --card: #EFF2EB;
+    --card-subtle: #EBF3EE;
+    --border: #E0E4DA;
+    --border-hover: #8AC1A2;
+    --text: #16201B;
+    --muted: #4E5B54;
+    --accent: #1F6B50; /* Deep Jade-Cypress */
+    --accent-glow: rgba(31, 107, 80, 0.16);
+    --pastel-green: #DCECE3;
+    --pastel-green-bg: #EFF7F2;
+    --pastel-green-border: #B8DBC7;
+    --sakura: #E3BCC4;
+    --sakura-soft: #F9EFF1;
+    --sora: #BDD9E6;
+    --sora-soft: #EDF5F9;
+    --yuzu: #E8D5A3;
+    --yuzu-soft: #FBF5E6;
+    --info: #0369A1;
+    --warning: #B45309;
+    --danger: #BE123C;
 
     /* Nature Palette Tokens in Light Mode */
-    --nature-sky: #0284C7;
+    --nature-sky: #0369A1;
     --nature-sky-bg: #F0F9FF;
     --nature-sky-border: #BAE6FD;
-    --nature-green: #46966E;
+    --nature-green: #1F6B50;
     --nature-green-bg: #ECFDF5;
     --nature-green-border: #A7F3D0;
-    --nature-amber: #059669;
-    --nature-amber-bg: #ECFDF5;
-    --nature-amber-border: #BBF7D0;
+    --nature-amber: #B45309;
+    --nature-amber-bg: #FFFBEB;
+    --nature-amber-border: #FDE68A;
 
-    /* Spec §4.4.2 Figure Tokens */
-    --fig-ink: #0F172A;
-    --fig-ink-weak: #4B5563;
+    /* Figure Tokens */
+    --fig-ink: #16201B;
+    --fig-ink-weak: #4E5B54;
     --fig-surface: #FFFFFF;
-    --fig-border: #DFE8E2;
-    --fig-series-1: #46966E;
-    --fig-series-2: #0284C7;
-    --fig-series-3: #14B8A6;
-    --fig-series-4: #8B5CF6;
-    --fig-series-5: #059669;
-    --fig-alert: #DC2626;
-    --fig-highlight: rgba(70, 150, 110, 0.12);
+    --fig-border: #DCE2D8;
+    --fig-series-1: #1F6B50;
+    --fig-series-2: #0369A1;
+    --fig-series-3: #0F766E;
+    --fig-series-4: #6D28D9;
+    --fig-series-5: #047857;
+    --fig-alert: #BE123C;
+    --fig-highlight: rgba(31, 107, 80, 0.10);
 
-    /* v4.4 Medical illustration & chart roles (validated categorical steps, light surface) */
+    /* Medical illustration & chart roles (validated categorical steps, light surface) */
     --viz-surface: #FFFFFF;
-    --viz-ink: #0F172A;
-    --viz-ink-2: #475569;
-    --viz-muted: #64748B;
-    --viz-grid: #E2E8F0;
-    --viz-baseline: #CBD5E1;
-    --viz-series-1: #2A78D6;
-    --viz-series-2: #EB6834;
-    --viz-series-3: #1BAF7A;
-    --viz-good: #0CA30C;
-    --viz-warn: #EDA100;
-    --viz-bad: #D03B3B;
+    --viz-ink: #16201B;
+    --viz-ink-2: #44534B;
+    --viz-muted: #5F6F66;
+    --viz-grid: #E2E6DE;
+    --viz-baseline: #CBD2C7;
+    --viz-series-1: #2563EB;
+    --viz-series-2: #D95B26;
+    --viz-series-3: #1F6B50;
+    --viz-good: #15803D;
+    --viz-warn: #CA8A04;
+    --viz-bad: #BE123C;
     /* Anatomy palette: bone, disc, nerve, cord, soft tissue */
     --anat-bone: #EFE6D2;
     --anat-bone-edge: #A8977A;
@@ -168,60 +168,60 @@ main p { text-wrap: pretty; }
   }
 
   .dark {
-    /* Dark Mode: Deep Forest Obsidian & Bioluminescent Mint (Soothes eye strain) */
-    --bg: #0A110E;
-    --surface: #101B15;
-    --card: #15231C;
-    --card-subtle: #1A2D23;
-    --border: #1E3429;
-    --border-hover: #2E5240;
-    --text: #F1F6F3;
-    --muted: #95A8A0;
-    --accent: #34D399; /* Luminescent Mint Green */
-    --accent-glow: rgba(52, 211, 153, 0.25);
-    --pastel-green: #064E3B;
+    /* Dark Mode: Deep Obsidian Pine & Soft Botanical Mint (serene night reading) */
+    --bg: #0B120F;
+    --surface: #111C17;
+    --card: #16241D;
+    --card-subtle: #1B2C23;
+    --border: #23372C;
+    --border-hover: #355845;
+    --text: #EFF5F2;
+    --muted: #98AAA0;
+    --accent: #4ADEA5;
+    --accent-glow: rgba(74, 222, 165, 0.22);
+    --pastel-green: #0B3B2B;
     --pastel-green-bg: rgba(16, 185, 129, 0.12);
-    --pastel-green-border: rgba(52, 211, 153, 0.3);
-    --info: #38BDF8;   /* Sky Blue */
-    --warning: #FB923C;
-    --danger: #EF4444;
+    --pastel-green-border: rgba(74, 222, 165, 0.28);
+    --info: #38BDF8;
+    --warning: #FBBF24;
+    --danger: #F87171;
 
     /* Nature Palette Tokens in Dark Mode */
     --nature-sky: #38BDF8;
     --nature-sky-bg: rgba(14, 165, 233, 0.12);
     --nature-sky-border: rgba(56, 189, 248, 0.3);
-    --nature-green: #34D399;
-    --nature-green-bg: rgba(16, 185, 129, 0.15);
-    --nature-green-border: rgba(52, 211, 153, 0.35);
-    --nature-amber: #34D399;
-    --nature-amber-bg: rgba(16, 185, 129, 0.12);
-    --nature-amber-border: rgba(52, 211, 153, 0.3);
+    --nature-green: #4ADEA5;
+    --nature-green-bg: rgba(16, 185, 129, 0.14);
+    --nature-green-border: rgba(74, 222, 165, 0.32);
+    --nature-amber: #FBBF24;
+    --nature-amber-bg: rgba(245, 158, 11, 0.12);
+    --nature-amber-border: rgba(251, 191, 36, 0.28);
 
-    /* Spec §4.4.2 Figure Tokens in Dark Mode */
-    --fig-ink: #F1F6F3;
-    --fig-ink-weak: #95A8A0;
-    --fig-surface: #15231C;
-    --fig-border: #1E3429;
-    --fig-series-1: #34D399;
+    /* Figure Tokens in Dark Mode */
+    --fig-ink: #EFF5F2;
+    --fig-ink-weak: #98AAA0;
+    --fig-surface: #16241D;
+    --fig-border: #23372C;
+    --fig-series-1: #4ADEA5;
     --fig-series-2: #38BDF8;
     --fig-series-3: #2DD4BF;
     --fig-series-4: #A78BFA;
-    --fig-series-5: #10B981;
-    --fig-alert: #EF4444;
-    --fig-highlight: rgba(52, 211, 153, 0.15);
+    --fig-series-5: #34D399;
+    --fig-alert: #F87171;
+    --fig-highlight: rgba(74, 222, 165, 0.14);
 
-    --viz-surface: #15231C;
-    --viz-ink: #F1F6F3;
-    --viz-ink-2: #C3CFC9;
-    --viz-muted: #95A8A0;
-    --viz-grid: #22392D;
-    --viz-baseline: #33503F;
-    --viz-series-1: #3987E5;
-    --viz-series-2: #D95926;
-    --viz-series-3: #199E70;
-    --viz-good: #0CA30C;
-    --viz-warn: #C98500;
-    --viz-bad: #E66767;
+    --viz-surface: #16241D;
+    --viz-ink: #EFF5F2;
+    --viz-ink-2: #C5D2CB;
+    --viz-muted: #98AAA0;
+    --viz-grid: #243A2F;
+    --viz-baseline: #345242;
+    --viz-series-1: #60A5FA;
+    --viz-series-2: #FB923C;
+    --viz-series-3: #34D399;
+    --viz-good: #4ADE80;
+    --viz-warn: #FBBF24;
+    --viz-bad: #F87171;
     --anat-bone: #CDBF9F;
     --anat-bone-edge: #8C7B5E;
     --anat-disc: #4F86B8;
@@ -234,22 +234,22 @@ main p { text-wrap: pretty; }
     --anat-figure: #D6E2DC;
   }
 
-  /* v5.0 colour themes — Tailwind slate / emerald / teal and the salud.light surface tokens
+  /* Colour themes — Tailwind slate / emerald / teal and the salud.light surface tokens
      resolve to these channels, so one data-theme attribute re-skins every page. */
 
   :root {
-    /* 若葉: warm washi greys, matcha greens, mizu-iro (water blue) teals. */
-    --slate-50: 250 249 245; --slate-100: 243 243 237; --slate-200: 228 230 221; --slate-300: 207 210 199; --slate-400: 158 164 152; --slate-500: 110 118 108; --slate-600: 82 90 82; --slate-700: 60 68 61; --slate-800: 40 47 42; --slate-900: 26 32 28; --slate-950: 13 18 15;
-    --emerald-50: 241 248 243; --emerald-100: 223 239 228; --emerald-200: 192 224 203; --emerald-300: 142 204 172; --emerald-400: 92 180 138; --emerald-500: 60 152 112; --emerald-600: 50 126 92; --emerald-700: 38 104 77; --emerald-800: 31 84 64; --emerald-900: 27 68 53; --emerald-950: 14 40 31;
-    --teal-50: 240 248 250; --teal-100: 220 239 243; --teal-200: 188 222 230; --teal-300: 142 197 210; --teal-400: 95 167 186; --teal-500: 62 140 162; --teal-600: 46 115 136; --teal-700: 38 93 111; --teal-800: 33 76 90; --teal-900: 29 63 75; --teal-950: 15 39 48;
-    --sl-bg: 248 247 242;
-    --sl-surface: 255 255 254;
-    --sl-card: 241 244 238;
-    --sl-cardSubtle: 236 244 238;
-    --sl-border: 226 228 218;
-    --sl-borderHover: 150 202 170;
-    --sl-muted: 84 92 84;
-    --sl-text: 30 38 33;
+    /* 靜葉若葉: warm mineral paper neutrals, deep jade-cypress greens, mist-teal accents. */
+    --slate-50: 249 249 246; --slate-100: 242 243 238; --slate-200: 225 228 219; --slate-300: 202 207 196; --slate-400: 148 157 148; --slate-500: 100 111 103; --slate-600: 76 88 80; --slate-700: 54 65 58; --slate-800: 34 44 38; --slate-900: 22 32 27; --slate-950: 11 18 15;
+    --emerald-50: 240 247 243; --emerald-100: 220 237 228; --emerald-200: 185 220 202; --emerald-300: 132 194 164; --emerald-400: 82 166 128; --emerald-500: 47 142 104; --emerald-600: 38 122 90; --emerald-700: 31 107 80; --emerald-800: 24 86 64; --emerald-900: 20 68 51; --emerald-950: 11 40 30;
+    --teal-50: 239 247 249; --teal-100: 217 236 241; --teal-200: 182 218 227; --teal-300: 134 190 204; --teal-400: 86 158 178; --teal-500: 52 132 154; --teal-600: 38 109 130; --teal-700: 31 89 107; --teal-800: 26 73 88; --teal-900: 22 60 72; --teal-950: 12 37 46;
+    --sl-bg: 247 246 241;
+    --sl-surface: 255 255 255;
+    --sl-card: 239 242 235;
+    --sl-cardSubtle: 235 243 238;
+    --sl-border: 224 228 218;
+    --sl-borderHover: 138 193 162;
+    --sl-muted: 78 91 84;
+    --sl-text: 22 32 27;
   }
 
   :root[data-theme="ocean"] {
@@ -384,18 +384,16 @@ main p { text-wrap: pretty; }
   transform: scale(0.97);
 }
 
-/* Warm glow & glassmorphic utilities */
+/* Frosted surface utility (respects light & dark mode cleanly) */
 .glass-panel {
-  background: rgba(15, 23, 20, 0.85);
+  background: rgba(255, 255, 255, 0.90);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--border);
 }
 
-.light .glass-panel {
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+.dark .glass-panel {
+  background: rgba(17, 28, 23, 0.88);
   border: 1px solid var(--border);
 }
 

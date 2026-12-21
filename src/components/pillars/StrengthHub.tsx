@@ -55,15 +55,15 @@ export const StrengthHub: React.FC = () => (
       title: '肌力訓練：TSCA 丙級肌力及體能教練證照研究',
       lead: (
         <>
-          把丙級證照的研究大綱整理成 6 章課程：<strong>運動科學、課表與週期化、術科技術、執教與錯誤修正、營養與考場衝刺</strong>。
-          每個模組都附上可複製的 AI 深度研究提示，以及逐條對照 NSCA 教科書與國際立場聲明的研究成果。
+          把丙級證照的考綱整理成 6 章課程：<strong>運動科學、課表與週期化、術科技術、執教與錯誤修正、營養與考場衝刺</strong>。
+          全系列逐條對照 NSCA 教科書與國際立場聲明，並附上實戰課表、動作講義與模擬考卷。
         </>
       ),
       helps: ['看懂三大能量系統與運動休息比', '照著 NSCA 變數表開出課表', '學會硬舉講義與三大錯誤修正', '用 15 題模擬考卷做總體檢'],
       stats: [
-        { value: '5', label: '大模組＋大綱深度校訂' },
+        { value: '5', label: '大模組＋考綱對照校訂' },
         { value: '15', label: '題模擬考卷＋3 題情境題' },
-        { value: '10', label: '處大綱校正與補充' },
+        { value: '9', label: '處關鍵術語校正與補充' },
       ],
       actions: (goTo) => (
         <>
@@ -94,6 +94,6 @@ export const StrengthHub: React.FC = () => (
         { hash: 'supplements', label: '保健食品的證據', hint: '肌酸、咖啡因、蛋白粉' },
       ],
     }}
-    disclaimer="本專區依據 NSCA《Essentials of Strength Training and Conditioning》第 4 版、ACSM 與 ISSN 立場聲明及同儕審查文獻編寫，作為備考與教育用途；TSCA 丙級課程時數、費用、報考資格與考試細則以授證單位當期簡章為準。訓練前如有疾病或傷痛，請先諮詢醫師或物理治療師。最後審閱：2026 年 11 月。"
+    disclaimer="本專區依據 NSCA《Essentials of Strength Training and Conditioning》第 4 版、ACSM 與 ISSN 立場聲明及同儕審查文獻編寫，作為備考與教育用途；TSCA 丙級課程時數、費用、報考資格與考試細則以授證單位當期簡章為準。訓練前如有疾病或傷痛，請先諮詢醫師或物理治療師。最後更新：2026 年 12 月。"
   />
 );

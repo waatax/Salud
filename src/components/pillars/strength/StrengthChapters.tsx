@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Bot, Check, ClipboardCopy, ListChecks, Microscope, ScrollText } from 'lucide-react';
+import { ListChecks, Microscope, ScrollText } from 'lucide-react';
 import {
   MODULE_OUTLINES,
   EXAM_FORMAT,
@@ -45,13 +45,12 @@ import {
 } from '../../../data/strengthCoachData';
 import { DataTable } from '../../common/pro/DataTable';
 import { Callout } from '../../common/pro/Blocks';
-import { copyText } from '../../../utils/copyText';
 
 /**
- * StrengthChapters — chapter bodies for the 肌力訓練 hub (v6.7).
+ * StrengthChapters — chapter bodies for the 肌力訓練 hub (v11.0).
  *
  * Every module chapter follows the same rhythm so an examinee always knows where they are:
- *   研究大綱 (the outline as supplied) → 核心知識表 → AI 深度研究提示 (copyable) → 深度研究成果.
+ *   考綱重點 → 核心知識表 → 專題講義與實戰練習.
  */
 
 const P: React.FC<{ children: React.ReactNode }> = ({ children }) => (
@@ -99,42 +98,10 @@ const OutlineCard: React.FC<{ tab: Exclude<StrengthTab, 'OVERVIEW'> }> = ({ tab 
   );
 };
 
-/** 💡 AI 深度研究提示 — shown verbatim with a copy button, followed by the worked answer. */
-const AiPromptCard: React.FC<{ tab: Exclude<StrengthTab, 'OVERVIEW'> }> = ({ tab }) => {
-  const o = MODULE_OUTLINES[tab];
-  const [copied, setCopied] = useState(false);
-  const onCopy = async () => {
-    if (await copyText(o.prompt)) {
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1800);
-    }
-  };
-  return (
-    <section aria-label="AI 深度研究提示" className="rounded-2xl border border-violet-200 dark:border-violet-900/60 bg-violet-50/60 dark:bg-violet-950/20 p-4 sm:p-5 space-y-2.5">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2 text-[15px] font-bold text-violet-900 dark:text-violet-200">
-          <Bot className="w-5 h-5" aria-hidden="true" />
-          AI 深度研究提示
-        </div>
-        <button
-          type="button"
-          onClick={onCopy}
-          className="no-print inline-flex items-center gap-1.5 rounded-lg border border-violet-300 dark:border-violet-700 px-2.5 py-1 text-[12.5px] font-semibold text-violet-900 dark:text-violet-200 hover:bg-violet-100 dark:hover:bg-violet-900/40"
-        >
-          {copied ? <Check className="w-3.5 h-3.5" aria-hidden="true" /> : <ClipboardCopy className="w-3.5 h-3.5" aria-hidden="true" />}
-          {copied ? '已複製' : '複製提示'}
-        </button>
-      </div>
-      <blockquote className="border-l-4 border-violet-400 dark:border-violet-600 pl-3 text-[14px] leading-7 text-slate-800 dark:text-slate-200">「{o.prompt}」</blockquote>
-      {o.promptNote && <p className="text-[12.5px] text-violet-800/90 dark:text-violet-300/90">校訂：{o.promptNote}</p>}
-    </section>
-  );
-};
-
 const ResultHeader: React.FC<{ title: string }> = ({ title }) => (
   <div className="flex items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-2">
-    <Microscope className="w-5 h-5 text-sky-700 dark:text-sky-400" aria-hidden="true" />
-    <h3 className="text-lg font-display font-bold text-slate-900 dark:text-white">深度研究成果：{title}</h3>
+    <Microscope className="w-5 h-5 text-emerald-700 dark:text-emerald-400" aria-hidden="true" />
+    <h3 className="text-lg font-display font-bold text-slate-900 dark:text-white">{title}</h3>
   </div>
 );
 
@@ -250,7 +217,7 @@ export const StrengthOverview: React.FC = () => (
     />
     <section className="space-y-3" aria-label="大綱深度確認">
       <H3 icon={<ListChecks className="w-5 h-5 text-sky-700 dark:text-sky-400" aria-hidden="true" />}>研究大綱深度確認：校訂與補充</H3>
-      <P>研究大綱的架構完整、順序合理（學科 → 實務 → 術科 → 執教 → 衝刺）。逐條比對 NSCA 教科書與國際立場聲明後，以下 10 處需要校正或補充，各模組內容已依校訂版撰寫：</P>
+      <P>研究大綱的架構完整、順序合理（學科 → 實務 → 術科 → 執教 → 衝刺）。逐條比對 NSCA 教科書與國際立場聲明後，以下 9 處需要校正或補充，各模組內容已依校訂版撰寫：</P>
       <DataTable
         columns={[
           { key: 'where', header: '位置', className: 'min-w-[70px]' },
@@ -274,7 +241,7 @@ export const StrengthOverview: React.FC = () => (
       rowKey={(r) => r.week}
     />
     <Callout kind="tip" title="怎麼使用每一章">
-      <p>每個模組章節都依同一個順序：<strong>研究大綱 → 核心知識表 → AI 深度研究提示 → 深度研究成果</strong>。提示可一鍵複製，貼到你慣用的 AI 工具做延伸研究；本站的成果已逐條對照文獻，可當作答案的比對基準。</p>
+      <p>每個模組章節都依同一個順序：<strong>研究大綱 → 核心知識表 → 專題講義與實戰練習</strong>。所有數值與術科要領均對照 NSCA 教科書與國際立場聲明整理，讀完後可直接用各章情境題與模擬考卷檢驗掌握度。</p>
     </Callout>
   </div>
 );
@@ -378,9 +345,8 @@ export const StrengthM1: React.FC = () => (
       rows={ADAPTATIONS}
       rowKey={(r) => r.type}
     />
-    <AiPromptCard tab="M1_SCIENCE" />
     <section className="space-y-4">
-      <ResultHeader title="三大能量系統專題與 3 題高難度情境題" />
+      <ResultHeader title="專題實戰：三大能量系統情境題（3 題）" />
       <P>
         生化機轉、代表運動與運動休息比已整理於表 2-5、2-6。考試最常見的陷阱有三：把乳酸當成疲勞元兇、忽略有氧系統在短時間全力運動中的貢獻、以及用錯 W:R。
         下面 3 題就是針對這三個陷阱設計的情境題，作答後會立即顯示解析。
@@ -458,9 +424,8 @@ export const StrengthM2: React.FC = () => (
       rows={SESSION_ORDER}
       rowKey={(r) => r.step}
     />
-    <AiPromptCard tab="M2_PROGRAM" />
     <section className="space-y-4">
-      <ResultHeader title="大專籃球員 4 週第一轉換期課表" />
+      <ResultHeader title="課表實作範例：大專籃球員 4 週第一轉換期課表" />
       <DataTable
         title="表 3-6　每週 3 次、第 4 週減量"
         caption="格式：組數 × 次數 @%1RM。跳躍與藥球動作以最大速度完成，不做到力竭。"
@@ -547,9 +512,8 @@ export const StrengthM3: React.FC = () => (
       rows={PLYO}
       rowKey={(r) => r.tool}
     />
-    <AiPromptCard tab="M3_TECHNIQUE" />
     <section className="space-y-4">
-      <ResultHeader title="傳統硬舉教學講義" />
+      <ResultHeader title="術科教學講義：傳統硬舉" />
       <div className="grid gap-3 lg:grid-cols-3">
         {DEADLIFT_HANDOUT.map((s) => (
           <article key={s.title} className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-4 space-y-2">
@@ -644,9 +608,8 @@ export const StrengthM4: React.FC = () => (
       rowKey={(r) => r.lift}
       rowTone={(r) => (r.lift.startsWith('爆發力') ? 'warn' : undefined)}
     />
-    <AiPromptCard tab="M4_COACHING" />
     <section className="space-y-4">
-      <ResultHeader title="三大錯誤對比修正表" />
+      <ResultHeader title="執教實戰：三大常見錯誤對比修正表" />
       <DataTable
         columns={[
           { key: 'error', header: '錯誤', className: 'min-w-[100px]' },
@@ -723,7 +686,6 @@ export const StrengthM5: React.FC = () => (
       </div>
       <p className="text-[13px]">緊張時先深呼吸、說出「我先說明這個動作的目的」爭取整理時間；講錯就直接更正，考官看重的是安全意識與邏輯，而不是零失誤。</p>
     </Callout>
-    <AiPromptCard tab="M5_EXAM" />
     <section className="space-y-4">
       <ResultHeader title="TSCA 丙級學科模擬考卷（15 題）" />
       <P>題目涵蓋五大模組，由易到難，包含兩題計算題。全部作答後展開最下方的「答案與詳細解析」對答案。</P>
