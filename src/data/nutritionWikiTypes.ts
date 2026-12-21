@@ -6,6 +6,7 @@ export const NUTRITION_WIKI_CATEGORIES = {
   foods: { label: '食物與飲品', short: '全食物、咖啡、發酵飲品' },
   labels: { label: '標示與用藥安全', short: '健康食品許可、包裝與交互作用' },
   habits: { label: '飲食與生活', short: '減脂、斷食、跑步、飲酒與習慣' },
+  claims: { label: '傳言查核', short: '群組訊息、網路說法與證據對照' },
 } as const;
 
 export type NutritionWikiCategory = keyof typeof NUTRITION_WIKI_CATEGORIES;
@@ -27,7 +28,8 @@ export interface NutritionWikiEntry {
   sources: WikiLink[];
   related?: WikiLink[];
   slides?: number[];
-  table?: { caption: string; columns: string[]; rows: string[][] };
+  /** textCells: render value cells as prose instead of monospaced figures. */
+  table?: { caption: string; columns: string[]; rows: string[][]; textCells?: boolean };
 }
 
 export function nutritionWikiHash(id?: string): string {

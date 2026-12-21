@@ -149,3 +149,28 @@ test('nutrition wiki: ingredient aliases resolve locally and in site search', ()
   }
   assert.deepEqual(filterNutritionWiki('水飛薊', 'performance'), []);
 });
+
+test('nutrition wiki: health claim checks carry verifiable sources and are searchable', () => {
+  const claims = NUTRITION_WIKI_ENTRIES.filter((entry) => entry.category === 'claims');
+  assert.ok(claims.length >= 12, `expected >=12 claim checks, got ${claims.length}`);
+  for (const entry of claims) {
+    assert.match(entry.status, /^查核/, entry.id + ' status names the verdict');
+    assert.ok(entry.sources.length >= 2, entry.id + ' needs >=2 sources');
+    for (const source of entry.sources) assert.match(source.href, /^https:\/\//, entry.id + ' ' + source.href);
+    assert.ok(entry.related?.some((link) => link.href === '#' + nutritionWikiHash('claim-check-guide')) || entry.id === 'claim-check-guide', entry.id);
+  }
+  const guide = claims.find((entry) => entry.id === 'claim-check-guide');
+  assert.ok(guide?.table?.rows.every((row) => row.length === guide.table?.columns.length));
+
+  const docs = buildSearchIndex();
+  for (const [query, id] of [
+    ['伊維菌素', 'ivermectin-covid'],
+    ['年年春', 'glyphosate'],
+    ['巴拉刈', 'diquat'],
+    ['紅棕櫚油', 'cooking-oils'],
+    ['肌少症', 'collagen-sarcopenia'],
+  ]) {
+    assert.ok(filterNutritionWiki(query, 'claims').some((entry) => entry.id === id), query);
+    assert.ok(searchDocs(docs, query, 8).some((doc) => doc.target === nutritionWikiHash(id)), query);
+  }
+});

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import {
   ArrowLeft, ArrowRight, BookOpen, ClipboardList, Dumbbell, ExternalLink,
-  FlaskConical, HeartPulse, Leaf, Pill, Salad, Search, ShieldCheck, X,
+  FlaskConical, HeartPulse, Leaf, Pill, Salad, Search, SearchCheck, ShieldCheck, X,
 } from 'lucide-react';
 import {
   filterNutritionWiki, NUTRITION_WIKI_ENTRIES, NUTRITION_WIKI_FEATURED,
@@ -17,7 +17,7 @@ const categories = Object.entries(NUTRITION_WIKI_CATEGORIES) as [
 ][];
 const categoryIcons = {
   nutrients: Pill, performance: Dumbbell, gut: Leaf, wellness: FlaskConical,
-  foods: Salad, labels: ShieldCheck, habits: HeartPulse,
+  foods: Salad, labels: ShieldCheck, habits: HeartPulse, claims: SearchCheck,
 };
 const categoryCounts = Object.fromEntries(categories.map(([id]) => [id, filterNutritionWiki('', id).length]));
 const indexHref = '#' + nutritionWikiHash();
@@ -87,7 +87,7 @@ function EntryArticle({ entry }: { entry: NutritionWikiEntry }) {
                   {entry.table.rows.map(([name, ...values]) => (
                     <tr key={name} className="odd:bg-stone-50 dark:odd:bg-slate-800/60">
                       <th scope="row" className="p-3 font-medium">{name}</th>
-                      {values.map((value, index) => <td key={entry.table?.columns[index + 1]} className="p-3 font-mono">{value}</td>)}
+                      {values.map((value, index) => <td key={entry.table?.columns[index + 1]} className={entry.table?.textCells ? 'p-3 leading-relaxed' : 'p-3 font-mono'}>{value}</td>)}
                     </tr>
                   ))}
                 </tbody>
