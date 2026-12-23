@@ -345,6 +345,14 @@ export function buildSearchIndex(): SearchDoc[] {
       keywords: '三高 高血壓 高血糖 高血脂 體重 內臟脂肪 胰島素阻抗 糖尿病 ApoB 膽固醇 三酸甘油酯 722 血壓 血管硬化 CKM 心臟 腦中風',
     },
     {
+      id: 'topic:cold-weather',
+      group: '主題',
+      title: '天氣冷與疾病：高血壓、心臟病、中風怎麼預防',
+      subtitle: '冬天血壓為什麼升高、寒流時的警訊、起床洗澡運動怎麼做，以及 COPD、流感、雷諾氏現象等',
+      target: 'cardiometabolic/COLD_WEATHER',
+      keywords: '天氣冷 冬天 冬季 寒流 低溫 寒冷 冷氣團 保暖 溫差 室溫 18度 高血壓 心臟病 心血管 心肌梗塞 心衰竭 中風 主動脈剝離 心房顫動 猝死 泡澡 洗澡 熱休克 流感 COPD 氣喘 雷諾氏 手腳冰冷 失溫 一氧化碳 暖暖包 cold weather winter',
+    },
+    {
       id: 'topic:monster-strength-endurance',
       group: '運動專項',
       title: '最大肌力 × 肌耐力科學專題（怪獸訓練與何立安博士實證觀點）',

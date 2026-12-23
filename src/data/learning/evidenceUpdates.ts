@@ -29,6 +29,16 @@ export const EVIDENCE_UPDATES: EvidenceUpdate[] = [
     caveat_zh: '資料來自美國成人自述，無法推估台灣盛行率，也無法僅靠時數診斷失眠。',
     url: 'https://www.cdc.gov/nchs/products/databriefs/db559.htm', related_hash: 'sleep',
   },
+  {
+    id: 'UPD-2026-COLD-BP',
+    date: '2026-10', category: 'heart', org: '日本高血壓學會季節性血壓管理共識',
+    title_zh: '冬天血壓會升高：室溫也是血壓管理的一部分',
+    what_changed_zh: '日本高血壓學會發表季節性血壓管理的實務共識，把室內溫度、家中溫差與居住環境納入評估，也提醒夏天要留意血壓過低與脫水。',
+    what_it_means_zh: '入秋就開始規律記錄居家血壓，在溫暖的房間量。夏天曾減藥的人，帶著紀錄和醫師確認冬天的劑量。',
+    numbers: [{ label_zh: '居家收縮壓冬夏差距（2020 年統合分析）', value: '約 6 mmHg' }, { label_zh: 'WHO 建議冬季室溫', value: '至少 18°C' }],
+    caveat_zh: '這是專家共識，提高室溫能否減少心肌梗塞或中風，還沒有大型隨機試驗證實。藥量調整仍由醫師決定。',
+    url: 'https://doi.org/10.1038/s41440-026-02826-y', related_hash: 'cardiometabolic/COLD_WEATHER',
+  },
   // ── Heart & circulation ──────────────────────────────────────────────
   {
     id: 'UPD-2026-LIPID',

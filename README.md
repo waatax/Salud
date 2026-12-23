@@ -4,7 +4,7 @@
 
 [![Deploy to GitHub Pages](https://github.com/waatax/Salud/actions/workflows/deploy.yml/badge.svg)](https://github.com/waatax/Salud/actions/workflows/deploy.yml)
 [![Live Site](https://img.shields.io/badge/Live_Site-waatax.github.io%2FSalud-1F6B50?style=flat&logo=github)](https://waatax.github.io/Salud/)
-[![Version](https://img.shields.io/badge/Version-v11.0.0-1F6B50)](https://github.com/waatax/Salud)
+[![Version](https://img.shields.io/badge/Version-v11.1.0-1F6B50)](https://github.com/waatax/Salud)
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 ---
@@ -35,7 +35,7 @@
 
 3. **身體與健康目標 (`#systems`, `#cardiometabolic`, `#obesity`, `#longevity`, `#ultrahealth`)**
    - **人體系統 (`#systems`)**：8 大人體系統（消化、呼吸、神經、心血管、內分泌、免疫、骨骼肌肉、泌尿腎臟），包含 48 種常見疾病、40 項預防方案與互動式 SVG 機轉圖解。
-   - **三高與心血管 (`#cardiometabolic`)**：居家 722 血壓、ApoB／Lp(a)／殘餘膽固醇、CAC 與 CKM 症候群。
+   - **三高與心血管 (`#cardiometabolic`)**：居家 722 血壓、ApoB／Lp(a)／殘餘膽固醇、CAC 與 CKM 症候群，以及 **天氣冷與疾病專章**（高血壓、心臟病、中風、主動脈剝離與其他冬季疾病）。
    - **體重管理・增肌減脂 (`#obesity`)**：熱力學與去脂體重保護、台灣外食紅黃綠燈指南、抗肥胖處方隨機對照試驗（STEP / SURMOUNT / SELECT）與猛健樂完整指南。
    - **健康老化 (`#longevity`)** 與 **習慣養成 (`#ultrahealth`)**：24 小時晝夜作息協議、14 天微習慣養成與居家動力鏈動作庫。
 

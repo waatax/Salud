@@ -25,6 +25,7 @@ export const DISCOVERY_TOPICS: DiscoveryTopic[] = [
   { id: 'sleep', category: 'daily', title: '睡好，讓身體休息', description: '生理時鐘、咖啡因、失眠與打呼的線索。', hash: 'sleep', icon: 'moon', tone: 'violet' },
   { id: 'checkup', category: 'prevention', title: '看懂健檢上的紅字', description: '先懂數字的意思，再知道該問什麼。', hash: 'checkup', icon: 'report', tone: 'rose' },
   { id: 'cardio', category: 'prevention', title: '一起認識血壓、血糖、血脂', description: '量測、生活調整與醫療追蹤，一步步理解。', hash: 'cardiometabolic/THREE_HIGHS', icon: 'heart', tone: 'rose' },
+  { id: 'cold', category: 'prevention', title: '天氣冷，保護心臟與血管', description: '寒流時的血壓、警訊與保暖，從起床到洗澡一步步做。', hash: 'cardiometabolic/COLD_WEATHER', icon: 'heart', tone: 'sky' },
   { id: 'weight', category: 'prevention', title: '體重以外的健康', description: '肌肉、體脂、飲食與減重治療的利弊。', hash: 'obesity', icon: 'scale', tone: 'amber' },
   { id: 'water', category: 'daily', title: '喝水與電解質', description: '理解口渴、補水與需要個別調整的情況。', hash: 'W', icon: 'droplets', tone: 'sky' },
   { id: 'oil', category: 'daily', title: '選油與烹調', description: '認識脂肪酸，用對照圖理解換油。', hash: 'O', icon: 'food', tone: 'amber' },

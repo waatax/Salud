@@ -1171,6 +1171,7 @@ export type CardiometabolicSubTab =
   | 'THREE_HIGHS'
   | 'LIPIDS_APOB'
   | 'BP_722'
+  | 'COLD_WEATHER'
   | 'ATHERO_CAC'
   | 'METSYN_CKM'
   | 'CALCULATORS';

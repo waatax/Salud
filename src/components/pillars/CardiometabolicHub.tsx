@@ -13,6 +13,7 @@ import {
 import { CardiometabolicSubTab } from '../../types';
 import { EvidenceBadge } from '../common/EvidenceBadge';
 import { ThreeHighsEntry, ThreeHighsGuide } from './cardiometabolic/ThreeHighsGuide';
+import { ColdWeatherGuide } from './cardiometabolic/ColdWeatherGuide';
 import { HubHero } from '../common/HubHero';
 import { HubTabBar, type HubTabGroup } from '../common/HubTabBar';
 import { HUB_PRIMERS } from '../../data/hubPrimers';
@@ -31,6 +32,7 @@ import {
   Scale,
   Syringe,
   ClipboardCheck,
+  Snowflake,
 } from 'lucide-react';
 
 const CARDIO_TAB_GROUPS: HubTabGroup<CardiometabolicSubTab>[] = [
@@ -45,6 +47,7 @@ const CARDIO_TAB_GROUPS: HubTabGroup<CardiometabolicSubTab>[] = [
     label: '單項深入',
     tabs: [
       { id: 'BP_722', label: '722 居家血壓', icon: Activity },
+      { id: 'COLD_WEATHER', label: '天氣冷與疾病', icon: Snowflake },
       { id: 'LIPIDS_APOB', label: '血脂與 ApoB', icon: Pill },
       { id: 'METSYN_CKM', label: '代謝症候群與 CKM', icon: Scale },
       { id: 'ATHERO_CAC', label: '動脈硬化與鈣化', icon: Layers },
@@ -106,6 +109,9 @@ export const CardiometabolicHub: React.FC = () => {
           <button type="button" onClick={() => setActiveTab('BP_722')} className="btn-tactile inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-emerald-500 px-4 py-2 text-sm font-semibold text-emerald-900 hover:bg-emerald-50 dark:text-emerald-200 dark:hover:bg-emerald-950/40">
             <Activity className="h-4 w-4" aria-hidden="true" />722 居家血壓
           </button>
+          <button type="button" onClick={() => setActiveTab('COLD_WEATHER')} className="btn-tactile inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-sky-500 px-4 py-2 text-sm font-semibold text-sky-900 hover:bg-sky-50 dark:text-sky-200 dark:hover:bg-sky-950/40">
+            <Snowflake className="h-4 w-4" aria-hidden="true" />天氣冷怎麼護心
+          </button>
           <button type="button" onClick={() => setActiveTab('CALCULATORS')} className="btn-tactile inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800">
             <Calculator className="h-4 w-4" aria-hidden="true" />血脂與血壓試算工具
           </button>
@@ -119,6 +125,9 @@ export const CardiometabolicHub: React.FC = () => {
 
       {/* ── Three-highs guide ── */}
       {activeTab === 'THREE_HIGHS' && <ThreeHighsGuide />}
+
+      {/* ── Cold weather guide ── */}
+      {activeTab === 'COLD_WEATHER' && <ColdWeatherGuide />}
 
       {/* ── Sub-Tab 1: OVERVIEW ── */}
       {activeTab === 'OVERVIEW' && (
@@ -277,6 +286,9 @@ export const CardiometabolicHub: React.FC = () => {
               指引正式全面下修高血壓標準至 <strong className="text-emerald-800 dark:text-emerald-300">130/80 mmHg</strong>，並以「居家血壓 722
               法則」作為最優先診斷與處方依據。
             </p>
+            <a href="#cardiometabolic/COLD_WEATHER" className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-emerald-900 underline underline-offset-2 dark:text-emerald-200">
+              <Snowflake className="h-4 w-4" aria-hidden="true" />冬天血壓變高怎麼辦？看天氣冷與疾病專章
+            </a>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
