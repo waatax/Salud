@@ -39,6 +39,16 @@ export const EVIDENCE_UPDATES: EvidenceUpdate[] = [
     caveat_zh: '這是專家共識，提高室溫能否減少心肌梗塞或中風，還沒有大型隨機試驗證實。藥量調整仍由醫師決定。',
     url: 'https://doi.org/10.1038/s41440-026-02826-y', related_hash: 'cardiometabolic/COLD_WEATHER',
   },
+  {
+    id: 'UPD-2025-CHOKING',
+    date: '2025-10', category: 'heart', org: '美國心臟協會 2025 年心肺復甦與急救指引',
+    title_zh: '噎到急救改了：先拍背 5 下，再推腹 5 下',
+    what_changed_zh: '2020 年以來第一次全面改版。清醒的成人與兒童噎到時，拍背 5 下與腹部推擠 5 下交替進行。嬰兒則是拍背 5 下，與單手掌根壓胸 5 下交替，不做腹部推擠。',
+    what_it_means_zh: '很多人只學過推腹（哈姆立克法）。現在請把「先彎腰拍背」加進去。失去反應時，撥 119 並開始壓胸。',
+    numbers: [{ label_zh: '成人與兒童', value: '拍背 5＋推腹 5' }, { label_zh: '未滿 1 歲', value: '拍背 5＋壓胸 5' }],
+    caveat_zh: '這是美國指引，台灣民眾版教材可能還在更新。孕婦或手環抱不住的人，把推腹改成推胸。',
+    url: 'https://newsroom.heart.org/news/updated-cpr-guidelines-tackle-choking-response-opioid-related-emergencies-and-a-revised-chain-of-survival', related_hash: 'skills/choking',
+  },
   // ── Heart & circulation ──────────────────────────────────────────────
   {
     id: 'UPD-2026-LIPID',

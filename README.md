@@ -4,14 +4,20 @@
 
 [![Deploy to GitHub Pages](https://github.com/waatax/Salud/actions/workflows/deploy.yml/badge.svg)](https://github.com/waatax/Salud/actions/workflows/deploy.yml)
 [![Live Site](https://img.shields.io/badge/Live_Site-waatax.github.io%2FSalud-1F6B50?style=flat&logo=github)](https://waatax.github.io/Salud/)
-[![Version](https://img.shields.io/badge/Version-v11.1.0-1F6B50)](https://github.com/waatax/Salud)
+[![Version](https://img.shields.io/badge/Version-v11.2.0-1F6B50)](https://github.com/waatax/Salud)
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 ---
 
+## ✨ v11.2 更新重點（2026-12）
+
+- **健康實作手冊 (`#skills`)**：19 項能動手做的健康技能（急救 7、身體自我檢查 7、居家監測 4、體能自測 1）。每項都有可點選的身體構造圖、步驟、對照表、常見錯誤、小測驗與來源。
+- **邊做邊用的工具**：CPR 節拍器、分段計時器、阿姆斯勒方格、坐站與單腳站自測、血糖與發燒下一步、每週聆聽上限、可列印的隨身用藥卡。
+- **急症彈窗**：最先列出最常見的危及生命狀況，並連到圖解步驟。
+
 ## ✨ v11.0 更新重點（2026-12）
 
-- **知識架構四層收斂**：全站 24 個主題與全 11 篇營養專章收斂為清楚平衡的四層導覽結構——「開始學習 → 生活四大基礎 → 身體與健康目標 → 症狀就醫與照護」，消除單項孤立分組與重複入口。
+- **知識架構四層收斂**：全站主題與全 11 篇營養專章收斂為清楚平衡的四層導覽結構——「開始學習 → 生活四大基礎 → 身體與健康目標 → 症狀就醫與照護」，消除單項孤立分組與重複入口。
 - **全面移除對外介面中的內部開發機制**：清除了面向讀者的 AI 提示詞卡片、虛擬角色簽核標記、內部迭代會議紀錄與檢核儀表板；內容品質驗證留於專案內部自動化測試與 CI 檢核。
 - **「靜葉 Seiyō」編輯風格視覺升級**：全面重新校準色彩、對比與中文字體排印（溫潤紙白 `#F7F6F1` 配深翡翠綠 `#1F6B50`、深松墨暗色模式 `#0B120F`），修正淺色模式下的深色背景跑版，提升知識頁、實證索引與作息藍圖的長文閱讀體驗。
 
@@ -21,9 +27,10 @@
 
 全站所有導覽介面（頂欄、側邊欄、行動底欄、麵包屑與全站搜尋）皆由單一設定檔 `src/config/navigation.ts` 驅動：
 
-1. **開始學習 (`#home`, `#learn`, `#start`, `#checkup`, `#updates`, `#glossary`)**
+1. **開始學習 (`#home`, `#learn`, `#skills`, `#start`, `#checkup`, `#updates`, `#glossary`)**
    - **學習首頁**：從生活問題直接搜尋，或依 6 大真實目標沿三步路徑閱讀。
    - **8 條學習路徑・65 堂白話小課**：涵蓋健康素養、認識身體、飲食、運動、睡眠與壓力、健檢解讀、慢性病預防與健康老化；支援互動工作坊（`#learn/mastery`）、情境閃卡（`#learn/practice`）與間隔複習。
+   - **健康實作手冊 (`#skills`)**：急救、自我檢查、居家監測與體能自測，附人體地圖與計時工具；練習紀錄只存在本機。
    - **看懂健檢報告 (`#checkup`)**：23 項常見檢驗白話解讀、本機數值快查與台灣公費篩檢時程。
    - **最新實證 (`#updates`)** 與 **健康小辭典 (`#glossary`)**。
 

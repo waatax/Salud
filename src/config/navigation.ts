@@ -23,6 +23,7 @@ import {
   Hospital,
   Dumbbell,
   Pill,
+  Hand,
   LucideIcon,
 } from 'lucide-react';
 import { HealthPillar } from '../types';
@@ -111,6 +112,19 @@ export const PILLAR_NAV: PillarNavItem[] = [
     mobile: false,
     short_zh: '啟動',
     short_en: 'Start',
+  },
+  {
+    id: 'skills',
+    hash: 'skills',
+    icon: Hand,
+    label_zh: '健康實作手冊',
+    label_en: 'Skills handbook',
+    blurb_zh: '急救·自我檢查',
+    blurb_en: 'First aid · self-care',
+    group: 'start',
+    mobile: true,
+    short_zh: '實作',
+    short_en: 'Skills',
   },
   {
     id: 'checkup',

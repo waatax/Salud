@@ -21,6 +21,7 @@ export interface DiscoveryTopic {
 export const DISCOVERY_TOPICS: DiscoveryTopic[] = [
   { id: 'diet', category: 'daily', title: '健康飲食與營養重點', description: '我的餐盤、六大營養素與地中海／DASH 飲食法，從每一餐開始。', hash: 'diet', icon: 'food', tone: 'emerald' },
   { id: 'supplements', category: 'daily', title: '特別營養品與科學補給品', description: '胺基酸/蛋白質、一水肌酸、維他命、纖維素與藥物交互實證。', hash: 'supplements', icon: 'pill', tone: 'teal' },
+  { id: 'skills', category: 'prevention', title: '健康實作手冊：急救與自我檢查', description: 'CPR、噎到、燒燙傷，到看牙、看腳、測體能，照著圖做一次。', hash: 'skills', icon: 'shield', tone: 'rose' },
   { id: 'exercise', category: 'daily', title: '找到喜歡的運動', description: '從快走到肌力訓練，理解強度與恢復。', hash: 'exercise', icon: 'move', tone: 'sky' },
   { id: 'sleep', category: 'daily', title: '睡好，讓身體休息', description: '生理時鐘、咖啡因、失眠與打呼的線索。', hash: 'sleep', icon: 'moon', tone: 'violet' },
   { id: 'checkup', category: 'prevention', title: '看懂健檢上的紅字', description: '先懂數字的意思，再知道該問什麼。', hash: 'checkup', icon: 'report', tone: 'rose' },

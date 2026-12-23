@@ -62,6 +62,7 @@ const EvidenceUpdatesPage = lazy(() => import('../learn/EvidenceUpdatesPage').th
 const CheckupGuide = lazy(() => import('../learn/CheckupGuide').then((m) => ({ default: m.CheckupGuide })));
 const StarterPlanPage = lazy(() => import('../learn/StarterPlanPage').then((m) => ({ default: m.StarterPlanPage })));
 const GlossaryPage = lazy(() => import('../learn/GlossaryPage').then((m) => ({ default: m.GlossaryPage })));
+const SkillsHub = lazy(() => import('../skills/SkillsHub').then((m) => ({ default: m.SkillsHub })));
 const SimulatorsModal = lazy(() => import('../common/SimulatorsModal').then((m) => ({ default: m.SimulatorsModal })));
 const LearningBackpackModal = lazy(() => import('../common/LearningBackpackModal').then((m) => ({ default: m.LearningBackpackModal })));
 
@@ -247,6 +248,7 @@ export function AppShell() {
                 {activePillar === 'updates' && <EvidenceUpdatesPage />}
                 {activePillar === 'checkup' && <CheckupGuide />}
                 {activePillar === 'glossary' && <GlossaryPage />}
+                {activePillar === 'skills' && <SkillsHub />}
                 {activePillar === 'systems' && <HumanSystemsHub />}
                 {activePillar === 'ultrahealth' && <UltraHealthHub />}
                 {activePillar === 'obesity' && <ObesityHub />}

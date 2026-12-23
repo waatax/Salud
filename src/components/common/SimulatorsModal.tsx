@@ -20,6 +20,8 @@ import {
   AlertOctagon,
   ArrowRight,
   Calculator,
+  HeartPulse,
+  PersonStanding,
 } from 'lucide-react';
 import { useNavigation } from '../../context/NavigationContext';
 import { useModal } from '../../context/ModalContext';
@@ -196,6 +198,26 @@ const ALL_SIMULATORS: SimulatorItem[] = [
     icon: Gauge,
     tone: 'text-sky-600 bg-sky-50 dark:bg-sky-950/40 border-sky-200 dark:border-sky-800',
     badges: ['TSOC 台灣指引', '連續 7 天', '血壓判讀'],
+  },
+  {
+    id: 'sim-cpr',
+    category: 'cardio_metabolism',
+    title_zh: 'CPR 節拍器',
+    desc_zh: '每分鐘 110 下，跟著聲音壓 2 分鐘，並看懂按壓與 AED 貼片位置。',
+    hash: 'skills/cpr',
+    icon: HeartPulse,
+    tone: 'text-rose-600 bg-rose-50 dark:bg-rose-950/40 border-rose-200 dark:border-rose-800',
+    badges: ['急救', '110 下／分', '附構造圖'],
+  },
+  {
+    id: 'sim-fitness',
+    category: 'exercise',
+    title_zh: '居家體能自測',
+    desc_zh: '30 秒坐站與單腳站 10 秒，對照同年齡參考值。',
+    hash: 'skills/fitness',
+    icon: PersonStanding,
+    tone: 'text-emerald-600 bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800',
+    badges: ['腿力', '平衡', '60 歲以上參考值'],
   },
   {
     id: 'sim-audit-c',

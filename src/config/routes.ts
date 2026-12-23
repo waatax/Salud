@@ -6,6 +6,7 @@ import {
   CardiometabolicSubTab,
   SleepSubTab,
 } from '../types';
+import type { SkillId } from '../data/skills/types';
 
 /**
  * routes.ts — the one place a URL hash is turned into a destination (v4.0).
@@ -20,6 +21,7 @@ import {
  *   start                              → 4-week starter plan
  *   learn[/<track>[/<lesson>]]         → learning tracks
  *   updates | checkup | glossary       → learner reference pages
+ *   skills[/<skill>]                   → hands-on skills handbook
  *   systems[/<system>[/<section>]]     → body systems
  *   <pillar>[/<TAB>]                   → pillar hub, optional tab (incl. spine/<CHAPTER>)
  *   exercise/<discipline> (+ aliases)  → sport discipline
@@ -76,6 +78,7 @@ export const DISCIPLINE_HASH: Record<SportsDiscipline, string> = {
 
 /** Pillars whose hash is simply their id, optionally followed by a tab segment. */
 const SIMPLE_PILLARS: HealthPillar[] = [
+  'skills',
   'start',
   'systems',
   'ultrahealth',
@@ -100,6 +103,8 @@ const SIMPLE_PILLARS: HealthPillar[] = [
 
 const PILLAR_ALIASES: Record<string, HealthPillar> = {
   'ultra-health': 'ultrahealth',
+  'first-aid': 'skills',
+  handbook: 'skills',
   'anti-aging': 'longevity',
   cardio: 'cardiometabolic',
   breathwork: 'mental',
@@ -402,6 +407,13 @@ export const SUPPLEMENTS_TABS: readonly SupplementsTab[] = [
   'ANTIOXIDANT_LIVER',
 ];
 
+/** 健康實作手冊 (v11.2). Kept in step with SKILLS by skills.test.ts, so routing does not load the content. */
+export const SKILL_IDS: readonly SkillId[] = [
+  'cpr', 'choking', 'bleeding', 'burn', 'heat', 'anaphylaxis', 'seizure',
+  'teeth', 'eye', 'ear', 'skin', 'foot', 'pelvic', 'hands',
+  'medicine', 'inhaler', 'glucose', 'fever', 'fitness',
+];
+
 export const PILLAR_TABS: Partial<Record<HealthPillar, readonly string[]>> = {
   ultrahealth: ULTRAHEALTH_TABS,
   obesity: OBESITY_TABS,
@@ -418,6 +430,7 @@ export const PILLAR_TABS: Partial<Record<HealthPillar, readonly string[]>> = {
   mindbody: MINDBODY_TABS,
   ltc: LTC_TABS,
   strength: STRENGTH_TABS,
+  skills: SKILL_IDS,
 };
 
 /** Second hash segment when the current hash starts with `prefix/`, e.g. the tab id. */

@@ -37,6 +37,7 @@ export const HOME_QUICK_QUESTIONS: { label: string; query: string }[] = [
 export const HOME_STARTERS: (HomeLink & { icon: HomeIconKey; hint: string })[] = [
   { label: '看懂健檢報告的紅字', hint: '輸入數字，看落在哪個範圍', hash: 'checkup', icon: 'report' },
   { label: '不舒服，該看哪一科？', hint: '從症狀找到合適的門診', hash: 'clinic/by/symptom', icon: 'care' },
+  { label: '健康實作手冊', hint: '急救、自我檢查，照圖做一次', hash: 'skills', icon: 'care' },
   { label: '4 週健康啟動計畫', hint: '每週一件做得到的小事', hash: 'start', icon: 'move' },
 ];
 

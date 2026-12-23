@@ -1,6 +1,7 @@
 import React from 'react';
 import { Modal } from './Modal';
 import { useLanguage } from '../../i18n';
+import { EMERGENCY_SIGNS } from '../../data/skills/emergencySigns';
 import { AlertOctagon, PhoneCall, ShieldAlert, HeartCrack, Droplets, Wine, Activity } from 'lucide-react';
 
 interface Props {
@@ -19,7 +20,21 @@ export const EmergencyModal: React.FC<Props> = ({ isOpen, onClose }) => {
       subtitle={t('emergency.stop_flow')}
       maxWidth="4xl"
     >
-      <div className="space-y-4 font-sans text-xs max-h-[70vh] overflow-y-auto pr-1">
+      <div className="space-y-4 font-sans text-sm max-h-[70vh] overflow-y-auto pr-1">
+        {/* Most common life threats first; each links to its step-by-step skill page. */}
+        <section aria-labelledby="em-first" className="space-y-2 rounded-xl border-2 border-red-600 bg-white p-4 dark:bg-slate-900">
+          <h3 id="em-first" className="text-base font-bold text-red-800 dark:text-red-300">出現任何一項，立刻撥 119</h3>
+          <ul className="grid gap-2 sm:grid-cols-2">
+            {EMERGENCY_SIGNS.map((s) => (
+              <li key={s.sign} className="rounded-lg bg-red-50 p-3 text-sm leading-relaxed text-red-950 dark:bg-red-950/30 dark:text-red-100">
+                <strong className="block">{s.sign}</strong>
+                <span>{s.first}</span>
+                {s.hash && <a href={`#${s.hash}`} onClick={onClose} className="mt-1 flex min-h-[44px] items-center font-semibold underline underline-offset-2">看步驟與圖解：{s.linkLabel}</a>}
+              </li>
+            ))}
+          </ul>
+        </section>
+
         {/* 1. Acute Alcohol Poisoning (Spec §16.2 NEW in v0.3) */}
         <div className="p-4 rounded-xl border-2 border-red-500 bg-red-100/90 dark:bg-red-950/40 space-y-2 text-red-900 dark:text-red-100 shadow-md">
           <div className="flex items-center gap-2 text-red-700 dark:text-red-300 font-bold text-sm">
@@ -77,10 +92,10 @@ export const EmergencyModal: React.FC<Props> = ({ isOpen, onClose }) => {
             <span>4. 熱中暑（Heat Stroke）高致死率急症</span>
           </div>
           <p className="leading-relaxed font-sans">
-            高溫環境下體溫飆升超過 40°C，<strong>全身皮膚乾熱突然停止排汗、意識混亂、胡言亂語或倒地昏迷</strong>。
+            高溫環境下體溫飆升超過 40°C，<strong>意識混亂、胡言亂語、抽搐或倒地昏迷</strong>。皮膚可能又乾又熱，運動引起的也可能仍大量流汗，不能只看有沒有汗。
           </p>
           <p className="text-orange-800 dark:text-orange-200 font-medium">
-            急救動作：移至陰涼處，全身噴水開電扇蒸發散熱、冰敷頸部/腋下動脈，並即刻撥打 119。
+            急救動作：即刻撥打 119，同時移至陰涼處全身降溫。能安全浸泡就泡冷水，否則持續潑水、搧風，並冰敷頸部、腋下與鼠蹊部。意識不清時不要餵水。
           </p>
         </div>
 

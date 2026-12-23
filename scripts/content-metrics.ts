@@ -73,6 +73,7 @@ import { CANONICAL_KNOWLEDGE_PACK_82 } from '../src/knowledge/atoms/pack82';
 import { CANONICAL_THRESHOLDS } from '../src/knowledge/thresholds/thresholdRegistry';
 import { CANONICAL_TERMINOLOGY_REGISTRY } from '../src/knowledge/terms/terminology';
 import { LEARNING_TRACKS } from '../src/data/learning/tracks';
+import { SKILLS } from '../src/data/skills';
 import { ALL_QUICK_TIPS } from '../src/data/learning/quickTips';
 import { ALL_STARTER_TASKS } from '../src/data/learning/starterPlan';
 
@@ -204,6 +205,16 @@ modules.push(
   }),
   measure('learn', '學習路徑', {
     lessons: LEARNING_TRACKS.flatMap((t) => t.lessons),
+  }),
+  // One unit = one separately rendered teaching item, as elsewhere. Look-up tables count as one
+  // chart each (not per row); tools, titles and drills are not counted.
+  measure('skills', '健康實作手冊', {
+    anatomy: SKILLS.flatMap((s) => s.parts),
+    steps: SKILLS.flatMap((s) => s.steps),
+    mistakes: SKILLS.flatMap((s) => s.mistakes),
+    red_flags: SKILLS.flatMap((s) => s.flags),
+    quizzes: SKILLS.map((s) => s.quiz),
+    tables: SKILLS.map((s) => s.table),
   }),
   measure('tips', '立即上手實用技巧', {
     tips: ALL_QUICK_TIPS.map(({ section, ...tip }) => tip),

@@ -283,6 +283,7 @@ export type HealthPillar =
   | 'mindbody'
   | 'ltc'
   | 'strength'
+  | 'skills'
   | 'clinic';
 
 // ── Human Organ Systems Types (主頁人體系統總覽) ──

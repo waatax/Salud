@@ -11,6 +11,7 @@ const groups = [
       ['#learn', '學習路徑（65 課）', 'Learning tracks'],
       ['#learn/mastery', '健康學習工作坊', 'Mastery workshop'],
       ['#learn/practice', '情境練習與閃卡', 'Scenarios and flashcards'],
+      ['#skills', '健康實作手冊', 'Skills handbook'],
       ['#start', '4 週健康啟動計畫', '4-week starter plan'],
       ['#glossary', '健康小辭典', 'Health glossary'],
     ],

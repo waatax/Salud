@@ -21,10 +21,12 @@ import { CLINIC_SEARCH_DOCS } from '../clinical/searchLite.generated';
 import { DRUG_NUTRIENT_INTERACTIONS } from '../supplementsDeepData';
 import { NUTRITION_WIKI_ENTRIES } from '../nutritionWiki';
 import { NUTRITION_WIKI_CATEGORIES, nutritionWikiHash } from '../nutritionWikiTypes';
+import { SKILLS } from '../skills';
 import { expandLay, splitWho } from './layTerms';
 
 export type SearchGroup =
   | '實用技巧'
+  | '實作技能'
   | '課程'
   | '主題'
   | '營養補給品'
@@ -57,6 +59,7 @@ export interface SearchDoc {
 }
 
 export const GROUP_ORDER: SearchGroup[] = [
+  '實作技能',
   '課程',
   '實用技巧',
   '營養補給品',
@@ -138,6 +141,12 @@ export function buildSearchIndex(): SearchDoc[] {
         keywords: `${l.key_points_zh.join(' ')} ${l.do_today_zh.join(' ')} ${l.myth_zh?.myth ?? ''}`,
       });
     }
+  }
+
+  // 健康實作手冊 (v11.2)
+  docs.push({ id: 'topic:skills', group: '實作技能', title: '健康實作手冊：急救、自我檢查與居家監測', subtitle: `${SKILLS.length} 項技能，附身體構造圖、步驟與計時工具`, target: 'skills', keywords: '實作 手冊 急救 自我檢查 居家照護 構造圖 first aid' });
+  for (const s of SKILLS) {
+    docs.push({ id: `skill:${s.id}`, group: '實作技能', title: s.title, subtitle: s.answer, target: `skills/${s.id}`, keywords: s.keywords });
   }
 
   // 互動實作練習院、知識閃卡與 8 大醫學學科博覽館 (v6.8)
